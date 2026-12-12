@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerenda két alátámasztással</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: one column; beam on two supports with a movable load, force arrows scaled to size, step buttons (forces → moment about A → force balance → remove B), live values + explanation, then the written solution */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --beam:#8a5a2b; --load:#5b4bc4; --grav:#c2410c; --sup:#0f7a55; --ok:#227a4b; --ok-soft:#e5f4ec; --warn:#a6560b; --warn-soft:#fbf0e3;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --beam:#d9a066; --load:#a99cff; --grav:#ff9a5c; --sup:#5fd4a2; --ok:#6fd39c; --ok-soft:#173326; --warn:#f0b060; --warn-soft:#3a2a16; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --beam:#d9a066; --load:#a99cff; --grav:#ff9a5c; --sup:#5fd4a2; --ok:#6fd39c; --ok-soft:#173326; --warn:#f0b060; --warn-soft:#3a2a16; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px solid var(--fg)}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:12px}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stage svg{width:100%;height:auto;display:block}
+.stage text{font-family:var(--body);font-size:14px;fill:var(--fg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:7px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctrl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 80px;gap:10px;align-items:center}
+.ctrl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:520px){.ctrl{grid-template-columns:1fr 72px}.ctrl label{grid-column:1/3}}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.val{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.val span{display:block;font-size:.8rem;color:var(--muted)}
+.val b{font-family:var(--mono);font-size:1.05rem;font-weight:500;font-variant-numeric:tabular-nums}
+.now{border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;min-height:4.8em}
+.warn{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0}
+ol,ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px}
+ul{gap:6px}
+.mx{overflow-x:auto;max-width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="index.html" style="font-size:.92rem;color:var(--accent);text-decoration:none">← Vissza a tartalomjegyzékhez</a>
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <h1>Gerenda két alátámasztással</h1>
+  <div class="task"><b>Feladat:</b> Egy 4 m hosszú, 20 kg-os homogén gerenda a két végén van alátámasztva. Az A végtől 1 m-re egy 60 kg-os teher van rajta. Mekkora erővel nyomja a gerenda az alátámasztásokat?</div>
+  <p class="lede">Ez a merev test egyensúlya: a gerenda nem mozdul el és nem fordul el. Ezért két feltétel teljesül egyszerre: az erők eredője nulla, és a forgatónyomatékok eredője is nulla. Két ismeretlen támaszerő van (F<sub>A</sub>, F<sub>B</sub>), és ez a két feltétel adja a két egyenletet.</p>
+</header>
+
+<section>
+  <h2>Próbáld ki</h2>
+  <div class="stage">
+    <svg id="sv" viewBox="0 0 680 420" role="img" aria-label="Két végén alátámasztott gerenda, rajta egy teher; a nyilak hossza arányos az erőkkel">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <line x1="30" y1="390" x2="650" y2="390" stroke="var(--line)" stroke-width="2"/>
+      <!-- dimension lines (moment mode) -->
+      <g id="dims" style="opacity:0;transition:opacity .4s">
+        <line id="dL" x1="90" y1="30" y2="30" stroke="var(--load)" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <text id="tL" y="24" style="fill:var(--load);font-weight:600"></text>
+        <line x1="90" y1="54" x2="340" y2="54" stroke="var(--beam)" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <text x="200" y="48" style="fill:var(--beam);font-weight:600">2 m</text>
+        <line x1="90" y1="78" x2="590" y2="78" stroke="var(--sup)" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <text x="320" y="72" style="fill:var(--sup);font-weight:600">4 m</text>
+        <line x1="90" y1="20" x2="90" y2="330" stroke="var(--muted)" stroke-dasharray="3 4"/>
+        <circle cx="90" cy="213" r="9" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="14" y="194" style="fill:var(--accent);font-weight:600">forgáspont</text>
+      </g>
+      <g id="beamG">
+        <rect x="90" y="206" width="500" height="14" rx="2" fill="var(--beam)"/>
+        <rect id="box" y="164" width="54" height="42" rx="3" fill="var(--load)"/>
+        <text id="boxT" y="190" style="fill:#fff;font-weight:600;font-size:13px" text-anchor="middle">60 kg</text>
+        <circle cx="340" cy="213" r="4" fill="var(--grav)"/>
+      </g>
+      <line id="gL" stroke="var(--grav)" stroke-width="4" marker-end="url(#ah)"/>
+      <text id="gLt" style="fill:var(--grav);font-weight:600"></text>
+      <line id="gB" stroke="var(--grav)" stroke-width="4" marker-end="url(#ah)"/>
+      <text id="gBt" style="fill:var(--grav);font-weight:600"></text>
+      <polygon points="90,220 74,250 106,250" fill="none" stroke="var(--fg)" stroke-width="2"/>
+      <polygon id="supB" points="590,220 574,250 606,250" fill="none" stroke="var(--fg)" stroke-width="2"/>
+      <text x="56" y="274" style="font-weight:700">A</text>
+      <text id="labB" x="614" y="274" style="font-weight:700">B</text>
+      <line id="fA" x1="82" x2="82" y2="222" stroke="var(--sup)" stroke-width="4" marker-end="url(#ah)"/>
+      <line id="fB" x1="598" x2="598" y2="222" stroke="var(--sup)" stroke-width="4" marker-end="url(#ah)"/>
+      <text id="fAt" x="94" style="fill:var(--sup);font-weight:600"></text>
+      <text id="fBt" x="500" style="fill:var(--sup);font-weight:600"></text>
+    </svg>
+    <div class="btns">
+      <button type="button" id="b1">1. Erők berajzolása</button>
+      <button type="button" id="b2">2. Nyomaték az A pontra</button>
+      <button type="button" id="b3">3. Erők egyensúlya</button>
+      <button type="button" id="b4">Mi lenne, ha nem lenne B támasz?</button>
+      <button type="button" id="b5">Teher végigtolása A-tól B-ig</button>
+      <button type="button" id="b0">Vissza a feladathoz</button>
+    </div>
+    <div class="ctrl"><label for="a">teher helye: távolság az A végtől</label><input id="a" type="range" min="0" max="4" step="0.05" value="1"><output id="ao"></output></div>
+    <div class="ctrl"><label for="m">teher tömege</label><input id="m" type="range" min="0" max="120" step="5" value="60"><output id="mo"></output></div>
+    <div class="vals">
+      <div class="val"><span>F<sub>A</sub> (A támasz ereje)</span><b id="vA"></b></div>
+      <div class="val"><span>F<sub>B</sub> (B támasz ereje)</span><b id="vB"></b></div>
+      <div class="val"><span>nyomaték A-ra: lefelé húzók = F<sub>B</sub> · 4</span><b id="vM"></b></div>
+      <div class="val"><span>ellenőrzés: F<sub>A</sub> + F<sub>B</sub> = összes súly</span><b id="vS"></b></div>
+    </div>
+    <div class="now" id="now"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Megoldás lépésenként</h2>
+  <ol>
+    <li><b>Rajzold be az összes erőt, newtonban.</b> A számításban \(g = 10\ \text{m/s}^2\).
+      <ul>
+        <li>a teher súlya: \(G_1 = 60 \cdot 10 = 600\ \text{N}\), lefelé, A-tól 1 m-re;</li>
+        <li>a gerenda súlya: \(G_2 = 20 \cdot 10 = 200\ \text{N}\), lefelé, <b>a gerenda közepén</b> (homogén, tehát a súlypontja a felénél, A-tól 2 m-re);</li>
+        <li>a két támaszerő: \(F_A\) és \(F_B\), felfelé.</li>
+      </ul></li>
+    <li><b>Válassz forgáspontot: legyen az A.</b> Az \(F_A\) éppen az A pontban hat, az erőkarja 0, így a nyomatéka is 0: kiesik az egyenletből, és csak egy ismeretlen marad. Az erőkar mindig a forgásponttól mért (vízszintes) távolság.</li>
+    <li><b>Nyomatékok egyensúlya az A pontra:</b> ami az egyik irányba forgat, az egyenlő azzal, ami a másikba.
+      \[F_B \cdot 4 = 600 \cdot 1 + 200 \cdot 2 = 1000\ \text{N·m} \;\Rightarrow\; F_B = \frac{1000}{4} = 250\ \text{N}\]</li>
+    <li><b>Erők egyensúlya függőlegesen:</b> ami felfelé hat, az egyenlő azzal, ami lefelé.
+      \[F_A + F_B = 600 + 200 = 800\ \text{N} \;\Rightarrow\; F_A = 800 - 250 = 550\ \text{N}\]</li>
+    <li><b>Ellenőrzés a B pontra</b> (gyors, és kiszűri a számolási hibát):
+      \[F_A \cdot 4 = 600 \cdot 3 + 200 \cdot 2 = 2200 \;\Rightarrow\; F_A = 550\ \text{N}\ \checkmark\]</li>
+  </ol>
+  <p><b>Válasz:</b> a gerenda az A alátámasztást 550 N, a B-t 250 N erővel nyomja (Newton III. törvénye szerint ugyanakkora, mint a támaszerő).</p>
+  <div class="warn"><b>Gyakori hibák</b>
+    <ul>
+      <li>Kimarad a gerenda saját súlya. Akkor \(F_B = 150\ \text{N}\) jönne ki, ami rossz.</li>
+      <li>Kilogrammal számolsz newton helyett: 60 és 20 helyett 600 és 200 kell.</li>
+      <li>Rossz pontból méred az erőkart: ha A a forgáspont, minden távolság A-tól mérendő (a teher 1 m, a gerenda súlypontja 2 m, B 4 m).</li>
+      <li>Felcserélt eredmény: a teher A-hoz van közelebb, ezért <b>A tart többet</b>. Ha B-re jön ki a nagyobb, valahol hiba van.</li>
+    </ul>
+  </div>
+  <p class="lede">A merev test egyensúlyának két feltétele tehát: \(\sum F = 0\) és \(\sum M = 0\). A nyomatékokat bármelyik pontra fel lehet írni; azt érdemes választani, ahol egy ismeretlen erő hat, mert az így kiesik az egyenletből.</p>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const X0=90, PX=125, Y=213, S=0.17, G=10, MB=20;
+let a=1, mL=60, aShow=1, mode='free', ang=0, angT=0, sweep=null;
+const fmt=(v,d=0)=>(Math.abs(v)<5e-4?0:v).toFixed(d).replace('.',',');
+function forces(aa,mm){const g1=mm*G,g2=MB*G,FB=(g1*aa+g2*2)/4;return {g1,g2,FB,FA:g1+g2-FB};}
+function draw(){
+  const f=forces(aShow,mL), x=X0+aShow*PX;
+  $('box').setAttribute('x',x-27); $('boxT').setAttribute('x',x); $('boxT').textContent=fmt(mL)+' kg';
+  $('box').style.opacity=mL>0?1:.15;
+  const lg=Math.max(f.g1*S,0.1), r=ang*Math.PI/180;
+  const rot=(px,py)=>({x:X0+(px-X0)*Math.cos(r)-(py-Y)*Math.sin(r), y:Y+(px-X0)*Math.sin(r)+(py-Y)*Math.cos(r)});
+  const pL=rot(x,164), pB=rot(340,221);
+  $('gL').setAttribute('x1',pL.x);$('gL').setAttribute('x2',pL.x);$('gL').setAttribute('y1',pL.y-lg);$('gL').setAttribute('y2',pL.y);
+  $('gL').style.opacity=$('gLt').style.opacity=mL>0?1:0;
+  $('gLt').setAttribute('x',pL.x+8);$('gLt').setAttribute('y',Math.max(pL.y-46,pL.y-lg+16));$('gLt').textContent=fmt(f.g1)+' N';
+  $('gB').setAttribute('x1',pB.x);$('gB').setAttribute('x2',pB.x);$('gB').setAttribute('y1',pB.y);$('gB').setAttribute('y2',pB.y+f.g2*S);
+  $('gBt').setAttribute('x',pB.x+8);$('gBt').setAttribute('y',pB.y+f.g2*S+6);$('gBt').textContent=fmt(f.g2)+' N';
+  const noB=mode==='drop';
+  const FA=noB?0:f.FA, FB=noB?0:f.FB;
+  $('fA').setAttribute('y1',222+FA*S); $('fB').setAttribute('y1',222+FB*S);
+  $('fA').style.opacity=FA>1?1:0; $('fB').style.opacity=FB>1?1:0;
+  $('fAt').setAttribute('y',Math.min(380,236+FA*S));$('fAt').innerHTML=noB?'':'F<tspan baseline-shift="sub" font-size="10">A</tspan> = '+fmt(f.FA)+' N';
+  $('fBt').setAttribute('y',Math.min(380,236+FB*S));$('fBt').innerHTML=noB?'':'F<tspan baseline-shift="sub" font-size="10">B</tspan> = '+fmt(f.FB)+' N';
+  $('supB').style.opacity=$('labB').style.opacity=noB?0.15:1;
+  $('beamG').setAttribute('transform',`rotate(${ang} ${X0} ${Y})`);
+  $('dims').style.opacity=mode==='moment'?1:0;
+  $('dL').setAttribute('x2',Math.max(X0+2,x)); $('tL').setAttribute('x',Math.max(X0+4,X0+(x-X0)/2-14)); $('tL').textContent=fmt(aShow,2)+' m';
+  $('ao').textContent=fmt(aShow,2)+' m'; $('mo').textContent=fmt(mL)+' kg';
+  $('vA').textContent=fmt(f.FA)+' N'; $('vB').textContent=fmt(f.FB)+' N';
+  $('vM').textContent=fmt(f.g1)+'·'+fmt(aShow,2)+' + 200·2 = '+fmt(f.g1*aShow+400)+' N·m';
+  $('vS').textContent=fmt(f.FA)+' + '+fmt(f.FB)+' = '+fmt(f.g1+f.g2)+' N';
+  let msg;
+  const A=fmt(aShow,2), g1=fmt(f.g1);
+  if(mode==='forces') msg='Négy erő hat a gerendára. Lefelé: a teher súlya '+g1+' N (A-tól '+A+' m-re) és a gerenda súlya 200 N, a közepén, mert homogén. Felfelé: a két támaszerő, F_A és F_B. Ez két ismeretlen, tehát két egyenlet kell: a nyomatékok és az erők egyensúlya.';
+  else if(mode==='moment') msg='Forgáspont: A (kék kör). Az F_A itt hat, az erőkarja 0, ezért kiesik. Az óramutató irányába forgat: '+g1+'·'+A+' + 200·2 = '+fmt(f.g1*aShow+400)+' N·m. Ellene csak F_B forgat, 4 m erőkarral: F_B·4 = '+fmt(f.g1*aShow+400)+', tehát F_B = '+fmt(f.FB)+' N.';
+  else if(mode==='sum') msg='A gerenda nem mozdul fel-le, ezért a felfelé ható erők összege egyenlő a lefelé hatókéval: F_A + F_B = '+g1+' + 200 = '+fmt(f.g1+f.g2)+' N. Ebből F_A = '+fmt(f.g1+f.g2)+' − '+fmt(f.FB)+' = '+fmt(f.FA)+' N.';
+  else if(mode==='drop') msg='B támasz nélkül a gerenda az A pont körül lefelé fordul, mert a súlyerők nyomatékát semmi nem egyenlíti ki. Az F_B pontosan akkora, hogy ezt a forgatást megakadályozza: ezért kell a nyomatékokból kiszámolni.';
+  else if(mode==='sweep') msg='A teher A-tól '+A+' m-re: F_A = '+fmt(f.FA)+' N, F_B = '+fmt(f.FB)+' N. Figyeld: amelyik támaszhoz közelebb van a teher, az tart többet. Középen (2 m) egyformán osztoznak: '+fmt((f.g1+f.g2)/2)+'–'+fmt((f.g1+f.g2)/2)+' N.';
+  else msg='A teher A-tól '+A+' m-re van. Az A támasz '+fmt(f.FA)+' N-t, a B '+fmt(f.FB)+' N-t tart. A nyilak hossza arányos az erővel. Húzd a csúszkát, vagy kövesd a lépéseket az 1–3. gombokkal.';
+  $('now').innerHTML=msg.replace(/F_([AB])/g,'F<sub>$1</sub>');
+  for(const [id,md] of [['b1','forces'],['b2','moment'],['b3','sum'],['b4','drop'],['b5','sweep']]) $(id).setAttribute('aria-pressed',mode===md);
+}
+function setMode(md){mode=md; sweep=null; angT= md==='drop'?14:0; if(md!=='sweep'&&md!=='free'){} }
+$('b1').onclick=()=>setMode('forces');
+$('b2').onclick=()=>setMode('moment');
+$('b3').onclick=()=>setMode('sum');
+$('b4').onclick=()=>setMode('drop');
+$('b5').onclick=()=>{setMode('sweep'); sweep={t:0}; };
+$('b0').onclick=()=>{setMode('free'); a=1; mL=60; $('a').value=1; $('m').value=60;};
+$('a').addEventListener('input',()=>{a=+$('a').value; if(mode==='sweep'||mode==='drop') setMode('free'); });
+$('m').addEventListener('input',()=>{mL=+$('m').value;});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(sweep){ sweep.t+=dt; const p=Math.min(1,sweep.t/6); a=4*p; $('a').value=a; if(p>=1) sweep=null; }
+  aShow+= reduce?(a-aShow):(a-aShow)*Math.min(1,dt*8);
+  if(Math.abs(a-aShow)<0.002) aShow=a;
+  ang+= reduce?(angT-ang):(angT-ang)*Math.min(1,dt*(angT>ang?2.2:5));
+  draw(); requestAnimationFrame(loop);
+}
+draw(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

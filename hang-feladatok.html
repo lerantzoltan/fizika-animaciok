@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hangtan feladatok animálva</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: one column, four task sections; each = task box, animated drawing with controls and live verdict, then the typeset step-by-step solution */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --s1:#5b4bc4; --s2:#0f7a55; --hot:#c2410c; --wall:#7a8594; --ok:#227a4b; --ok-soft:#e5f4ec; --bad:#b42318; --bad-soft:#fdecea;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --s1:#a99cff; --s2:#5fd4a2; --hot:#ff9a5c; --wall:#8d98a7; --ok:#6fd39c; --ok-soft:#173326; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --s1:#a99cff; --s2:#5fd4a2; --hot:#ff9a5c; --wall:#8d98a7; --ok:#6fd39c; --ok-soft:#173326; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:840px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.45rem;padding-bottom:6px;border-bottom:2px solid var(--fg)} h3{font-size:1.1rem;margin-top:6px}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:12px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{font-size:.92rem;color:var(--accent);border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:5px 10px;text-decoration:none}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stage svg{width:100%;height:auto;display:block}
+.stage text{font-family:var(--body);font-size:14px;fill:var(--fg)}
+.ctrl{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 90px;gap:10px;align-items:center}
+.ctrl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:520px){.ctrl{grid-template-columns:1fr 80px}.ctrl label{grid-column:1/3}}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:7px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.val{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.val span{display:block;font-size:.8rem;color:var(--muted)}
+.val b{font-family:var(--mono);font-size:1.05rem;font-weight:500;font-variant-numeric:tabular-nums}
+.now{border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;min-height:3.2em}
+.now.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
+
+<div class="wrap">
+<a href="index.html" style="font-size:.92rem;color:var(--accent);text-decoration:none">← Vissza a tartalomjegyzékhez</a>
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <h1>Hangtan feladatok animálva</h1>
+  <p class="lede">Négy hangtani feladat a feladatgyűjteményből: két hangszóró a kerítésnél (11.), állóhullám a fal előtt (12.), két hangszóró egy pontban (16.) és a sípoló vonat (18.). Mindegyiknél előbb az animáció, utána a teljes levezetés.</p>
+  <nav class="toc"><a href="#f11">11. Hangszórók és kerítés</a><a href="#f12">12. Fal előtti állóhullám</a><a href="#f16">16. Erősítés vagy kioltás</a><a href="#f18">18. Sípoló vonat (Doppler)</a></nav>
+</header>
+
+<!-- 11 -->
+<section id="f11">
+  <h2>11. Két hangszóró és a kerítés</h2>
+  <div class="task">Egy kerítéstől 10 m-re két hangszóró van, egymástól 5 m-re, azonos frekvenciájú hangot adnak. A kerítésnél a felezőmerőleges vonalában a hangok erősítik egymást, és a kerítés mentén 1,2 m-rel arrébb újra erősítés van. Mekkora a hang frekvenciája? (c = 330 m/s)</div>
+  <div class="stage">
+    <svg viewBox="0 0 680 380" role="img" aria-label="Felülnézet: két hangszóró körhullámokat bocsát ki a kerítés felé; a kerítés mentén a színes sáv mutatja, hol erősítik egymást a hangok">
+      <defs><clipPath id="c11"><rect x="0" y="0" width="410" height="380"/></clipPath></defs>
+      <g id="rings11" clip-path="url(#c11)"></g>
+      <line x1="410" y1="10" x2="410" y2="370" stroke="var(--wall)" stroke-width="4"/>
+      <g id="strip11"></g>
+      <line x1="50" y1="190" x2="410" y2="190" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 5"/>
+      <line id="l1" stroke="var(--s1)" stroke-width="2"/>
+      <line id="l2" stroke="var(--s2)" stroke-width="2"/>
+      <rect x="38" y="88" width="24" height="24" rx="4" fill="var(--s1)"/>
+      <rect x="38" y="268" width="24" height="24" rx="4" fill="var(--s2)"/>
+      <text x="70" y="94" style="fill:var(--s1);font-weight:600">H₁</text>
+      <text x="70" y="300" style="fill:var(--s2);font-weight:600">H₂</text>
+      <circle id="P11" cx="410" r="8" fill="var(--hot)"/>
+      <text x="420" y="24" style="fill:var(--muted)">kerítés</text>
+      <text x="450" y="194" style="fill:var(--muted)">← középvonal</text>
+      <text x="210" y="372" text-anchor="middle" style="fill:var(--muted)">10 m</text>
+      <text id="Pt11" style="fill:var(--hot);font-weight:600">P</text>
+    </svg>
+    <div class="ctrl"><label for="y11">P helye a kerítés mentén (a középvonaltól)</label><input id="y11" type="range" min="-4.5" max="4.5" step="0.05" value="1.2"><output id="y11o"></output></div>
+    <div class="btns"><button type="button" data-y="0">Középen (0 m)</button><button type="button" data-y="1.2">1,2 m-rel arrébb</button><button type="button" data-y="0.6">Közte (0,6 m)</button></div>
+    <div class="vals">
+      <div class="val"><span>H₁-től: s₁</span><b id="s1o"></b></div>
+      <div class="val"><span>H₂-től: s₂</span><b id="s2o"></b></div>
+      <div class="val"><span>útkülönbség Δs</span><b id="dso"></b></div>
+      <div class="val"><span>Δs / λ</span><b id="dlo"></b></div>
+    </div>
+    <div class="now" id="now11"></div>
+  </div>
+  <p class="lede">A színes sáv a kerítés mellett mutatja a hangosságot: sötét = erősítés, üres = kioltás. A hullámok 570 Hz-cel futnak, ez a feladat eredménye.</p>
+  <h3>Levezetés</h3>
+  <ol>
+    <li><b>Középen erősítés van</b>, mert a két hangszóró ugyanolyan messze van: \(\Delta s = 0\).</li>
+    <li><b>A következő erősítés</b> ott van, ahol az útkülönbség pont egy hullámhossz:
+      \[ \Delta s = s_1 - s_2 = 1 \cdot \lambda \]</li>
+    <li><b>A távolságok Pitagorasz-tétellel.</b> A hangszórók a középvonaltól 2,5 m-re vannak, P 1,2 m-re, a kerítés 10 m-re:
+      \[ s_1 = \sqrt{10^2 + (2{,}5 + 1{,}2)^2} = \sqrt{113{,}69} = 10{,}663\ \text{m} \]
+      \[ s_2 = \sqrt{10^2 + (2{,}5 - 1{,}2)^2} = \sqrt{101{,}69} = 10{,}084\ \text{m} \]</li>
+    <li><b>A hullámhossz és a frekvencia:</b>
+      \[ \lambda = s_1 - s_2 = 0{,}579\ \text{m}, \qquad f = \frac{c}{\lambda} = \frac{330}{0{,}579} \approx 570\ \text{Hz} \]</li>
+    <li><b>Közelítéssel</b> (ha a kerítés messze van a hangszórók távolságához képest, hasonló háromszögekből):
+      \[ \lambda \approx \frac{d \cdot y}{L} = \frac{5 \cdot 1{,}2}{10} = 0{,}6\ \text{m} \quad\Rightarrow\quad f \approx \frac{330}{0{,}6} = 550\ \text{Hz} \]
+      Mindkettő elfogadható, ha leírod, mit csináltál.</li>
+  </ol>
+</section>
+
+<!-- 12 -->
+<section id="f12">
+  <h2>12. Állóhullám a fal előtt</h2>
+  <div class="task">Hangszóró egy falfelülettel szemben, attól 2 m-re. A frekvenciát változtatva megkeressük azt, amelynél a hangszóró és a fal között egy csomóponttal rendelkező állóhullám alakul ki; ez 124 Hz-nél történik. Hol lesz csomópont és duzzadóhely? Mekkora a hang terjedési sebessége?</div>
+  <div class="stage">
+    <svg viewBox="0 0 680 250" role="img" aria-label="A hangszóró és a fal között kialakuló állóhullám: a falnál csomópont, a hangszórónál duzzadóhely, köztük egy csomópont">
+      <rect x="600" y="20" width="20" height="200" fill="var(--wall)"/>
+      <text x="610" y="240" text-anchor="middle" style="fill:var(--muted)">fal</text>
+      <rect x="110" y="96" width="26" height="48" rx="4" fill="var(--s1)"/>
+      <text x="123" y="240" text-anchor="middle" style="fill:var(--muted)">hangszóró</text>
+      <line x1="140" y1="120" x2="600" y2="120" stroke="var(--line)" stroke-width="1.5"/>
+      <path id="env1" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/>
+      <path id="env2" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/>
+      <path id="sw" fill="none" stroke="var(--s1)" stroke-width="3"/>
+      <g id="marks12"></g>
+    </svg>
+    <div class="ctrl"><label for="fr12">frekvencia</label><input id="fr12" type="range" min="30" max="220" step="1" value="124"><output id="f12o"></output></div>
+    <div class="btns"><button type="button" data-f="124">124 Hz (a feladat)</button><button type="button" data-f="41">41 Hz</button><button type="button" data-f="207">207 Hz</button></div>
+    <div class="now" id="now12"></div>
+  </div>
+  <h3>Levezetés</h3>
+  <ol>
+    <li><b>A falnál mindig csomópont van</b>: a levegő a falnál nem tud elmozdulni. <b>A hangszórónál duzzadóhely</b>: ott rezeg a legjobban a levegő, a hangszóró membránja mozgatja.</li>
+    <li><b>Szomszédos csomópontok λ/2-re</b> vannak egymástól, egy csomópont és a mellette lévő duzzadóhely λ/4-re.</li>
+    <li><b>A feladat elrendezése:</b> fal (csomópont) → λ/2 → még egy csomópont → λ/4 → hangszóró (duzzadóhely). A 2 m tehát:
+      \[ 2\ \text{m} = \frac{\lambda}{2} + \frac{\lambda}{4} = \frac{3\lambda}{4} \quad\Longrightarrow\quad \lambda = \frac{8}{3} \approx 2{,}67\ \text{m} \]</li>
+    <li><b>Hol vannak?</b> Csomópont a falnál és a faltól \(\tfrac{\lambda}{2} = 1{,}33\) m-re; duzzadóhely a faltól \(\tfrac{\lambda}{4} = 0{,}67\) m-re és a hangszórónál (2 m).</li>
+    <li><b>A hangsebesség:</b>
+      \[ c = \lambda \cdot f = \frac{8}{3} \cdot 124 \approx 331\ \frac{\text{m}}{\text{s}} \]</li>
+  </ol>
+</section>
+
+<!-- 16 -->
+<section id="f16">
+  <h2>16. Erősítés vagy kioltás egy pontban</h2>
+  <div class="task">Két azonos fázisban szóló hangszóró 400 Hz-es hangot ad (c = 340 m/s). Egy pont az egyiktől 4,0 m-re, a másiktól 5,275 m-re van. Erősítést vagy gyengítést hallunk ott? Mekkora legkisebb frekvencián lenne ott erősítés?</div>
+  <div class="stage">
+    <svg viewBox="0 0 680 300" role="img" aria-label="A pontba érkező két hang rezgése és összegük az idő függvényében">
+      <text x="10" y="40" style="fill:var(--s1);font-weight:600">H₁ hangja (4,0 m)</text>
+      <text x="10" y="120" style="fill:var(--s2);font-weight:600">H₂ hangja (5,275 m)</text>
+      <text x="10" y="200" style="fill:var(--hot);font-weight:600">a kettő összege</text>
+      <line x1="150" y1="50" x2="670" y2="50" stroke="var(--line)"/>
+      <line x1="150" y1="130" x2="670" y2="130" stroke="var(--line)"/>
+      <line x1="150" y1="230" x2="670" y2="230" stroke="var(--line)"/>
+      <path id="w1" fill="none" stroke="var(--s1)" stroke-width="2.5"/>
+      <path id="w2" fill="none" stroke="var(--s2)" stroke-width="2.5"/>
+      <path id="w3" fill="none" stroke="var(--hot)" stroke-width="3"/>
+      <text x="670" y="292" text-anchor="end" style="fill:var(--muted)">idő →</text>
+    </svg>
+    <div class="ctrl"><label for="fr16">frekvencia</label><input id="fr16" type="range" min="150" max="800" step="1" value="400"><output id="f16o"></output></div>
+    <div class="btns"><button type="button" data-g="400">400 Hz (a feladat)</button><button type="button" data-g="267">267 Hz</button><button type="button" data-g="533">533 Hz</button></div>
+    <div class="vals">
+      <div class="val"><span>hullámhossz λ = c / f</span><b id="l16"></b></div>
+      <div class="val"><span>útkülönbség Δs</span><b>1,275 m</b></div>
+      <div class="val"><span>Δs / λ</span><b id="r16"></b></div>
+    </div>
+    <div class="now" id="now16"></div>
+  </div>
+  <h3>Levezetés</h3>
+  <ol>
+    <li><b>Hullámhossz:</b>
+      \[ \lambda = \frac{c}{f} = \frac{340}{400} = 0{,}85\ \text{m} \]</li>
+    <li><b>Útkülönbség és hányszor fér bele λ:</b>
+      \[ \Delta s = 5{,}275 - 4{,}0 = 1{,}275\ \text{m}, \qquad \frac{\Delta s}{\lambda} = \frac{1{,}275}{0{,}85} = 1{,}5 \]</li>
+    <li><b>Döntés:</b> az 1,5 „egész + fél”, vagyis \(\Delta s = \left(n + \tfrac{1}{2}\right)\lambda\) alakú (n = 1). A két hang ellentétes fázisban érkezik: <b>kioltás (gyengítés)</b>. Az ábrán a két görbe tükörképe egymásnak, az összegük nulla.</li>
+    <li><b>Mikor lenne erősítés?</b> Ha \(\Delta s = n \lambda\). A λ = Δs/n, a frekvencia \(f = \dfrac{n\,c}{\Delta s}\); a legkisebb az n = 1:
+      \[ f = \frac{c}{\Delta s} = \frac{340}{1{,}275} \approx 267\ \text{Hz} \]
+      (A következő n = 2-nél 533 Hz lenne.)</li>
+  </ol>
+</section>
+
+<!-- 18 -->
+<section id="f18">
+  <h2>18. Sípoló vonat (Doppler-effektus)</h2>
+  <div class="task">Egy vonat sípol, mialatt áthalad egy vasúti kereszteződésen. Az ott álló megfigyelő a közeledő vonat füttyét 219 Hz-nek, a távolodóét 184 Hz-nek méri. A hangsebesség 340 m/s. Mekkora a fütty eredeti frekvenciája és a vonat sebessége?</div>
+  <div class="stage">
+    <svg viewBox="0 0 680 260" role="img" aria-label="Haladó vonat körhullámokat bocsát ki; előtte a hullámfrontok sűrűbbek, mögötte ritkábbak; egy megfigyelő a pálya mellett áll">
+      <line x1="0" y1="120" x2="680" y2="120" stroke="var(--wall)" stroke-width="3"/>
+      <g id="rings18"></g>
+      <rect id="train" y="104" width="44" height="22" rx="4" fill="var(--s1)"/>
+      <circle cx="340" cy="190" r="10" fill="var(--hot)"/>
+      <text x="356" y="195" style="fill:var(--hot);font-weight:600">megfigyelő</text>
+      <text id="hear" x="340" y="240" text-anchor="middle" style="font-weight:600"></text>
+    </svg>
+    <div class="btns">
+      <button type="button" id="go18">Indítás</button>
+      <button type="button" id="ex18" aria-pressed="true">Felnagyított sebesség: be</button>
+    </div>
+    <div class="now" id="now18"></div>
+  </div>
+  <p class="lede">Az animációban a vonat a valóságosnál gyorsabb, hogy jól látsszon a hullámfrontok sűrűsödése. A „Felnagyított sebesség: ki” a valódi arányt mutatja (29,5 m/s a 340 m/s-hoz képest).</p>
+  <h3>Levezetés</h3>
+  <ol>
+    <li><b>Mi történik?</b> A mozgó forrás „utoléri” a saját maga által kibocsátott hullámokat. Előtte a hullámfrontok sűrűbbek (rövidebb λ → magasabb hang), mögötte ritkábbak (hosszabb λ → mélyebb hang).</li>
+    <li><b>A képlet</b> (a segédleten): \(f' = f\,\dfrac{c + v_m}{c - v_f}\). Itt a megfigyelő áll (\(v_m = 0\)), a forrás közeledik (\(+v\)), illetve távolodik (\(-v\)):
+      \[ f' = \frac{f}{1 - \dfrac{v}{c}} = 219\ \text{Hz}, \qquad f'' = \frac{f}{1 + \dfrac{v}{c}} = 184\ \text{Hz} \]</li>
+    <li><b>Átszorozva mindkettőt:</b>
+      \[ f = f'\left(1 - \frac{v}{c}\right) = f''\left(1 + \frac{v}{c}\right) \]
+      A két jobb oldal egyenlő, ebből v:
+      \[ f' - f'' = (f' + f'')\,\frac{v}{c} \quad\Longrightarrow\quad v = c\,\frac{f' - f''}{f' + f''} = 340 \cdot \frac{35}{403} \approx 29{,}5\ \frac{\text{m}}{\text{s}} \]
+      Ez 106 km/h.</li>
+    <li><b>Az eredeti frekvencia:</b>
+      \[ f = f'\left(1 - \frac{v}{c}\right) = 219 \cdot \left(1 - \frac{29{,}5}{340}\right) \approx 200\ \text{Hz} \]</li>
+  </ol>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(v,d)=>(Math.abs(v)<5e-4?0:v).toFixed(d).replace('.',',');
+const NS='http://www.w3.org/2000/svg';
+function mk(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+let T=0;
+
+/* 11 */
+const S11=36, X0=50, YC=190, XF=410, C11=330, F11=570, L11=C11/F11, LPX=L11*S11;
+const H1={x:X0,y:YC-2.5*S11}, H2={x:X0,y:YC+2.5*S11};
+const ringG=$('rings11'); const ringEls=[];
+for(const H of [H1,H2]) for(let i=0;i<22;i++){const c=mk('circle',{cx:H.x,cy:H.y,fill:'none',stroke:H===H1?'var(--s1)':'var(--s2)','stroke-width':1.2,opacity:.45});ringG.appendChild(c);ringEls.push(c);}
+(function strip(){const g=$('strip11');for(let i=0;i<90;i++){const y=10+i*4;const ym=(y+2-YC)/S11;const s1=Math.hypot(10,ym+2.5),s2=Math.hypot(10,ym-2.5);const I=Math.cos(Math.PI*(s1-s2)/L11)**2;g.appendChild(mk('rect',{x:414,y:y,width:22,height:4,fill:'var(--hot)',opacity:(I*0.85).toFixed(2)}));}})();
+function draw11(){
+  const ph=(T*22)%LPX;
+  ringEls.forEach((c,i)=>c.setAttribute('r',ph+(i%22)*LPX+0.1));
+  const y=+$('y11').value; $('y11o').textContent=fmt(y,2)+' m';
+  const py=YC+y*S11; $('P11').setAttribute('cy',py); $('Pt11').setAttribute('x',424); $('Pt11').setAttribute('y',py+5);
+  for(const [id,H] of [['l1',H1],['l2',H2]]){$(id).setAttribute('x1',H.x+12);$(id).setAttribute('y1',H.y);$(id).setAttribute('x2',XF);$(id).setAttribute('y2',py);}
+  const s1=Math.hypot(10,y+2.5), s2=Math.hypot(10,y-2.5), ds=Math.abs(s1-s2), r=ds/L11;
+  $('s1o').textContent=fmt(s1,3)+' m'; $('s2o').textContent=fmt(s2,3)+' m'; $('dso').textContent=fmt(ds,3)+' m'; $('dlo').textContent=fmt(r,2);
+  const frac=r-Math.floor(r), now=$('now11');
+  let msg;
+  if(frac<0.12||frac>0.88){msg='Erősítés: az útkülönbség ≈ '+Math.round(r)+'·λ, a két hang azonos fázisban érkezik.'+(Math.abs(y-1.2)<0.06?' Ez az első erősítés a középvonal mellett: itt Δs = λ, ebből számoljuk a frekvenciát.':'');now.className='now';}
+  else if(Math.abs(frac-0.5)<0.12){msg='Kioltás: az útkülönbség ≈ ('+Math.floor(r)+' + ½)·λ, a két hang ellentétes fázisban érkezik.';now.className='now bad';}
+  else {msg='Átmenet: Δs/λ = '+fmt(r,2)+', se nem egész, se nem fél. Részleges erősítés.';now.className='now';}
+  now.textContent=msg;
+}
+$('y11').addEventListener('input',draw11);
+document.querySelectorAll('[data-y]').forEach(b=>b.addEventListener('click',()=>{$('y11').value=b.dataset.y;draw11();}));
+
+/* 12 */
+const W12=600, SP12=140, S12=(W12-SP12)/2, AM=60;
+function draw12(){
+  const f=+$('fr12').value; $('f12o').textContent=f+' Hz';
+  const lam=331/f, k=2*Math.PI/lam, w=Math.cos(T*2.2);
+  let d1='',d2='',dw='';
+  for(let i=0;i<=200;i++){const d=2*i/200, x=W12-d*S12, e=Math.sin(k*d)*AM;d1+=(i?'L':'M')+x+' '+(120-e);d2+=(i?'L':'M')+x+' '+(120+e);dw+=(i?'L':'M')+x+' '+(120-e*w);}
+  $('env1').setAttribute('d',d1);$('env2').setAttribute('d',d2);$('sw').setAttribute('d',dw);
+  const g=$('marks12'); g.innerHTML='';
+  for(let n=0;n*lam/2<=2.001;n++){const d=n*lam/2,x=W12-d*S12; g.appendChild(mk('circle',{cx:x,cy:120,r:6,fill:'var(--hot)'})); if(f===124){const t=mk('text',{x:n?x:x-12,y:30,'text-anchor':n?'middle':'end',style:'fill:var(--hot);font-weight:600'});t.textContent='csomópont'+(n?' ('+fmt(d,2)+' m)':'');g.appendChild(t);}}
+  for(let n=0;(n+0.5)*lam/2<=2.001;n++){const d=(n+0.5)*lam/2,x=W12-d*S12; g.appendChild(mk('circle',{cx:x,cy:120,r:6,fill:'none',stroke:'var(--s2)','stroke-width':2.5})); if(f===124){const t=mk('text',{x:x,y:212,'text-anchor':'middle',style:'fill:var(--s2);font-weight:600'});t.textContent='duzzadóhely ('+fmt(d,2)+' m)';g.appendChild(t);}}
+  const atSpk=Math.abs(Math.sin(k*2));
+  const now=$('now12');
+  if(f===124){now.className='now';now.textContent='124 Hz: λ = 331/124 ≈ 2,67 m. A falnál és tőle 1,33 m-re csomópont (narancs), 0,67 m-nél és a hangszórónál duzzadóhely (zöld kör). Ez a „köztük egy csomópont” eset: 2 m = 3λ/4.';}
+  else if(atSpk>0.97){now.className='now';now.textContent=f+' Hz: itt is duzzadóhely van a hangszórónál, ez is állóhullám, de a csomópontok száma más ('+(f<124?'köztük nincs csomópont: 2 m = λ/4':'köztük két csomópont: 2 m = 5λ/4')+').';}
+  else {now.className='now bad';now.textContent=f+' Hz: a hangszóró nem duzzadóhelyre esik, ezért itt nem alakul ki szép állóhullám. Húzd a csúszkát 124 Hz-re.';}
+}
+$('fr12').addEventListener('input',draw12);
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{$('fr12').value=b.dataset.f;draw12();}));
+
+/* 16 */
+const DS=1.275, C16=340;
+function draw16(){
+  const f=+$('fr16').value; $('f16o').textContent=f+' Hz';
+  const lam=C16/f, r=DS/lam, ph=2*Math.PI*r;
+  $('l16').textContent=fmt(lam,3)+' m'; $('r16').textContent=fmt(r,2);
+  const periods=3, X0p=150, Wd=520, A=28;
+  let p1='',p2='',p3='';
+  for(let i=0;i<=260;i++){const u=i/260, a=2*Math.PI*(periods*u)-T*3, x=X0p+u*Wd;
+    const y1=Math.sin(a), y2=Math.sin(a-ph);
+    p1+=(i?'L':'M')+x+' '+(50-A*y1); p2+=(i?'L':'M')+x+' '+(130-A*y2); p3+=(i?'L':'M')+x+' '+(230-A*(y1+y2));}
+  $('w1').setAttribute('d',p1);$('w2').setAttribute('d',p2);$('w3').setAttribute('d',p3);
+  const frac=r-Math.floor(r), now=$('now16');
+  if(frac<0.06||frac>0.94){now.className='now';now.textContent='Erősítés: Δs/λ ≈ '+Math.round(r)+' egész szám, a két rezgés azonos fázisban van, az összeg kétszeres amplitúdójú.';}
+  else if(Math.abs(frac-0.5)<0.06){now.className='now bad';now.textContent='Kioltás: Δs/λ ≈ '+fmt(r,1)+' (egész + fél). A két rezgés ellentétes fázisban van, az összeg nulla.'+(f===400?' Ez a feladat esete: 400 Hz-en gyengítést hallunk.':'');}
+  else {now.className='now';now.textContent='Δs/λ = '+fmt(r,2)+': részleges erősítés. Próbáld ki a 267 Hz-et (első erősítés) és a 400 Hz-et (kioltás).';}
+}
+$('fr16').addEventListener('input',draw16);
+document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{$('fr16').value=b.dataset.g;draw16();}));
+
+/* 18 */
+const CPX=140; let ex=true, run18=false, t18=0, lastEmit=0, rings=[];
+const OX=340;
+function vpx(){return ex?CPX*0.45:CPX*29.5/340;}
+function draw18(dt){
+  if(run18){t18+=dt; if(t18-lastEmit>0.28){rings.push({x:20+vpx()*t18,t:t18});lastEmit=t18;}}
+  const tx=20+vpx()*t18;
+  if(tx>660){run18=false;}
+  $('train').setAttribute('x',tx-22);
+  const g=$('rings18'); while(g.childNodes.length>rings.length) g.removeChild(g.lastChild);
+  while(g.childNodes.length<rings.length) g.appendChild(mk('circle',{fill:'none',stroke:'var(--s1)','stroke-width':1.4,opacity:.55}));
+  rings.forEach((r,i)=>{const c=g.childNodes[i];c.setAttribute('cx',r.x);c.setAttribute('cy',115);c.setAttribute('r',Math.max(0.1,CPX*(t18-r.t)));});
+  const hear=$('hear'), now=$('now18');
+  if(!run18&&t18===0){hear.textContent='';now.textContent='Nyomd meg az „Indítás” gombot: a vonat balról jobbra elhalad a megfigyelő előtt, és közben folyamatosan sípol (200 Hz).';}
+  else if(tx<OX-10){hear.textContent='közeledik: a megfigyelő 219 Hz-et hall';now.textContent='A vonat előtt a hullámfrontok összesűrűsödnek: rövidebb a hullámhossz, ezért magasabb hangot hallunk (219 Hz a 200 Hz helyett).';}
+  else if(tx>OX+10){hear.textContent='távolodik: a megfigyelő 184 Hz-et hall';now.textContent='A vonat mögött a hullámfrontok széthúzódnak: hosszabb a hullámhossz, ezért mélyebb hangot hallunk (184 Hz).';}
+  else {hear.textContent='éppen elhalad: 200 Hz körül';now.textContent='Ebben a pillanatban a vonat se nem közeledik, se nem távolodik: az eredeti 200 Hz-et halljuk.';}
+}
+$('go18').onclick=()=>{t18=0;lastEmit=-1;rings=[];run18=true;};
+$('ex18').onclick=()=>{ex=!ex;$('ex18').setAttribute('aria-pressed',ex);$('ex18').textContent='Felnagyított sebesség: '+(ex?'be':'ki');t18=0;rings=[];run18=false;};
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(!reduce)T+=dt;draw11();draw12();draw16();draw18(dt);requestAnimationFrame(loop);}
+draw11();draw12();draw16();draw18(0);requestAnimationFrame(loop);
+</script>
+
+</html>

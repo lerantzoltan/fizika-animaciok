@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A T betű súlypontja</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: one column; the T on a balancing point (animated: stand → lay down → tilt like a seesaw), controls + live explanation, then the step-by-step solution */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --stem:#5b4bc4; --bar:#0f7a55; --grav:#c2410c; --ok:#227a4b; --ok-soft:#e5f4ec;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --stem:#a99cff; --bar:#5fd4a2; --grav:#ff9a5c; --ok:#6fd39c; --ok-soft:#173326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --stem:#a99cff; --bar:#5fd4a2; --grav:#ff9a5c; --ok:#6fd39c; --ok-soft:#173326; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px solid var(--fg)}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:12px}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stage svg{width:100%;height:auto;display:block}
+.stage text{font-family:var(--body);font-size:14px;fill:var(--fg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:7px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctrl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 80px;gap:10px;align-items:center}
+.ctrl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:520px){.ctrl{grid-template-columns:1fr 72px}.ctrl label{grid-column:1/3}}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.val{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.val span{display:block;font-size:.8rem;color:var(--muted)}
+.val b{font-family:var(--mono);font-size:1.05rem;font-weight:500;font-variant-numeric:tabular-nums}
+.now{border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;min-height:3.2em}
+ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px}
+.eq{font-family:var(--mono);background:var(--accent-soft);padding:6px 10px;border-radius:6px;display:inline-block;margin-top:4px;max-width:100%;overflow-x:auto}
+</style>
+
+<div class="wrap">
+<a href="index.html" style="font-size:.92rem;color:var(--accent);text-decoration:none">← Vissza a tartalomjegyzékhez</a>
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <h1>A T betű súlypontja</h1>
+  <div class="task"><b>19. feladat (GYF súlypont 1., 10. gyakorlat):</b> Hol van a homogén anyageloszlású, állandó keresztmetszetű 40 cm és 50 cm hosszú rudakból készült T betű súlypontja?</div>
+  <p class="lede">Az órai módszer: a súlypont az a pont, ahol alátámasztva a test egyensúlyban van, mert ott a súlyerő forgatónyomatéka nulla. A T-t az oldalára fektetjük, így a két rúd súlya merőleges lesz a szárra, és egy mérleghintához hasonlóan kiszámolható, hol billen egyensúlyba.</p>
+</header>
+
+<section>
+  <h2>Próbáld ki</h2>
+  <div class="stage">
+    <svg id="sv" viewBox="0 0 680 500" role="img" aria-label="T betű egy alátámasztási ponton; fektetve mérleghintaként billen, ha nem a súlypontjában támasztjuk alá">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <line x1="40" y1="470" x2="640" y2="470" stroke="var(--line)" stroke-width="2"/>
+      <g id="T">
+        <rect id="stemR" x="0" y="-7" width="250" height="14" rx="3" fill="var(--stem)"/>
+        <rect id="barR" x="243" y="-100" width="14" height="200" rx="3" fill="var(--bar)"/>
+      </g>
+      <polygon id="piv" points="340,277 326,305 354,305" fill="var(--fg)"/>
+      <line id="w1" stroke="var(--grav)" stroke-width="3.5" marker-end="url(#ah)"/>
+      <line id="w2" stroke="var(--grav)" stroke-width="3.5" marker-end="url(#ah)"/>
+      <circle id="s1" r="5" fill="var(--grav)"/><circle id="s2" r="5" fill="var(--grav)"/>
+      <text id="l1" style="fill:var(--stem);font-weight:600"></text>
+      <text id="l2" style="fill:var(--bar);font-weight:600"></text>
+      <text id="lk1" style="fill:var(--muted)"></text>
+      <text id="lk2" style="fill:var(--muted)"></text>
+    </svg>
+    <div class="btns">
+      <button type="button" id="lay">1. Fektesd az oldalára</button>
+      <button type="button" id="find">2. Keresd meg az egyensúlyt</button>
+      <button type="button" id="stand">Állítsd vissza</button>
+      <button type="button" id="swap" aria-pressed="false">Fordított T (40 cm a szár)</button>
+    </div>
+    <div class="ctrl"><label for="y">alátámasztás helye: távolság a T aljától</label><input id="y" type="range" min="10" max="45" step="0.1" value="25"><output id="yo"></output></div>
+    <div class="vals">
+      <div class="val"><span id="n1">szár forgatónyomatéka</span><b id="m1"></b></div>
+      <div class="val"><span id="n2">kalap forgatónyomatéka</span><b id="m2"></b></div>
+      <div class="val"><span>eredő</span><b id="mn"></b></div>
+    </div>
+    <div class="now" id="now"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Megoldás lépésenként</h2>
+  <ol>
+    <li><b>Mekkora a két rúd tömege?</b> A rudak homogének és azonos keresztmetszetűek, ezért a tömeg arányos a hosszal. Elég a hosszakkal számolni: a szár „50 egység”, a kalap „40 egység”.</li>
+    <li><b>Hol van a két rúd saját súlypontja?</b> Egy homogén rúdé a közepén.
+      <br><span class="eq">szár (50 cm, függőleges): az aljától 25 cm-re</span>
+      <br><span class="eq">kalap (40 cm, vízszintes, a szár tetején): a szimmetriatengelyen, az aljától 50 cm-re</span></li>
+    <li><b>A közös súlypont a szimmetriatengelyen van</b> (a T tükörszimmetrikus), csak azt kell eldönteni, milyen magasan: legyen y-ra az aljától.</li>
+    <li><b>Fektesd le, és írd fel a forgatónyomatékok egyensúlyát</b> az y pontra. A szár súlya y − 25 erőkarral az egyik irányba forgat, a kalapé 50 − y erőkarral a másikba:
+      \[50 \cdot (y - 25) = 40 \cdot (50 - y)\]</li>
+    <li><b>Oldd meg y-ra:</b>
+      \[50y - 1250 = 2000 - 40y \;\Rightarrow\; 90y = 3250 \;\Rightarrow\; y = \frac{3250}{90} \approx 36{,}1\ \text{cm}\]</li>
+    <li><b>Ugyanez súlyozott átlaggal</b> (a segédleten lévő tömegközéppont-képlet):
+      \[y = \frac{50 \cdot 25 + 40 \cdot 50}{50 + 40} = \frac{3250}{90} \approx 36{,}1\ \text{cm}\]</li>
+  </ol>
+  <p><b>Válasz:</b> a T szimmetriatengelyén, az aljától 36,1 cm-re, vagyis a kalap alatt 13,9 cm-rel.</p>
+  <p class="lede">Ha a T fordítva van összerakva (40 cm-es szár, 50 cm-es kalap): y = (40 · 20 + 50 · 40)/90 = 2800/90 ≈ 31,1 cm az aljától. A „Fordított T” gombbal ezt is kipróbálhatod. A megoldásban érdemes leírni, melyik rudat vettük szárnak.</p>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const K=5, P={x:340,y:270};
+let L1=50, L2=40;
+let theta=-90, thetaTarget=-90, lying=false, y=25, yTarget=null, tilt=0;
+const fmt=(v,d)=>(Math.abs(v)<5e-4?0:v).toFixed(d).replace('.',',');
+function yEq(){return (L1*L1/2 + L2*L1)/(L1+L2);}
+function geom(){
+  $('stemR').setAttribute('width',L1*K);
+  $('barR').setAttribute('x',L1*K-7); $('barR').setAttribute('y',-L2*K/2); $('barR').setAttribute('height',L2*K);
+}
+function map(lx,ly,ang){
+  const a=ang*Math.PI/180, x=(lx-y)*K, yy=ly*K;
+  return {x:P.x+x*Math.cos(a)-yy*Math.sin(a), y:P.y+x*Math.sin(a)+yy*Math.cos(a)};
+}
+function draw(){
+  const ang=theta+tilt;
+  $('T').setAttribute('transform',`translate(${P.x} ${P.y}) rotate(${ang}) translate(${-y*K} 0)`);
+  const c1=map(L1/2,0,ang), c2=map(L1,0,ang);
+  const a1=L1*1.3, a2=L2*1.3;
+  for(const [s,w,c,a] of [['s1','w1',c1,a1],['s2','w2',c2,a2]]){
+    $(s).setAttribute('cx',c.x);$(s).setAttribute('cy',c.y);
+    $(w).setAttribute('x1',c.x);$(w).setAttribute('y1',c.y);$(w).setAttribute('x2',c.x);$(w).setAttribute('y2',c.y+a);
+  }
+  $('l1').setAttribute('x',c1.x+8);$('l1').setAttribute('y',c1.y+a1+4);$('l1').textContent='szár: '+L1+' egység';
+  $('l2').setAttribute('x',c2.x+8);$('l2').setAttribute('y',c2.y+a2+4);$('l2').textContent='kalap: '+L2+' egység';
+  $('piv').style.opacity = theta>-60?1:0.25;
+  const d1=y-L1/2, d2=L1-y, M1=L1*d1, M2=L2*d2, net=M2-M1;
+  $('yo').textContent=fmt(y,1)+' cm';
+  $('m1').textContent=fmt(L1,0)+' · '+fmt(d1,1)+' = '+fmt(M1,0);
+  $('m2').textContent=fmt(L2,0)+' · '+fmt(d2,1)+' = '+fmt(M2,0);
+  $('mn').textContent=Math.abs(net)<40?'≈ 0, egyensúly':fmt(net,0);
+  $('n1').textContent='szár: tömeg · erőkar (y − '+fmt(L1/2,0)+')';
+  $('n2').textContent='kalap: tömeg · erőkar ('+L1+' − y)';
+  const showK=lying&&Math.abs(theta)<5;
+  $('lk1').style.opacity=$('lk2').style.opacity=showK?1:0;
+  $('lk1').setAttribute('x',Math.min(c1.x,P.x)+4);$('lk1').setAttribute('y',P.y-18);$('lk1').textContent='← '+fmt(Math.abs(d1),1)+' cm →';
+  $('lk2').setAttribute('x',P.x+(c2.x-P.x)/2-30);$('lk2').setAttribute('y',P.y-112);$('lk2').textContent='← '+fmt(d2,1)+' cm →';
+  let msg;
+  const ye=yEq();
+  if(!lying) msg='A T áll. Így nehéz látni, hol van a súlypont. Nyomd meg az „1. Fektesd az oldalára” gombot: lefektetve a két rúd súlya merőleges lesz a szárra, és mérleghintaként viselkedik.';
+  else if(Math.abs(theta)>3) msg='Fektetés folyamatban…';
+  else if(Math.abs(net)<40) msg='Egyensúly: a két forgatónyomaték egyenlő ('+fmt(M1,0)+' ≈ '+fmt(M2,0)+'). Ez a pont a súlypont: az aljától '+fmt(ye,1)+' cm-re.';
+  else if(net>0) msg='A kalap felé billen: a kalap nyomatéka ('+fmt(M2,0)+') nagyobb, mint a száré ('+fmt(M1,0)+'). Told az alátámasztást a kalap felé (csúszka jobbra).';
+  else msg='A szár felé billen: a szár nyomatéka ('+fmt(M1,0)+') nagyobb, mint a kalapé ('+fmt(M2,0)+'). Told az alátámasztást a szár vége felé (csúszka balra).';
+  $('now').textContent=msg;
+}
+$('y').addEventListener('input',()=>{y=+$('y').value;yTarget=null;});
+$('lay').onclick=()=>{lying=true;thetaTarget=0;};
+$('stand').onclick=()=>{lying=false;thetaTarget=-90;tilt=0;};
+$('find').onclick=()=>{if(!lying){lying=true;thetaTarget=0;} yTarget=yEq();};
+$('swap').onclick=()=>{const sw=L1===50;L1=sw?40:50;L2=sw?50:40;$('swap').setAttribute('aria-pressed',sw);$('swap').textContent=sw?'Eredeti T (50 cm a szár)':'Fordított T (40 cm a szár)';geom();yTarget=null;};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  const sp=reduce?1:Math.min(1,dt*3);
+  theta+= (thetaTarget-theta)*sp; if(Math.abs(thetaTarget-theta)<0.05) theta=thetaTarget;
+  if(yTarget!==null){ y+=(yTarget-y)*Math.min(1,dt*2.5); if(Math.abs(yTarget-y)<0.02){y=yTarget;yTarget=null;} $('y').value=y; }
+  const net=L2*(L1-y)-L1*(y-L1/2);
+  const tt= lying&&Math.abs(theta)<3 ? Math.max(-12,Math.min(12,net*0.02)) : 0;
+  tilt+=(tt-tilt)*Math.min(1,dt*4);
+  draw(); requestAnimationFrame(loop);
+}
+geom(); draw(); requestAnimationFrame(loop);
+</script>
+
+</html>

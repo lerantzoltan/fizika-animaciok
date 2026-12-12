@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forgás szótár</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<style>
+/* Layout: one column; a twin simulation (sliding cart | spinning wheel) whose paired readouts share a color per pair, then a card dictionary with memory hooks, then a small self-test */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2;
+  --accent:#1f5fbf; --accent-soft:#e6eefb;
+  --p1:#c2410c; --p2:#5b4bc4; --p3:#0f7a55; --p4:#1f5fbf; --p5:#a6560b; --p6:#9d1f63;
+  --ok:#227a4b; --ok-soft:#e5f4ec; --bad:#b42318; --bad-soft:#fdecea;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050; --accent:#8bb8ff; --accent-soft:#1c2c45;
+  --p1:#ff9a5c; --p2:#a99cff; --p3:#5fd4a2; --p4:#8bb8ff; --p5:#f0b060; --p6:#f08ac0;
+  --ok:#6fd39c; --ok-soft:#173326; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050; --accent:#8bb8ff; --accent-soft:#1c2c45;
+  --p1:#ff9a5c; --p2:#a99cff; --p3:#5fd4a2; --p4:#8bb8ff; --p5:#f0b060; --p6:#f08ac0;
+  --ok:#6fd39c; --ok-soft:#173326; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:34px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px solid var(--fg)} h3{font-size:1.05rem}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:12px}
+.twin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.panel svg{width:100%;height:auto;display:block}
+.panel text{font-family:var(--body);font-size:14px;fill:var(--fg)}
+.ctrl{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 80px;gap:10px;align-items:center}
+.ctrl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:520px){.ctrl{grid-template-columns:1fr 72px}.ctrl label{grid-column:1/3}}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:7px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.v{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.sym{font-family:var(--mono);font-weight:600;font-size:1.05rem;white-space:nowrap}
+tr td:first-child{border-left:5px solid var(--c)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.card .top{display:flex;align-items:baseline;gap:10px}
+.card .big{font-family:var(--mono);font-size:1.8rem;font-weight:600;color:var(--c)}
+.card .name{font-weight:600}
+.card .pair{font-size:.88rem;color:var(--muted)}
+.card .hook{font-size:.92rem;background:var(--accent-soft);border-radius:6px;padding:6px 10px}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.qq{font-size:1.1rem;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font-family:var(--mono);font-size:1rem;min-width:64px}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.fb{min-height:1.6em}
+.score{font-family:var(--mono);color:var(--muted)}
+</style>
+
+<div class="wrap">
+<a href="index.html" style="font-size:.92rem;color:var(--accent);text-decoration:none">← Vissza a tartalomjegyzékhez</a>
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <h1>Forgás szótár</h1>
+  <p class="lede">A forgás betűi elsőre idegenek, de mindegyiknek van egy ismerős párja az egyenes vonalú mozgásból. Ha a párt tudod, a forgós betűt is tudod: ugyanazt jelenti, csak forgásra. Lent egymás mellett mozog egy kiskocsi és egy kerék, és a táblázat színei mutatják, melyik mennyiség melyiknek a párja.</p>
+</header>
+
+<section>
+  <h2>1. Egymás mellett: tolás és forgatás</h2>
+  <div class="twin">
+    <div class="panel">
+      <h3>Egyenes vonalú: kocsit tolunk</h3>
+      <svg viewBox="0 0 340 200" role="img" aria-label="Kiskocsi egy sínen, amelyet F erővel tolunk">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+        <line x1="10" y1="150" x2="330" y2="150" stroke="var(--muted)" stroke-width="2"/>
+        <g id="cart">
+          <rect x="-34" y="-46" width="68" height="40" rx="6" fill="var(--p2)"/>
+          <circle cx="-20" cy="-4" r="8" fill="var(--fg)"/><circle cx="20" cy="-4" r="8" fill="var(--fg)"/>
+          <text x="0" y="-21" text-anchor="middle" style="fill:var(--surface);font-weight:600">m</text>
+        </g>
+        <line id="fa" y1="0" y2="0" stroke="var(--p1)" stroke-width="4" marker-end="url(#ah)"/>
+        <text id="fl" style="fill:var(--p1);font-weight:600">F</text>
+        <text x="10" y="185" style="fill:var(--p5)" id="sl"></text>
+      </svg>
+    </div>
+    <div class="panel">
+      <h3>Forgó: kereket forgatunk</h3>
+      <svg viewBox="0 0 340 215" role="img" aria-label="Kerék a tengelyén, a peremén F erő hat, ez forgatónyomatékot ad">
+        <g id="wheel" transform="translate(150 100)">
+          <circle id="wc" r="70" fill="var(--accent-soft)" stroke="var(--p2)" stroke-width="3"/>
+          <line id="sp1" x1="0" y1="0" x2="0" y2="-70" stroke="var(--p2)" stroke-width="2"/>
+          <line id="sp2" x1="0" y1="0" x2="60" y2="35" stroke="var(--p2)" stroke-width="2"/>
+          <line id="sp3" x1="0" y1="0" x2="-60" y2="35" stroke="var(--p2)" stroke-width="2"/>
+          <circle id="dotw" cx="0" cy="-58" r="7" fill="var(--p5)"/>
+        </g>
+        <circle cx="150" cy="100" r="5" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/>
+        <line id="wf" stroke="var(--p1)" stroke-width="4" marker-end="url(#ah)"/>
+        <text id="wfl" style="fill:var(--p1);font-weight:600">F</text>
+        <line id="rl" x1="150" y1="100" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
+        <text id="rt" style="fill:var(--muted)">R</text>
+        <text x="10" y="208" style="fill:var(--p5)" id="pl"></text>
+      </svg>
+    </div>
+  </div>
+  <div class="ctrl"><label for="F">F, az erő</label><input id="F" type="range" min="1" max="10" step="0.5" value="4"><output id="Fo"></output></div>
+  <div class="ctrl"><label for="m">m, a tömeg (kocsi és kerék is)</label><input id="m" type="range" min="1" max="8" step="0.5" value="2"><output id="mo"></output></div>
+  <div class="ctrl"><label for="R">R, a kerék sugara</label><input id="R" type="range" min="0.2" max="0.6" step="0.05" value="0.4"><output id="Ro"></output></div>
+  <div class="btns"><button type="button" id="go">Indítás (mindkettő)</button><button type="button" id="stop">Megállítás</button><button type="button" id="reset">Vissza</button></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Egyenes vonalú</th><th>érték</th><th>Forgó párja</th><th>érték</th><th>Mit jelent</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="lede">Próbáld ki: növeld R-t. A kocsi ugyanúgy mozog, de a kerék lassabban gyorsul, mert Θ = ½mR² négyzetesen nő, a nyomaték M = F·R csak egyszeresen. Növeld m-et: mindkettő lassabban gyorsul.</p>
+</section>
+
+<section>
+  <h2>2. A szótár kártyákon</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section>
+  <h2>3. Gyakorlás</h2>
+  <div class="quiz">
+    <div class="score" id="score"></div>
+    <div class="qq" id="qq"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <div class="btns"><button type="button" id="next">Következő kérdés</button></div>
+  </div>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(v,d)=>(Math.abs(v)<5e-4?0:v).toFixed(d).replace('.',',');
+const PAIRS=[
+ {c:'--p1', lin:'F', linN:'erő', rot:'M', rotN:'forgatónyomaték', unit:'N·m', mean:'ami gyorsít / forgásba hoz', say:'em', hook:'M mint „megforgat”. M = F · erőkar: ugyanaz az erő messzebbről jobban forgat (kilincs).'},
+ {c:'--p2', lin:'m', linN:'tömeg', rot:'Θ', rotN:'tehetetlenségi nyomaték', unit:'kg·m²', mean:'mennyire nehéz felgyorsítani', say:'théta', hook:'Θ a forgás „tömege”. Θ = Σ m·r²: nemcsak a tömeg számít, hanem az is, milyen messze van a tengelytől.'},
+ {c:'--p3', lin:'a', linN:'gyorsulás', rot:'β', rotN:'szöggyorsulás', unit:'1/s²', mean:'milyen gyorsan nő a sebesség', say:'béta', hook:'β = M / Θ, mint a = F / m. A „b” betű az „a” után jön: β az a forgós párja.'},
+ {c:'--p4', lin:'v', linN:'sebesség', rot:'ω', rotN:'szögsebesség', unit:'1/s', mean:'milyen gyorsan mozog / forog', say:'omega', hook:'ω úgy néz ki, mint egy w (mint „wheel”, kerék). ω = β·t, mint v = a·t. A perem sebessége v = R·ω.'},
+ {c:'--p5', lin:'s', linN:'út', rot:'φ', rotN:'elfordulás szöge', unit:'rad', mean:'mennyit ment / fordult', say:'fí', hook:'φ = ½·β·t², mint s = ½·a·t². Egy teljes fordulat 2π ≈ 6,28 rad. A lehúzott fonal s = R·φ.'},
+ {c:'--p6', lin:'p', linN:'lendület', rot:'N', rotN:'perdület', unit:'kg·m²/s', mean:'mennyi mozgás van benne', say:'en', hook:'N = Θ·ω, mint p = m·v. Külső nyomaték nélkül N állandó (piruettező korcsolyázó), mint ahogy külső erő nélkül p állandó.'},
+];
+const EN={c:'--p3', lin:'½mv²', rot:'½Θω²'};
+let F=4,m=2,R=0.4,t=0,run=false;
+function vals(){
+  const a=F/m, v=a*t, s=0.5*a*t*t, p=m*v;
+  const M=F*R, TH=0.5*m*R*R, B=M/TH, w=B*t, phi=0.5*B*t*t, N=TH*w;
+  return {a,v,s,p,M,TH,B,w,phi,N,Elin:0.5*m*v*v,Erot:0.5*TH*w*w};
+}
+function rows(){
+  const V=vals();
+  const L=[[F,'N',V.M,'N·m'],[m,'kg',V.TH,'kg·m²'],[V.a,'m/s²',V.B,'1/s²'],[V.v,'m/s',V.w,'1/s'],[V.s,'m',V.phi,'rad'],[V.p,'kg·m/s',V.N,'kg·m²/s']];
+  let h='';
+  PAIRS.forEach((P,i)=>{const [lv,lu,rv,ru]=L[i];
+    h+=`<tr style="--c:var(${P.c})"><td class="sym" style="color:var(${P.c})">${P.lin} <span style="font-weight:400;font-family:var(--body);font-size:.88rem;color:var(--muted)">${P.linN}</span></td><td class="v">${fmt(lv,2)} ${lu}</td><td class="sym" style="color:var(${P.c})">${P.rot} <span style="font-weight:400;font-family:var(--body);font-size:.88rem;color:var(--muted)">${P.rotN}</span></td><td class="v">${fmt(rv,2)} ${ru}</td><td>${P.mean}</td></tr>`;});
+  h+=`<tr style="--c:var(--muted)"><td class="sym">E = ½mv²</td><td class="v">${fmt(V.Elin,2)} J</td><td class="sym">E = ½Θω²</td><td class="v">${fmt(V.Erot,2)} J</td><td>mozgási energia</td></tr>`;
+  h+=`<tr style="--c:var(--muted)"><td class="sym">F = m·a</td><td></td><td class="sym">M = Θ·β</td><td></td><td>az alapegyenlet</td></tr>`;
+  $('rows').innerHTML=h;
+}
+function draw(){
+  const V=vals();
+  $('Fo').textContent=fmt(F,1)+' N'; $('mo').textContent=fmt(m,1)+' kg'; $('Ro').textContent=fmt(R,2)+' m';
+  const x=40+((V.s*40)%260);
+  $('cart').setAttribute('transform',`translate(${x} 150)`);
+  const L=20+F*6; $('fa').setAttribute('x1',x-34-L);$('fa').setAttribute('x2',x-36);$('fa').setAttribute('y1',124);$('fa').setAttribute('y2',124);
+  $('fl').setAttribute('x',x-34-L);$('fl').setAttribute('y',114);
+  $('sl').textContent='s = '+fmt(V.s,2)+' m,  v = '+fmt(V.v,2)+' m/s';
+  const r=60*R/0.6+20; $('wc').setAttribute('r',r);
+  $('sp1').setAttribute('y2',-r);$('sp2').setAttribute('x2',r*0.866);$('sp2').setAttribute('y2',r*0.5);$('sp3').setAttribute('x2',-r*0.866);$('sp3').setAttribute('y2',r*0.5);
+  $('dotw').setAttribute('cy',-r+12);
+  $('wheel').setAttribute('transform',`translate(150 100) rotate(${V.phi*180/Math.PI})`);
+  const ty=100-r; $('wf').setAttribute('x1',150);$('wf').setAttribute('y1',ty);$('wf').setAttribute('x2',150+L);$('wf').setAttribute('y2',ty);
+  $('wfl').setAttribute('x',150+L+6);$('wfl').setAttribute('y',ty+5);
+  $('rl').setAttribute('x2',150);$('rl').setAttribute('y2',ty);$('rt').setAttribute('x',156);$('rt').setAttribute('y',100-r/2);
+  $('pl').textContent='φ = '+fmt(V.phi,2)+' rad,  ω = '+fmt(V.w,2)+' 1/s';
+  rows();
+}
+for(const [id,set] of [['F',v=>F=v],['m',v=>m=v],['R',v=>R=v]]) $(id).addEventListener('input',e=>{set(+e.target.value);draw();});
+$('go').onclick=()=>{run=true;}; $('stop').onclick=()=>{run=false;}; $('reset').onclick=()=>{run=false;t=0;draw();};
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now; if(run){t+=dt*0.6; if(t>12)t=12; draw();} requestAnimationFrame(loop);}
+
+$('cards').innerHTML=PAIRS.map(P=>`<div class="card" style="--c:var(${P.c})"><div class="top"><span class="big">${P.rot}</span><span class="name">${P.rotN}</span></div><div class="pair">ejtsd: „${P.say}” · egység: ${P.unit} · párja: <b>${P.lin}</b> (${P.linN})</div><div class="hook">${P.hook}</div></div>`).join('');
+
+const Q=[];
+PAIRS.forEach(P=>{
+  Q.push({q:`Mi a forgós párja ennek: ${P.lin} (${P.linN})?`, a:P.rot, o:PAIRS.map(x=>x.rot)});
+  Q.push({q:`Mit jelöl a(z) ${P.rot}?`, a:P.rotN, o:PAIRS.map(x=>x.rotN)});
+});
+Q.push({q:'Mi a forgás alapegyenlete (az F = m·a párja)?', a:'M = Θ·β', o:['M = Θ·β','N = Θ·ω','M = F·R','E = ½Θω²']});
+Q.push({q:'Mi a perdület képlete (a p = m·v párja)?', a:'N = Θ·ω', o:['M = Θ·β','N = Θ·ω','φ = ½βt²','ω = β·t']});
+Q.push({q:'Mi a ω = β·t egyenes vonalú párja?', a:'v = a·t', o:['v = a·t','s = ½at²','F = m·a','p = m·v']});
+Q.push({q:'Mi a φ = ½·β·t² egyenes vonalú párja?', a:'s = ½·a·t²', o:['v = a·t','s = ½·a·t²','E = ½mv²','p = m·v']});
+let qi=-1, good=0, total=0, answered=false;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function next(){
+  qi=Math.floor(Math.random()*Q.length); answered=false; const q=Q[qi];
+  $('qq').textContent=q.q; $('fb').textContent='';
+  let opts=shuffle(q.o.filter(o=>o!==q.a)).slice(0,3); opts=shuffle(opts.concat([q.a]));
+  $('opts').innerHTML='';
+  opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{
+    if(answered)return; answered=true; total++;
+    if(o===q.a){good++;b.classList.add('right');$('fb').textContent='Jó!';}
+    else{b.classList.add('wrong');[...$('opts').children].forEach(x=>{if(x.textContent===q.a)x.classList.add('right');});$('fb').textContent='Nem, a helyes: '+q.a;}
+    $('score').textContent='Eredmény: '+good+' / '+total;
+  }; $('opts').appendChild(b);});
+}
+$('next').onclick=next;
+$('score').textContent='Eredmény: 0 / 0';
+draw(); next(); requestAnimationFrame(loop);
+</script>
+
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Képletek törtvonallal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:true}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: one column formula sheet; each topic = heading + cards; each card = name, big typeset formula, symbol meanings, on-sheet badge */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --no:#a6560b; --no-soft:#fbf0e3; --yes:#227a4b; --yes-soft:#e5f4ec;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --no:#f0b060; --no-soft:#3a2a16; --yes:#6fd39c; --yes-soft:#173326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --no:#f0b060; --no-soft:#3a2a16; --yes:#6fd39c; --yes-soft:#173326; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px solid var(--fg)}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.c .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.c b{font-size:.98rem}
+.fx{font-size:1.15rem;overflow-x:auto;padding-block:4px}
+.c small{color:var(--muted);font-size:.88rem}
+.b{font-size:.72rem;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.b.y{background:var(--yes-soft);color:var(--yes)} .b.n{background:var(--no-soft);color:var(--no)}
+.ex{background:var(--accent-soft);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+mjx-container{color:var(--fg)}
+</style>
+
+<div class="wrap">
+<a href="index.html" style="font-size:.92rem;color:var(--accent);text-decoration:none">← Vissza a tartalomjegyzékhez</a>
+
+<header style="display:flex;flex-direction:column;gap:8px">
+  <h1>Képletek törtvonallal</h1>
+  <p class="lede">A félév mechanika- és hullámtan-feladatainak képletei, rendesen szedve. A zöld <span class="b y">segédleten</span> jel azt mutatja, hogy a hivatalos segédleten rajta van, a narancs <span class="b n">fejből</span> jelűeket meg kell tanulnod. g = 10 m/s².</p>
+</header>
+
+<section>
+  <h2>Példa: a fékút (munkatétel)</h2>
+  <div class="ex">
+    <p>A súrlódás munkája egyenlő az elvesztett mozgási energiával:</p>
+    <div class="fx">\[ F_s \cdot s = \frac{1}{2}\, m v^2 \quad\Longrightarrow\quad s = \frac{\tfrac{1}{2}\, m v^2}{F_s} = \frac{\tfrac{1}{2}\cdot 1200 \cdot 30^2}{6000} = \frac{540\,000}{6000} = 90\ \text{m} \]</div>
+    <p>Ha a súrlódási együttható adott, \(F_s = \mu m g\), és a tömeg kiesik:</p>
+    <div class="fx">\[ \mu m g\, s = \frac{1}{2} m v^2 \quad\Longrightarrow\quad s = \frac{v^2}{2\mu g} = \frac{25^2}{2\cdot 0{,}8\cdot 10} = \frac{625}{16} \approx 39\ \text{m} \]</div>
+  </div>
+</section>
+
+<section>
+  <h2>Lendület, munka, energia</h2>
+  <div class="grid">
+    <div class="c"><div class="top"><b>Lendület</b><span class="b y">segédleten</span></div><div class="fx">\[ p = m\,v \]</div><small>m tömeg (kg), v sebesség (m/s)</small></div>
+    <div class="c"><div class="top"><b>Erőlökés</b><span class="b n">fejből</span></div><div class="fx">\[ F \cdot \Delta t = \Delta p \quad\Rightarrow\quad F = \frac{m\,\Delta v}{\Delta t} \]</div><small>visszapattanásnál \(\Delta v = v_1 + v_2\)</small></div>
+    <div class="c"><div class="top"><b>Munka</b><span class="b y">segédleten</span></div><div class="fx">\[ W = F \cdot s \cdot \cos\alpha \]</div><small>α az erő és az elmozdulás szöge</small></div>
+    <div class="c"><div class="top"><b>Munkatétel</b><span class="b n">fejből</span></div><div class="fx">\[ W_{\text{össz}} = \frac{1}{2} m v_2^2 - \frac{1}{2} m v_1^2 \]</div><small>a testen végzett összes munka = a mozgási energia változása</small></div>
+    <div class="c"><div class="top"><b>Energiák</b><span class="b y">segédleten</span></div><div class="fx">\[ E_m = \frac{1}{2} m v^2 \qquad E_h = m g h \qquad E_r = \frac{1}{2} D x^2 \]</div><small>mozgási, helyzeti, rugalmas</small></div>
+    <div class="c"><div class="top"><b>Rugó munkája két megnyúlás között</b><span class="b n">fejből</span></div><div class="fx">\[ W = \frac{1}{2} D \left(x_2^2 - x_1^2\right), \qquad D = \frac{m g}{x} \]</div><small>D rugóállandó (N/m)</small></div>
+    <div class="c"><div class="top"><b>Becsapódási sebesség</b><span class="b n">fejből</span></div><div class="fx">\[ v = \sqrt{2 g h}, \qquad v = \sqrt{v_0^2 + 2 g h} \]</div><small>energiamegmaradásból</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Pontrendszerek, ütközések</h2>
+  <div class="grid">
+    <div class="c"><div class="top"><b>Tökéletesen rugalmatlan ütközés</b><span class="b n">fejből</span></div><div class="fx">\[ v' = \frac{m_1 v_1 + m_2 v_2}{m_1 + m_2} \]</div><small>közös sebesség; szemben mozgónál az egyik v negatív</small></div>
+    <div class="c"><div class="top"><b>Tökéletesen rugalmas ütközés</b><span class="b n">fejből</span></div><div class="fx">\[ v_1' = \frac{m_1 - m_2}{m_1 + m_2}\, v_1 + \frac{2 m_2}{m_1 + m_2}\, v_2 \]\[ v_2' = \frac{m_2 - m_1}{m_1 + m_2}\, v_2 + \frac{2 m_1}{m_1 + m_2}\, v_1 \]</div></div>
+    <div class="c"><div class="top"><b>Ballisztikus inga</b><span class="b n">fejből</span></div><div class="fx">\[ v = \frac{m + M}{m}\,\sqrt{2 g h}, \qquad h = l\,(1 - \cos\alpha) \]</div><small>m lövedék, M hasáb, l fonálhossz</small></div>
+    <div class="c"><div class="top"><b>Tömegközéppont</b><span class="b y">segédleten</span></div><div class="fx">\[ x_S = \frac{\sum m_i x_i}{\sum m_i} \]</div></div>
+    <div class="c"><div class="top"><b>Rakéta</b><span class="b n">fejből</span></div><div class="fx">\[ F_{\text{toló}} = \frac{\Delta m}{\Delta t}\, u \;\ge\; M g \]</div><small>u a gáz kiáramlási sebessége</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Rezgések</h2>
+  <div class="grid">
+    <div class="c"><div class="top"><b>Harmonikus rezgés</b><span class="b y">segédleten</span></div><div class="fx">\[ x(t) = A \sin(\omega t + \varphi_0), \qquad \omega = \sqrt{\frac{D}{m}} = \frac{2\pi}{T} = 2\pi f \]</div></div>
+    <div class="c"><div class="top"><b>Periódusidő</b><span class="b y">segédleten</span></div><div class="fx">\[ T = 2\pi \sqrt{\frac{m}{D}}, \qquad T_{\text{inga}} = 2\pi \sqrt{\frac{l}{g}} \]</div><small>T ∝ √m: kétszeres T-hez négyszeres tömeg</small></div>
+    <div class="c"><div class="top"><b>Csúcsértékek</b><span class="b n">fejből</span></div><div class="fx">\[ v_{\max} = A\,\omega, \qquad a_{\max} = A\,\omega^2, \qquad E = \frac{1}{2} D A^2 \]</div></div>
+    <div class="c"><div class="top"><b>Kis rezgések F(x)-ből</b><span class="b y">segédleten</span></div><div class="fx">\[ F(x_0) = 0, \qquad \omega = \sqrt{-\frac{1}{m}\,\frac{dF}{dx}\Big|_{x_0}} \]</div><small>rezgés ott, ahol F′(x₀) &lt; 0</small></div>
+    <div class="c"><div class="top"><b>Csillapított rezgés</b><span class="b y">segédleten</span></div><div class="fx">\[ A(t) = A_0\, e^{-\beta t}, \qquad \omega_{cs} = \sqrt{\omega_0^2 - \beta^2} \]</div></div>
+    <div class="c"><div class="top"><b>β amplitúdóarányból</b><span class="b n">fejből</span></div><div class="fx">\[ \beta = \frac{\ln\!\left(\dfrac{A_0}{A}\right)}{t} \]</div><small>pl. 15 cm → 5 cm 25 s alatt: β = ln 3 / 25</small></div>
+    <div class="c"><div class="top"><b>Gerjesztett rezgés</b><span class="b y">segédleten</span></div><div class="fx">\[ A_g = \frac{a_0}{\sqrt{\left(\omega_0^2 - \omega_g^2\right)^2 + 4\beta^2 \omega_g^2}}, \qquad \frac{A_g(\omega_0)}{A_g(0)} = \frac{\omega_0}{2\beta} \]</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Merev testek</h2>
+  <div class="grid">
+    <div class="c"><div class="top"><b>Forgatónyomaték</b><span class="b y">segédleten</span></div><div class="fx">\[ M = r\,F \sin\alpha = F \cdot k \]</div><small>k az erőkar</small></div>
+    <div class="c"><div class="top"><b>Tehetetlenségi nyomaték</b><span class="b y">segédleten</span></div><div class="fx">\[ \Theta = \sum m_i l_i^2; \quad \text{korong: } \frac{1}{2} m R^2, \ \text{gömb: } \frac{2}{5} m R^2 \]</div></div>
+    <div class="c"><div class="top"><b>Steiner-tétel</b><span class="b n">fejből</span></div><div class="fx">\[ \Theta = \Theta_S + m\,s^2 \]</div><small>rúd a végén át: \(\tfrac{1}{3} m L^2\)</small></div>
+    <div class="c"><div class="top"><b>Forgás alapegyenlete</b><span class="b n">fejből</span></div><div class="fx">\[ M = \Theta\,\beta, \qquad a = R\,\beta \]</div></div>
+    <div class="c"><div class="top"><b>Perdület, forgási energia</b><span class="b y">segédleten</span></div><div class="fx">\[ N = \Theta\,\omega, \qquad E = \frac{1}{2}\Theta\,\omega^2 \]</div></div>
+    <div class="c"><div class="top"><b>Korong + lógó test</b><span class="b n">fejből</span></div><div class="fx">\[ a = \frac{m_1 g}{m_1 + \dfrac{m}{2}}, \qquad \beta = \frac{a}{R} \]</div></div>
+    <div class="c"><div class="top"><b>Gördülés lejtőn (korong)</b><span class="b n">fejből</span></div><div class="fx">\[ m g h = \frac{1}{2} m v^2 + \frac{1}{2}\Theta\,\omega^2 \;\Rightarrow\; v = \sqrt{\frac{4 g h}{3}} \]</div></div>
+    <div class="c"><div class="top"><b>Egyenletesen lassuló forgás</b><span class="b n">fejből</span></div><div class="fx">\[ \omega = \omega_0 + \beta t, \quad \varphi = \omega_0 t + \frac{1}{2}\beta t^2, \quad \beta = -\frac{\omega_0^2}{2\varphi} \]</div></div>
+    <div class="c"><div class="top"><b>Fizikai inga</b><span class="b n">fejből</span></div><div class="fx">\[ T = 2\pi\sqrt{\frac{\Theta}{m g s}} \]</div><small>s a súlypont távolsága a tengelytől</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Deformálható testek</h2>
+  <div class="grid">
+    <div class="c"><div class="top"><b>Nyújtás (Hooke)</b><span class="b y">segédleten</span></div><div class="fx">\[ \Delta l = \frac{F\, l_0}{E\, A}, \qquad \sigma = \frac{F}{A} = E\,\varepsilon, \qquad \varepsilon = \frac{\Delta l}{l_0} \]</div><small>1 MPa = 1 N/mm²; \(A = \dfrac{\pi d^2}{4}\)</small></div>
+    <div class="c"><div class="top"><b>Poisson</b><span class="b y">segédleten</span></div><div class="fx">\[ \frac{\Delta d}{d_0} = -\mu\,\frac{\Delta l}{l_0} \]</div></div>
+    <div class="c"><div class="top"><b>Szakítás, saját súly</b><span class="b n">fejből</span></div><div class="fx">\[ F_{\max} = \sigma_{sz}\, A, \qquad l_{\text{szakad}} = \frac{\sigma_{sz}}{\rho\, g} \]</div></div>
+    <div class="c"><div class="top"><b>Nyújtás munkája</b><span class="b n">fejből</span></div><div class="fx">\[ W = \frac{1}{2}\,\frac{E A}{l_0}\,\Delta l^2 \]</div></div>
+    <div class="c"><div class="top"><b>Csavarás, lehajlás</b><span class="b y">segédleten</span></div><div class="fx">\[ \varphi = \frac{2\, l}{\pi G R^4}\, M, \qquad s = \frac{l^3}{3 E I}\, F \]</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Hullámok, hang</h2>
+  <div class="grid">
+    <div class="c"><div class="top"><b>Harmonikus hullám</b><span class="b y">segédleten</span></div><div class="fx">\[ Z = A \sin(\omega t - k x), \quad k = \frac{2\pi}{\lambda}, \quad c = \lambda f = \frac{\omega}{k} \]</div></div>
+    <div class="c"><div class="top"><b>Húr</b><span class="b y">segédleten</span></div><div class="fx">\[ c = \sqrt{\frac{F}{\mu}}, \qquad l = n\,\frac{\lambda}{2} \]</div><small>μ lineáris sűrűség (kg/m); az állóhullám feltétele fejből</small></div>
+    <div class="c"><div class="top"><b>Interferencia</b><span class="b y">segédleten</span></div><div class="fx">\[ \Delta s = n\,\lambda \ (\text{erősítés}), \qquad \Delta s = \left(n + \frac{1}{2}\right)\lambda \ (\text{kioltás}) \]</div></div>
+    <div class="c"><div class="top"><b>Sípok</b><span class="b n">fejből</span></div><div class="fx">\[ \text{nyitott: } f_n = \frac{n\,c}{2 l}, \qquad \text{zárt: } f_n = \frac{(2n-1)\,c}{4 l} \]</div></div>
+    <div class="c"><div class="top"><b>Hullám energiája, intenzitás</b><span class="b n">fejből</span></div><div class="fx">\[ E = 2\pi^2 f^2 A^2 m, \qquad I = \frac{1}{2}\rho\, c\, \omega^2 A^2 \]</div></div>
+    <div class="c"><div class="top"><b>dB, Doppler</b><span class="b y">segédleten</span></div><div class="fx">\[ n = 10 \lg\frac{I}{I_0}, \qquad f' = f\,\frac{c + v_m}{c - v_f} \]</div><small>\(I_0 = 10^{-12}\) W/m²</small></div>
+  </div>
+</section>
+</div>
+
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Korong két lógó testtel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: one column; animated disc with a string over it and two hanging blocks that move until level, force arrows on both, then the typeset step-by-step solution */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --grav:#c2410c; --tens:#0f7a55; --disc:#5b4bc4; --heavy:#9d1f63; --light:#1f5fbf; --ok:#227a4b; --ok-soft:#e5f4ec;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --grav:#ff9a5c; --tens:#5fd4a2; --disc:#a99cff; --heavy:#f08ac0; --light:#8bb8ff; --ok:#6fd39c; --ok-soft:#173326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --grav:#ff9a5c; --tens:#5fd4a2; --disc:#a99cff; --heavy:#f08ac0; --light:#8bb8ff; --ok:#6fd39c; --ok-soft:#173326; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px solid var(--fg)}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:12px}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stage svg{width:100%;height:auto;display:block}
+.stage text{font-family:var(--body);font-size:14px;fill:var(--fg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:7px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.val{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.val span{display:block;font-size:.8rem;color:var(--muted)}
+.val b{font-family:var(--mono);font-size:1.05rem;font-weight:500;font-variant-numeric:tabular-nums}
+.now{border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;min-height:3.2em}
+ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
+
+<div class="wrap">
+<a href="index.html" style="font-size:.92rem;color:var(--accent);text-decoration:none">← Vissza a tartalomjegyzékhez</a>
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <h1>Korong két lógó testtel</h1>
+  <div class="task"><b>27. feladat (GYF merev 4., 10. gyakorlat):</b> Vízszintes tengely körül forgatható korong kerületén átvetett fonál egyik végére m₁, másik végére m₂ tömegű testet függesztünk. Mekkora szöggyorsulással forog a korong, ha a korong tömege m, m₁ = m és m₂ = m/2? (A fonál nem nyúlik és nem csúszik.) A testek szintkülönbsége induláskor h = 40 cm. Mekkora a korong szögsebessége, amikor a két test azonos szintbe kerül? (R = 10 cm)</div>
+  <p class="lede">A nehezebb test (m₁) lefelé indul, a könnyebb (m₂) felfelé, és közben megforgatják a korongot. Ahhoz, hogy egy szintbe kerüljenek, a nehezebbnek kell feljebb lennie az elején. Az animációban m = 2 kg (m₁ = 2 kg, m₂ = 1 kg), de az eredmény a tömegtől független.</p>
+</header>
+
+<section>
+  <h2>Nézd meg</h2>
+  <div class="stage">
+    <svg viewBox="0 0 680 440" role="img" aria-label="Korong a tetején, a rajta átvetett fonál két végén egy-egy test lóg; a nehezebb lefelé, a könnyebb felfelé mozog, amíg egy szintbe nem kerülnek">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <rect x="290" y="10" width="100" height="10" fill="var(--muted)" opacity=".5"/>
+      <line x1="340" y1="20" x2="340" y2="80" stroke="var(--muted)" stroke-width="4"/>
+      <g id="disc" transform="translate(340 80)">
+        <circle r="60" fill="var(--accent-soft)" stroke="var(--disc)" stroke-width="3"/>
+        <line x1="0" y1="0" x2="0" y2="-60" stroke="var(--disc)" stroke-width="2"/>
+        <line x1="0" y1="0" x2="52" y2="30" stroke="var(--disc)" stroke-width="2"/>
+        <line x1="0" y1="0" x2="-52" y2="30" stroke="var(--disc)" stroke-width="2"/>
+        <circle cx="0" cy="-48" r="6" fill="var(--grav)"/>
+      </g>
+      <circle cx="340" cy="80" r="5" fill="var(--surface)" stroke="var(--fg)" stroke-width="2.5"/>
+      <path d="M280 80 A60 60 0 0 1 400 80" fill="none" stroke="var(--tens)" stroke-width="2.5"/>
+      <line id="sL" x1="280" y1="80" x2="280" stroke="var(--tens)" stroke-width="2.5"/>
+      <line id="sR" x1="400" y1="80" x2="400" stroke="var(--tens)" stroke-width="2.5"/>
+      <rect id="bL" x="258" width="44" height="40" rx="4" fill="var(--light)"/>
+      <text id="tL" x="280" text-anchor="middle" style="fill:var(--surface);font-weight:600">m₂</text>
+      <rect id="bR" x="376" width="48" height="40" rx="4" fill="var(--heavy)"/>
+      <text id="tR" x="400" text-anchor="middle" style="fill:var(--surface);font-weight:600">m₁</text>
+      <line id="kL" stroke="var(--tens)" stroke-width="3.5" marker-end="url(#ah)"/>
+      <line id="gL" stroke="var(--grav)" stroke-width="3.5" marker-end="url(#ah)"/>
+      <line id="kR" stroke="var(--tens)" stroke-width="3.5" marker-end="url(#ah)"/>
+      <line id="gR" stroke="var(--grav)" stroke-width="3.5" marker-end="url(#ah)"/>
+      <text id="kLt" style="fill:var(--tens);font-weight:600">K₂ = 12,5 N</text>
+      <text id="gLt" style="fill:var(--grav);font-weight:600">10 N</text>
+      <text id="kRt" style="fill:var(--tens);font-weight:600">K₁ = 15 N</text>
+      <text id="gRt" style="fill:var(--grav);font-weight:600">20 N</text>
+      <line id="lev" x1="200" x2="480" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 5"/>
+      <line id="hbar" x1="520" x2="520" stroke="var(--muted)" stroke-width="1.5"/>
+      <text id="ht" x="528" style="fill:var(--muted)"></text>
+    </svg>
+    <div class="btns">
+      <button type="button" id="go">Elengedés</button>
+      <button type="button" id="reset">Vissza</button>
+      <button type="button" id="slow" aria-pressed="true">Lassítás: 4×</button>
+    </div>
+    <div class="vals">
+      <div class="val"><span>idő</span><b id="vt"></b></div>
+      <div class="val"><span>szintkülönbség</span><b id="vh"></b></div>
+      <div class="val"><span>testek sebessége v</span><b id="vv"></b></div>
+      <div class="val"><span>korong ω = v / R</span><b id="vw"></b></div>
+    </div>
+    <div class="now" id="now"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Hogyan működik a korong?</h2>
+  <p>Felejtsd el egy pillanatra a két testet, és nézd csak a korongot. Rá két erő hat: a két kötélerő. A fonal mindkét oldalon a korong peremén lóg le, ezért mindkét erő a perem szélén, érintő irányban, lefelé húz.</p>
+  <div class="stage">
+    <svg viewBox="0 0 680 300" role="img" aria-label="A korong önmagában: bal oldalán K₂, jobb oldalán K₁ húz lefelé, mindkettő R erőkarral">
+      <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <circle cx="340" cy="120" r="90" fill="var(--accent-soft)" stroke="var(--disc)" stroke-width="3"/>
+      <circle cx="340" cy="120" r="6" fill="var(--surface)" stroke="var(--fg)" stroke-width="2.5"/>
+      <line x1="340" y1="120" x2="250" y2="120" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <line x1="340" y1="120" x2="430" y2="120" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="285" y="110" text-anchor="middle" style="fill:var(--muted)">R</text>
+      <text x="395" y="110" text-anchor="middle" style="fill:var(--muted)">R</text>
+      <line x1="250" y1="120" x2="250" y2="215" stroke="var(--tens)" stroke-width="4" marker-end="url(#ah2)"/>
+      <line x1="430" y1="120" x2="430" y2="235" stroke="var(--tens)" stroke-width="5" marker-end="url(#ah2)"/>
+      <text x="170" y="200" style="fill:var(--tens);font-weight:600">K₂ = 12,5 N</text>
+      <text x="442" y="220" style="fill:var(--tens);font-weight:600">K₁ = 15 N</text>
+      <path d="M 300 40 A 90 90 0 0 0 250 95" fill="none" stroke="var(--light)" stroke-width="2" marker-end="url(#ah2)"/>
+      <path d="M 380 40 A 90 90 0 0 1 430 95" fill="none" stroke="var(--heavy)" stroke-width="2.5" marker-end="url(#ah2)"/>
+      <text x="150" y="40" style="fill:var(--light)">K₂ balra forgatna</text>
+      <text x="440" y="40" style="fill:var(--heavy)">K₁ jobbra forgatna</text>
+      <text x="340" y="285" text-anchor="middle" style="fill:var(--muted)">eredő nyomaték: (K₁ − K₂)·R = 2,5 N · 0,1 m = 0,25 N·m, jobbra</text>
+    </svg>
+  </div>
+  <ol>
+    <li><b>Mindkét erő forgat, de ellentétes irányba.</b> A jobb oldali K₁ az óramutató járása szerint, a bal oldali K₂ ellene. Mindkettő erőkarja <b>R</b>, mert a fonal érintőlegesen, a peremről indul. A két nyomaték különbsége az eredő:
+      \[ M = K_1 R - K_2 R = (K_1 - K_2)\, R \]</li>
+    <li><b>Az alapegyenlet: M = Θ·β.</b> Ez a forgás „Newton II.-je”. Ahogy egy testre F = m·a, úgy egy forgó testre a nyomaték adja a szöggyorsulást, és Θ játssza a tömeg szerepét. A korongé a segédleten van:
+      \[ M = \Theta\,\beta, \qquad \Theta = \frac{1}{2} m R^2 \]</li>
+    <li><b>A fonal köti össze a korongot és a testeket.</b> A fonal nem csúszik, ezért ahány cm fonal letekeredik a peremről, annyit mozdulnak a testek. A perem gyorsulása megegyezik a testekével:
+      \[ a = R\,\beta \quad\Longrightarrow\quad \beta = \frac{a}{R} \]</li>
+    <li><b>Beírva:</b>
+      \[ (K_1 - K_2)\,R = \frac{1}{2} m R^2 \cdot \frac{a}{R} \quad\Longrightarrow\quad K_1 - K_2 = \frac{1}{2}\, m\, a \]
+      Ez a mondat a lényeg: <b>a két kötélerő különbsége pont annyi, amennyi a korong felgyorsításához kell.</b></li>
+    <li><b>Miért nem egyforma a két kötélerő?</b> Ha egyformák lennének, a nyomatékuk kioltaná egymást (M = 0), a korong nem gyorsulna, és akkor a fonal sem tudna gyorsulni. A testek viszont gyorsulnak. Ezért kell, hogy a nehezebb oldalon nagyobb legyen a kötélerő. Ha a korong tömege 0 lenne (m = 0), akkor K₁ = K₂ jönne ki; ez az egyszerű csiga, amit a dinamikából ismersz.</li>
+    <li><b>Számokkal ellenőrizve</b> (m = 2 kg, R = 0,1 m, a = 2,5 m/s²):
+      \[ \Theta = \frac{1}{2}\cdot 2\cdot 0{,}1^2 = 0{,}01\ \text{kg·m}^2, \quad \beta = \frac{2{,}5}{0{,}1} = 25\ \frac{1}{\text{s}^2}, \quad M = \Theta\beta = 0{,}25\ \text{N·m} \]
+      \[ K_1 - K_2 = \frac{M}{R} = \frac{0{,}25}{0{,}1} = 2{,}5\ \text{N} = 15 - 12{,}5\ \checkmark \]</li>
+  </ol>
+  <div class="now"><b>Recept minden „korong + fonál + test” feladathoz:</b> 1) minden lógó testre Newton II. (F = m·a, a saját kötélerejével); 2) a korongra M = Θ·β, ahol M a kötélerők nyomatéka (erő · R); 3) a kapcsolat: a = R·β; 4) add össze az egyenleteket, a kötélerők kiesnek, és megkapod a-t. A 26. feladat (egy lógó test) ugyanez, csak ott K₂ helyett nincs semmi a másik oldalon.</div>
+</section>
+
+<section>
+  <h2>Levezetés</h2>
+  <ol>
+    <li><b>A nehezebb test (m₁) lefelé gyorsul.</b> Lefelé a súlya, felfelé a saját oldali kötélerő, K₁ húzza:
+      \[ m_1 g - K_1 = m_1 a \]</li>
+    <li><b>A könnyebb test (m₂) felfelé gyorsul</b> ugyanakkora a-val (a fonál nem nyúlik):
+      \[ K_2 - m_2 g = m_2 a \]</li>
+    <li><b>A korong.</b> A két oldalon különböző a kötélerő; a különbségük forgat. Θ = ½mR² (segédleten), β = a/R:
+      \[ (K_1 - K_2)\,R = \frac{1}{2} m R^2 \cdot \frac{a}{R} \quad\Longrightarrow\quad K_1 - K_2 = \frac{1}{2}\, m\, a \]</li>
+    <li><b>A három egyenletet összeadva K₁ és K₂ kiesik:</b>
+      \[ (m_1 - m_2)\, g = \left(m_1 + m_2 + \frac{m}{2}\right) a \quad\Longrightarrow\quad a = \frac{(m_1 - m_2)\, g}{m_1 + m_2 + \dfrac{m}{2}} \]</li>
+    <li><b>Behelyettesítve m₁ = m, m₂ = m/2:</b>
+      \[ a = \frac{\dfrac{m}{2}\, g}{m + \dfrac{m}{2} + \dfrac{m}{2}} = \frac{\dfrac{m}{2}\, g}{2m} = \frac{g}{4} = 2{,}5\ \frac{\text{m}}{\text{s}^2} \]</li>
+    <li><b>Szöggyorsulás:</b>
+      \[ \beta = \frac{a}{R} = \frac{2{,}5}{0{,}1} = 25\ \frac{1}{\text{s}^2} \]</li>
+    <li><b>Mikor kerülnek egy szintbe?</b> Az egyik s-et süllyed, a másik s-et emelkedik, így a különbség 2s-sel csökken. A 40 cm eltűnéséhez <b>mindkettő 20 cm-t</b> mozdul:
+      \[ s = \frac{h}{2} = 0{,}2\ \text{m} \qquad v = \sqrt{2 a s} = \sqrt{2 \cdot 2{,}5 \cdot 0{,}2} = 1\ \frac{\text{m}}{\text{s}} \]</li>
+    <li><b>A korong szögsebessége ekkor:</b>
+      \[ \omega = \frac{v}{R} = \frac{1}{0{,}1} = 10\ \frac{1}{\text{s}} \]</li>
+    <li><b>Ellenőrzés energiával</b> (m = 2 kg): a nehezebb 0,2 m-t süllyed, a könnyebb 0,2 m-t emelkedik.
+      \[ \Delta E_h = (m_1 - m_2)\, g\, s = 1 \cdot 10 \cdot 0{,}2 = 2\ \text{J} \]
+      \[ \frac{1}{2}(m_1 + m_2)\, v^2 + \frac{1}{2}\Theta\,\omega^2 = \frac{1}{2}\cdot 3 \cdot 1^2 + \frac{1}{2}\cdot 0{,}01 \cdot 10^2 = 1{,}5 + 0{,}5 = 2\ \text{J}\ \checkmark \]</li>
+  </ol>
+  <p><b>A két csapda:</b> a kötélerő a két oldalon <b>nem egyforma</b> (K₁ = 15 N, K₂ = 12,5 N), mert a különbségük forgatja a korongot. És a 40 cm-t nem egy test teszi meg, hanem a kettő együtt, fele-fele arányban.</p>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const g=10, m=2, m1=2, m2=1, R=0.1, H=0.4, S=H/2, A=(m1-m2)*g/(m1+m2+m/2), TEND=Math.sqrt(2*S/A), PX=400;
+const YR0=150, YL0=YR0+H*PX;
+let t=0, run=false, slow=4;
+const fmt=(v,d)=>(Math.abs(v)<5e-4?0:v).toFixed(d).replace('.',',');
+const set=(id,o)=>{for(const k in o)$(id).setAttribute(k,o[k]);};
+function draw(){
+  const tt=Math.min(t,TEND), s=0.5*A*tt*tt, v=A*tt, w=v/R, phi=s/R;
+  $('disc').setAttribute('transform',`translate(340 80) rotate(${phi*180/Math.PI})`);
+  const yR=YR0+s*PX, yL=YL0-s*PX;
+  set('bR',{y:yR}); set('tR',{y:yR+25}); set('sR',{y2:yR});
+  set('bL',{y:yL}); set('tL',{y:yL+25}); set('sL',{y2:yL});
+  set('kR',{x1:440,y1:yR+30,x2:440,y2:yR-30}); set('kRt',{x:446,y:yR-14});
+  set('gR',{x1:440,y1:yR+30,x2:440,y2:yR+30+60}); set('gRt',{x:446,y:yR+84});
+  set('kL',{x1:240,y1:yL+24,x2:240,y2:yL-26}); set('kLt',{x:150,y:yL-10});
+  set('gL',{x1:240,y1:yL+24,x2:240,y2:yL+24+34}); set('gLt',{x:200,y:yL+56});
+  const d=(YL0-YR0)/PX-2*s;
+  const level=d<0.002;
+  set('lev',{y1:yR+40,y2:yR+40}); $('lev').style.opacity=level?1:0;
+  set('hbar',{y1:yR+40,y2:yL+40}); $('hbar').style.opacity=level?0:1;
+  set('ht',{y:(yR+yL)/2+45}); $('ht').textContent=level?'':'különbség: '+fmt(d*100,0)+' cm';
+  $('vt').textContent=fmt(tt,2)+' s'; $('vh').textContent=fmt(d*100,1)+' cm'; $('vv').textContent=fmt(v,2)+' m/s'; $('vw').textContent=fmt(w,1)+' 1/s';
+  let msg;
+  if(t===0&&!run) msg='A nehezebb test (m₁, jobb oldalt) 40 cm-rel feljebb van. Nyomd meg az „Elengedés” gombot: a nehezebb lefelé, a könnyebb felfelé indul.';
+  else if(!level) msg='Mindkét test a = 2,5 m/s²-tel gyorsul (az egyik le, a másik fel). A kötélerők különböznek: jobb oldalt 15 N, bal oldalt 12,5 N. A 2,5 N különbség, R = 0,1 m erőkarral, forgatja a korongot: β = 25 1/s².';
+  else msg='Egy szintben vannak: mindkettő 20 cm-t mozdult. Sebességük v = 1 m/s, a korong ω = v/R = 10 1/s-mal forog.';
+  $('now').textContent=msg;
+}
+$('go').onclick=()=>{t=0;run=true;};
+$('reset').onclick=()=>{t=0;run=false;draw();};
+$('slow').onclick=()=>{slow=slow===4?1:4;$('slow').setAttribute('aria-pressed',slow===4);$('slow').textContent='Lassítás: '+(slow===4?'4×':'ki');};
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now; if(run){t+=dt/slow; if(t>=TEND){t=TEND;run=false;} draw();} requestAnimationFrame(loop);}
+draw(); requestAnimationFrame(loop);
+</script>
+
+</html>

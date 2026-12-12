@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gördülő korong a lejtőn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: one column; incline animation (rolling body vs. sliding block) with live energy bars, a shape switch, then explanation and the typeset solution */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2; --ground:#e9ecf0;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --pot:#a6560b; --kin:#c2410c; --rot:#5b4bc4; --ok:#227a4b; --ok-soft:#e5f4ec;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050; --ground:#232d39;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --pot:#f0b060; --kin:#ff9a5c; --rot:#a99cff; --ok:#6fd39c; --ok-soft:#173326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050; --ground:#232d39;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --pot:#f0b060; --kin:#ff9a5c; --rot:#a99cff; --ok:#6fd39c; --ok-soft:#173326; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px solid var(--fg)}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:12px}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stage svg{width:100%;height:auto;display:block}
+.stage text{font-family:var(--body);font-size:14px;fill:var(--fg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:7px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:.92rem}
+.bar .track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar .fill{height:100%;width:0}
+.bar b{font-family:var(--mono);font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.bar{grid-template-columns:110px minmax(0,1fr) 60px}}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.val{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.val span{display:block;font-size:.8rem;color:var(--muted)}
+.val b{font-family:var(--mono);font-size:1.05rem;font-weight:500;font-variant-numeric:tabular-nums}
+.now{border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;min-height:3.2em}
+ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
+
+<div class="wrap">
+<a href="index.html" style="font-size:.92rem;color:var(--accent);text-decoration:none">← Vissza a tartalomjegyzékhez</a>
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <h1>Gördülő korong a lejtőn</h1>
+  <div class="task"><b>29. feladat (GYF merev 6., 10–11. gyakorlat):</b> α hajlásszögű lejtőn R sugarú, m tömegű korong csúszás nélkül gördül. Mekkora sebességgel éri el a lejtő alját a h = 1,2 m magasból legördülő korong?</div>
+  <p class="lede">A trükk: a gördülő korong egyszerre halad előre és forog. A helyzeti energiája ezért két részre oszlik: mozgási és forgási energiára. Emiatt lassabb, mint egy súrlódásmentesen lecsúszó test. Lent egymás mellett látod a kettőt.</p>
+</header>
+
+<section>
+  <h2>Nézd meg</h2>
+  <div class="stage">
+    <svg viewBox="0 0 680 400" role="img" aria-label="Lejtő, rajta egy gördülő korong és összehasonlításként egy súrlódás nélkül csúszó doboz">
+      <polygon points="60,80 620,370 620,370 60,370" fill="var(--ground)" stroke="var(--muted)" stroke-width="1.5"/>
+      <line x1="40" y1="80" x2="40" y2="370" stroke="var(--muted)" stroke-width="1.5"/>
+      <line x1="34" y1="80" x2="46" y2="80" stroke="var(--muted)" stroke-width="1.5"/>
+      <line x1="34" y1="370" x2="46" y2="370" stroke="var(--muted)" stroke-width="1.5"/>
+      <text x="48" y="230" style="fill:var(--muted)">h = 1,2 m</text>
+      <g id="ghost" opacity=".45"><rect x="-22" y="-30" width="44" height="30" rx="3" fill="none" stroke="var(--fg)" stroke-width="2" stroke-dasharray="4 4"/></g>
+      <g id="disc">
+        <circle r="26" fill="var(--accent-soft)" stroke="var(--rot)" stroke-width="3"/>
+        <line x1="0" y1="0" x2="0" y2="-26" stroke="var(--rot)" stroke-width="2.5"/>
+        <line x1="0" y1="0" x2="22.5" y2="13" stroke="var(--rot)" stroke-width="2"/>
+        <line x1="0" y1="0" x2="-22.5" y2="13" stroke="var(--rot)" stroke-width="2"/>
+        <circle cx="0" cy="-20" r="4.5" fill="var(--kin)"/>
+      </g>
+      <text id="gl" style="fill:var(--muted)">csúszik (nem forog)</text>
+      <text id="dl" style="fill:var(--rot);font-weight:600">gördül</text>
+    </svg>
+    <div class="btns">
+      <button type="button" id="go">Indítás</button>
+      <button type="button" id="reset">Vissza</button>
+      <button type="button" data-k="0.5" aria-pressed="true">Korong</button>
+      <button type="button" data-k="1" aria-pressed="false">Abroncs (gyűrű)</button>
+      <button type="button" data-k="0.4" aria-pressed="false">Tömör gömb</button>
+    </div>
+    <div class="bars" aria-label="Energiák százalékban">
+      <div class="bar"><span>helyzeti (mgh)</span><div class="track"><div class="fill" id="bp" style="background:var(--pot)"></div></div><b id="vp"></b></div>
+      <div class="bar"><span>mozgási (½mv²)</span><div class="track"><div class="fill" id="bk" style="background:var(--kin)"></div></div><b id="vk"></b></div>
+      <div class="bar"><span>forgási (½Θω²)</span><div class="track"><div class="fill" id="br" style="background:var(--rot)"></div></div><b id="vr"></b></div>
+    </div>
+    <div class="vals">
+      <div class="val"><span>gördülő test sebessége</span><b id="vv"></b></div>
+      <div class="val"><span>csúszó test sebessége</span><b id="vg"></b></div>
+      <div class="val"><span>a lejtő alján (gördülő)</span><b id="vend"></b></div>
+    </div>
+    <div class="now" id="now"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Mit jelent a csúszás nélküli gördülés?</h2>
+  <ol>
+    <li><b>A korong két dolgot csinál egyszerre:</b> a középpontja v sebességgel halad lefelé, és közben ω szögsebességgel forog a saját középpontja körül.</li>
+    <li><b>„Csúszás nélkül”</b> azt jelenti, hogy az a pont, ahol a korong a lejtőhöz ér, egy pillanatra áll, nem csúszik el a lejtőn. Ilyenkor egy fordulat alatt pontosan a kerületnyi utat teszi meg (2πR), ezért a haladás és a forgás össze van kötve:
+      \[ v = R\,\omega \]
+      Ugyanez a kapcsolat, mint a fonálnál volt (a = Rβ), csak itt a lejtő „tekeri le” a kerületet.</li>
+    <li><b>A súrlódás nem visz el energiát.</b> Kell hozzá tapadási súrlódás, különben a korong csúszna. De mivel az érintkezési pont áll, ez az erő nem végez munkát. Ezért használhatjuk az energiamegmaradást.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Levezetés</h2>
+  <ol>
+    <li><b>Energiamegmaradás:</b> fent csak helyzeti energia van, lent mozgási és forgási:
+      \[ m g h = \frac{1}{2} m v^2 + \frac{1}{2}\Theta\,\omega^2 \]</li>
+    <li><b>A korong tehetetlenségi nyomatéka</b> (segédleten, táblázat) és a gördülés feltétele:
+      \[ \Theta = \frac{1}{2} m R^2, \qquad \omega = \frac{v}{R} \]</li>
+    <li><b>Behelyettesítve a forgási energiát:</b>
+      \[ \frac{1}{2}\Theta\,\omega^2 = \frac{1}{2}\cdot\frac{1}{2} m R^2 \cdot \frac{v^2}{R^2} = \frac{1}{4} m v^2 \]
+      R kiesik. A forgási energia tehát a mozgási energia fele.</li>
+    <li><b>Összeadva:</b>
+      \[ m g h = \frac{1}{2} m v^2 + \frac{1}{4} m v^2 = \frac{3}{4} m v^2 \]
+      m is kiesik.</li>
+    <li><b>Rendezve v-re:</b>
+      \[ v = \sqrt{\frac{4 g h}{3}} = \sqrt{\frac{4 \cdot 10 \cdot 1{,}2}{3}} = \sqrt{16} = 4\ \frac{\text{m}}{\text{s}} \]</li>
+  </ol>
+  <p><b>Az energia megoszlása:</b> a 3/4·mv²-ből 1/2 a mozgási és 1/4 a forgási, vagyis a helyzeti energia <b>2/3 része</b> lesz mozgási és <b>1/3 része</b> forgási energia. Ezt mutatják az ábra alatti sávok.</p>
+  <p class="lede">A szög (α) nem kell: az energiamegmaradásban csak a magasság számít. Ezért nem adta meg a feladat.</p>
+</section>
+
+<section>
+  <h2>Ugyanez más testekkel</h2>
+  <p>Az általános képlet, ha \(\Theta = k\, m R^2\):</p>
+  \[ m g h = \frac{1}{2} m v^2 (1 + k) \quad\Longrightarrow\quad v = \sqrt{\frac{2 g h}{1 + k}} \]
+  <div class="tbl"><table>
+    <thead><tr><th>Test</th><th>Θ</th><th>k</th><th>v (h = 1,2 m)</th></tr></thead>
+    <tbody>
+      <tr><td>csúszó doboz (nem forog)</td><td>–</td><td>0</td><td>√24 ≈ 4,90 m/s</td></tr>
+      <tr><td>tömör gömb</td><td>(2/5)·mR²</td><td>0,4</td><td>≈ 4,14 m/s</td></tr>
+      <tr><td><b>korong</b></td><td>(1/2)·mR²</td><td>0,5</td><td><b>4,00 m/s</b></td></tr>
+      <tr><td>abroncs (gyűrű)</td><td>mR²</td><td>1</td><td>≈ 3,46 m/s</td></tr>
+    </tbody>
+  </table></div>
+  <p>Minél több tömeg van kint a peremen (nagyobb k), annál több energia megy a forgásba, és annál lassabb. Ez egy tipikus ZH-elméleti kérdés: „gömb, korong, abroncs gördül le; melyik ér le előbb?” A gömb, aztán a korong, végül az abroncs. A tömeg és a sugár nem számít.</p>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const g=10, H=1.2, P0={x:60,y:80}, P1={x:620,y:370};
+const LPX=Math.hypot(P1.x-P0.x,P1.y-P0.y), ux=(P1.x-P0.x)/LPX, uy=(P1.y-P0.y)/LPX, nx=uy, ny=-ux;
+const sinA=(P1.y-P0.y)/LPX, L=H/sinA, SC=LPX/L, RPX=26;
+let k=0.5, t=0, run=false, slow=2.5;
+const fmt=(v,d)=>(Math.abs(v)<5e-4?0:v).toFixed(d).replace('.',',');
+function pos(s,off){return {x:P0.x+ux*s*SC+nx*off, y:P0.y+uy*s*SC+ny*off};}
+function draw(){
+  const aR=g*sinA/(1+k), aG=g*sinA;
+  const tR=Math.sqrt(2*L/aR), tG=Math.sqrt(2*L/aG);
+  const tr=Math.min(t,tR), tg=Math.min(t,tG);
+  const sR=0.5*aR*tr*tr, sG=0.5*aG*tg*tg, vR=aR*tr, vG=aG*tg;
+  const c=pos(Math.max(sR,0.05),RPX);
+  $('disc').setAttribute('transform',`translate(${c.x} ${c.y}) rotate(${(sR*SC/RPX)*180/Math.PI})`);
+  const gc=pos(Math.max(sG,0.05)+0.0,0);
+  const ang=Math.atan2(uy,ux)*180/Math.PI;
+  $('ghost').setAttribute('transform',`translate(${gc.x} ${gc.y}) rotate(${ang})`);
+  $('gl').setAttribute('x',gc.x+10);$('gl').setAttribute('y',gc.y-44);
+  $('dl').setAttribute('x',c.x-20);$('dl').setAttribute('y',c.y+56);
+  const lost=sR*sinA/H;
+  const pot=1-lost, kin=lost/(1+k), rot=lost*k/(1+k);
+  for(const [b,v,x] of [['bp','vp',pot],['bk','vk',kin],['br','vr',rot]]){$(b).style.width=(x*100)+'%';$(v).textContent=Math.round(x*100)+'%';}
+  $('vv').textContent=fmt(vR,2)+' m/s'; $('vg').textContent=fmt(vG,2)+' m/s';
+  $('vend').textContent=fmt(Math.sqrt(2*g*H/(1+k)),2)+' m/s';
+  const name=k===0.5?'korong':k===1?'abroncs':'gömb';
+  let msg;
+  if(t===0&&!run) msg='Fent minden energia helyzeti (100%). Nyomd meg az „Indítás” gombot. A szaggatott doboz súrlódás nélkül csúszik, nem forog: összehasonlításnak van ott.';
+  else if(t<tR) msg='Ahogy a '+name+' lejjebb ér, a helyzeti energia csökken. A felszabaduló energia '+Math.round(100/(1+k))+'%-a mozgási, '+Math.round(100*k/(1+k))+'%-a forgási energia lesz. A csúszó doboz semmit nem költ forgásra, ezért gyorsabb.';
+  else msg='Leért: v = '+fmt(Math.sqrt(2*g*H/(1+k)),2)+' m/s. A helyzeti energia '+Math.round(100/(1+k))+'%-a lett mozgási és '+Math.round(100*k/(1+k))+'%-a forgási. A csúszó doboz 4,90 m/s-mal ért le.';
+  $('now').textContent=msg;
+  return t>=tR&&t>=tG;
+}
+$('go').onclick=()=>{t=0;run=true;};
+$('reset').onclick=()=>{t=0;run=false;draw();};
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{k=+b.dataset.k;document.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));t=0;run=false;draw();}));
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now; if(run){t+=dt/slow; if(draw()) run=false;} requestAnimationFrame(loop);}
+draw(); requestAnimationFrame(loop);
+</script>
+
+</html>

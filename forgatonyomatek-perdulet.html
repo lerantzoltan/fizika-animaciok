@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forgatónyomaték és perdület</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<style>
+/* Layout: one reading column; each concept = explanation text, then an interactive drawing with sliders, then a live sentence that explains what you see right now */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --force:#c2410c; --force-soft:#fdeee4; --arm:#0f7a55; --arm-soft:#e3f4ec; --mass:#5b4bc4;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --force:#ff9a5c; --force-soft:#3b2416; --arm:#5fd4a2; --arm-soft:#15332a; --mass:#a99cff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --force:#ff9a5c; --force-soft:#3b2416; --arm:#5fd4a2; --arm-soft:#15332a; --mass:#a99cff; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2.1rem} h2{font-size:1.45rem;padding-bottom:6px;border-bottom:2px solid var(--fg)} h3{font-size:1.1rem}
+p{margin:0;max-width:68ch}
+.lede{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:14px}
+.f{font-family:var(--mono);font-size:.9em;background:var(--accent-soft);color:var(--fg);padding:1px 6px;border-radius:4px;white-space:nowrap}
+.key{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.key .big{font-family:var(--mono);font-size:1.25rem;color:var(--accent)}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stage svg{width:100%;height:auto;display:block}
+.stage text{font-family:var(--body);font-size:15px;fill:var(--fg)}
+.ctrl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 78px;gap:10px;align-items:center}
+.ctrl label{font-size:.95rem;color:var(--fg)}
+.ctrl output{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:520px){.ctrl{grid-template-columns:1fr 70px}.ctrl label{grid-column:1/3}}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.val{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.val span{display:block;font-size:.8rem;color:var(--muted)}
+.val b{font-family:var(--mono);font-size:1.1rem;font-weight:500;font-variant-numeric:tabular-nums}
+.now{border-left:4px solid var(--arm);background:var(--arm-soft);padding:10px 14px;border-radius:0 8px 8px 0;min-height:3.2em}
+.try{display:flex;flex-direction:column;gap:6px}
+.try button{text-align:left}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:7px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+details summary{cursor:pointer}
+details div{margin-top:6px}
+</style>
+
+<div class="wrap">
+<a href="index.html" style="font-size:.92rem;color:var(--accent);text-decoration:none">← Vissza a tartalomjegyzékhez</a>
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <h1>Forgatónyomaték és perdület</h1>
+  <p class="lede">Egy forgó test pontosan úgy viselkedik, mint egy egyenesen mozgó, csak mindennek megvan a „forgós” párja. Az erő helyett forgatónyomaték, a tömeg helyett tehetetlenségi nyomaték, a lendület helyett perdület. Lent mindegyiket kipróbálhatod: húzd a csúszkákat, és olvasd a zöld dobozt, az mindig elmondja, mit látsz éppen.</p>
+</header>
+
+<section>
+  <h2>1. Mi az a forgatónyomaték?</h2>
+  <p>Képzelj el egy ajtót. A zsanér a <b>tengely</b>. Ha a kilincsnél tolod, könnyen kinyílik. Ha a zsanér mellett tolod ugyanakkora erővel, alig mozdul. Ha pedig a zsanér felé nyomod (az ajtó síkjában), egyáltalán nem fordul el. A forgató hatás tehát nemcsak az erőtől függ, hanem attól is, <b>hol</b> és <b>milyen irányban</b> hat.</p>
+  <div class="key">
+    <span class="big">M = F · k</span>
+    <p><b>k az erőkar:</b> a tengely és az erő <b>hatásvonalának</b> (az erő meghosszabbított egyenesének) merőleges távolsága. Ha az erő a támadásponttól r távolságra hat, és a rúddal α szöget zár be, akkor <span class="f">k = r · sin α</span>, vagyis <span class="f">M = r · F · sin α</span>. Mértékegysége N·m.</p>
+  </div>
+  <div class="stage">
+    <svg id="s1" viewBox="0 0 680 320" role="img" aria-label="Rúd, amely a bal végén lévő tengely körül foroghat, a rúdon egy narancs erővel és a zöld erőkarral">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <line id="act" stroke="var(--force)" stroke-width="1" stroke-dasharray="4 5" opacity=".55"/>
+      <line id="rod" stroke="var(--muted)" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+      <line id="arm" stroke="var(--arm)" stroke-width="3" stroke-dasharray="7 5"/>
+      <line id="frc" stroke="var(--force)" stroke-width="4" marker-end="url(#ar)"/>
+      <path id="arc" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+      <text id="ta" style="fill:var(--accent);font-weight:600">α</text>
+      <circle id="P" r="6" fill="var(--force)"/>
+      <circle cx="160" cy="190" r="11" fill="var(--surface)" stroke="var(--fg)" stroke-width="2.5"/>
+      <circle cx="160" cy="190" r="3.5" fill="var(--fg)"/>
+      <text x="160" y="226" text-anchor="middle">tengely</text>
+      <text id="tF" style="fill:var(--force);font-weight:600">F</text>
+      <text id="tk" style="fill:var(--arm);font-weight:600">k (erőkar)</text>
+      <text id="tr" style="fill:var(--muted)">r</text>
+    </svg>
+    <div class="ctrl"><label for="F">F, az erő nagysága</label><input id="F" type="range" min="0" max="50" step="1" value="20"><output id="Fo"></output></div>
+    <div class="ctrl"><label for="r">r, hol hat a rúdon</label><input id="r" type="range" min="0.1" max="1" step="0.05" value="0.8"><output id="ro"></output></div>
+    <div class="ctrl"><label for="a">α, az erő és a rúd szöge</label><input id="a" type="range" min="0" max="180" step="5" value="90"><output id="ao"></output></div>
+    <div class="vals">
+      <div class="val"><span>erőkar k = r·sin α</span><b id="vk"></b></div>
+      <div class="val"><span>M = F·k</span><b id="vM"></b></div>
+      <div class="val"><span>forgatás iránya</span><b id="vd"></b></div>
+    </div>
+    <div class="now" id="now1"></div>
+  </div>
+  <div class="try">
+    <h3>Próbáld ki ezeket sorban</h3>
+    <button type="button" data-set="20,0.8,0">α = 0°: az erő a rúd mentén húz</button>
+    <button type="button" data-set="20,0.8,90">α = 90°: merőlegesen tolod</button>
+    <button type="button" data-set="20,0.8,30">α = 30°: ferdén tolod</button>
+    <button type="button" data-set="20,0.8,150">α = 150°: ferdén, a másik oldalról</button>
+    <button type="button" data-set="20,0.2,90">r = 0,2 m: a tengely közelében tolod</button>
+  </div>
+</section>
+
+<section>
+  <h2>2. Mit csinál a nyomaték? M = Θ · β</h2>
+  <p>Egyenes vonalú mozgásnál az erő gyorsít: <span class="f">F = m·a</span>. Forgásnál a forgatónyomaték <b>szöggyorsulást</b> okoz: <span class="f">M = Θ·β</span>. Itt Θ a <b>tehetetlenségi nyomaték</b>: azt mutatja, mennyire „nehéz” megforgatni a testet. Nemcsak a tömegtől függ, hanem attól is, milyen messze van a tömeg a tengelytől (<span class="f">Θ = Σ m·l²</span>). A fenti rúd 2 kg-os és 1 m hosszú, a végén forog, ezért <span class="f">Θ = ⅓·m·L² ≈ 0,67 kg·m²</span>.</p>
+  <p>Nyomd meg az <b>Elengedés</b> gombot: a rúd a fenti beállítással elkezd forogni, és egyre gyorsabban forog, amíg a nyomaték hat rá. Nagyobb M-mel gyorsabban gyorsul.</p>
+  <div class="btns"><button type="button" id="go">Elengedés</button><button type="button" id="back">Vissza alaphelyzetbe</button></div>
+  <div class="vals">
+    <div class="val"><span>β = M / Θ</span><b id="vb"></b></div>
+    <div class="val"><span>ω most (lassítva mutatva)</span><b id="vw"></b></div>
+  </div>
+</section>
+
+<section>
+  <h2>3. Mi az a perdület?</h2>
+  <p>A lendület (<span class="f">p = m·v</span>) azt mondja meg, mennyi „mozgás” van egy egyenesen haladó testben. A <b>perdület</b> ugyanez forgásra: <span class="f">N = Θ · ω</span>, ahol ω a szögsebesség.</p>
+  <div class="key">
+    <span class="big">Ha nincs külső forgatónyomaték, a perdület állandó.</span>
+    <p>Ez a <b>perdületmegmaradás</b>, és pontosan olyan, mint a lendületmegmaradás: ott „ha nincs külső erő, p állandó”. Következmény: ha Θ csökken, ω-nak nőnie kell, hogy a szorzatuk ugyanannyi maradjon.</p>
+  </div>
+  <p>A klasszikus példa a piruettező korcsolyázó: kinyújtott karral lassan forog, behúzza a karját, és felgyorsul. Senki nem lökte meg, csak a tömegét vitte közelebb a tengelyhez. Lent felülről látod a „korcsolyázót”: a középső kör a teste, a két lila golyó a keze.</p>
+  <div class="stage">
+    <svg id="s2" viewBox="0 0 680 300" role="img" aria-label="Felülnézet: forgó test két lila tömeggel, amelyek közelebb vagy távolabb húzhatók a tengelytől">
+      <circle cx="340" cy="150" r="125" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 6"/>
+      <line id="bar" stroke="var(--muted)" stroke-width="4"/>
+      <circle cx="340" cy="150" r="28" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/>
+      <line id="nose" stroke="var(--force)" stroke-width="4" stroke-linecap="round"/>
+      <circle id="m1" r="15" fill="var(--mass)"/>
+      <circle id="m2" r="15" fill="var(--mass)"/>
+      <text x="340" y="292" text-anchor="middle" style="fill:var(--muted)">felülnézet · a narancs pálca a forgást mutatja</text>
+    </svg>
+    <div class="ctrl"><label for="r2">a kezek távolsága a tengelytől</label><input id="r2" type="range" min="0.2" max="1" step="0.05" value="1"><output id="r2o"></output></div>
+    <div class="btns"><button type="button" id="kick">Megforgatás</button><button type="button" id="halt">Megállítás</button></div>
+    <div class="vals">
+      <div class="val"><span>Θ = 0,5 + 2·2 kg·r²</span><b id="vT"></b></div>
+      <div class="val"><span>ω = N / Θ</span><b id="vW"></b></div>
+      <div class="val"><span>N = Θ·ω</span><b id="vN"></b></div>
+      <div class="val"><span>forgási energia ½Θω²</span><b id="vE"></b></div>
+    </div>
+    <div class="now" id="now2"></div>
+  </div>
+</section>
+
+<section>
+  <h2>4. A két mozgás párban</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Egyenes vonalú</th><th>Forgó</th><th>Mit jelent</th></tr></thead>
+    <tbody>
+      <tr><td>erő F</td><td>forgatónyomaték M = F·k</td><td>ami megváltoztatja a mozgást</td></tr>
+      <tr><td>tömeg m</td><td>tehetetlenségi nyomaték Θ = Σm·l²</td><td>mennyire nehéz megváltoztatni</td></tr>
+      <tr><td>F = m·a</td><td>M = Θ·β</td><td>a mozgás alapegyenlete</td></tr>
+      <tr><td>lendület p = m·v</td><td>perdület N = Θ·ω</td><td>mennyi mozgás van benne</td></tr>
+      <tr><td>p′ = F</td><td>N′ = M</td><td>a változás oka a külső erő / nyomaték</td></tr>
+      <tr><td>ha F = 0, p állandó</td><td>ha M = 0, N állandó</td><td>megmaradási tétel</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>5. Ellenőrző kérdések</h2>
+  <details><summary>Mit nevezünk forgatónyomatéknak? Mitől függ?</summary><div>M = r × F, nagysága M = F·k, ahol k az erőkar (a tengely és a hatásvonal merőleges távolsága). Függ az erő nagyságától, a támadáspont helyétől és az erő irányától.</div></details>
+  <details><summary>Mondja ki a perdülettételt! Mikor marad meg a perdület?</summary><div>A perdület idő szerinti deriváltja egyenlő a külső erők forgatónyomatékával: N′ = M. Ha a külső nyomatékok eredője nulla, a perdület állandó.</div></details>
+  <details><summary>Mondjon példát a perdület megmaradására!</summary><div>Piruettező korcsolyázó: behúzza a karját, Θ csökken, ezért ω nő, mert N = Θω állandó. Hasonló: a toronyugró összegömbölyödik, hogy gyorsabban forogjon.</div></details>
+  <details><summary>Függ-e a tehetetlenségi nyomaték a szögsebességtől?</summary><div>Nem. Θ = Σm·l² csak a tömegtől, a tömeg eloszlásától és a tengely helyzetétől függ.</div></details>
+  <details><summary>Mi az erőpár? Helyettesíthető-e egy erővel?</summary><div>Két egyenlő nagyságú, ellentétes irányú, különböző hatásvonalú erő. Eredő erejük nulla, de forgatónyomatékuk nem (M = F·d), ezért egyetlen erővel nem helyettesíthető.</div></details>
+  <details><summary>Mi a merev test egyensúlyának feltétele?</summary><div>Az erők eredője nulla (nem gyorsul) és a forgatónyomatékok eredője is nulla (nem kezd forogni).</div></details>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const O={x:160,y:190}, S=440, TH=2/3;
+let phi=0, w=0, run=false;
+function fmt(x,d){return (Math.abs(x)<1e-9?0:x).toFixed(d).replace('.',',')}
+function s1(){
+  const F=+$('F').value, r=+$('r').value, ad=+$('a').value, a=ad*Math.PI/180;
+  $('Fo').textContent=F+' N'; $('ro').textContent=fmt(r,2)+' m'; $('ao').textContent=ad+'°';
+  const k=r*Math.sin(a), M=F*k;
+  $('vk').textContent=fmt(k,2)+' m'; $('vM').textContent=fmt(M,1)+' N·m';
+  $('vd').textContent= Math.abs(M)<0.05?'nem forgat': (M>0?'óramutatóval ellentétes':'óramutató járása szerint');
+  $('vb').textContent=fmt(M/TH,1)+' 1/s²'; $('vw').textContent=fmt(w,2)+' 1/s';
+  const ex=Math.cos(phi), ey=Math.sin(phi);
+  const E={x:O.x+S*ex,y:O.y-S*ey}, P={x:O.x+S*r*ex,y:O.y-S*r*ey};
+  const set=(id,o)=>{for(const k in o)$(id).setAttribute(k,o[k])};
+  set('rod',{x1:O.x,y1:O.y,x2:E.x,y2:E.y}); set('P',{cx:P.x,cy:P.y});
+  const da=phi+a, dx=Math.cos(da), dy=-Math.sin(da), L=24+F*2.6;
+  set('frc',{x1:P.x,y1:P.y,x2:P.x+dx*L,y2:P.y+dy*L}); $('frc').style.opacity=F>0?1:0;
+  set('tF',{x:P.x+dx*(L+16)-5,y:P.y+dy*(L+16)+5});
+  const AR=38, ax1=P.x+AR*ex, ay1=P.y-AR*ey, ax2=P.x+AR*dx, ay2=P.y+AR*dy;
+  $('arc').setAttribute('d', a>0.01 ? `M${ax1} ${ay1} A${AR} ${AR} 0 0 0 ${ax2} ${ay2}` : '');
+  const hm=phi+a/2; set('ta',{x:P.x+(AR+16)*Math.cos(hm)-6,y:P.y-(AR+16)*Math.sin(hm)+5});
+  $('ta').textContent='α = '+ad+'°'; $('ta').style.opacity=a>0.01?1:0;
+  set('act',{x1:P.x-dx*700,y1:P.y-dy*700,x2:P.x+dx*700,y2:P.y+dy*700});
+  const t=(O.x-P.x)*dx+(O.y-P.y)*dy, Q={x:P.x+dx*t,y:P.y+dy*t};
+  set('arm',{x1:O.x,y1:O.y,x2:Q.x,y2:Q.y});
+  const show=Math.abs(k)>0.03; $('arm').style.opacity=show?1:0; $('tk').style.opacity=show?1:0;
+  const mx=(O.x+Q.x)/2, my=(O.y+Q.y)/2; set('tk',{x:mx+10,y:my+(my<O.y?-10:22)});
+  set('tr',{x:O.x+S*r*ex/2-ey*18,y:O.y-S*r*ey/2-ex*18});
+  let msg;
+  if(F===0) msg='Nincs erő, így nincs forgatónyomaték sem.';
+  else if(!show) msg='Az erő hatásvonala (narancs szaggatott vonal) átmegy a tengelyen, ezért az erőkar nulla, és M = 0. Bármekkora erővel húzod, a rúd nem fordul el, csak a tengelyt terheli.';
+  else if(ad===90) msg='Az erő merőleges a rúdra, ilyenkor az erőkar éppen r, és adott r mellett ez a legnagyobb nyomaték: M = r·F = '+fmt(M,1)+' N·m.';
+  else msg='Az erő ferde, ezért csak egy része forgat. Az erőkar (zöld) a tengelyből a hatásvonalra húzott merőleges: k = r·sin '+ad+'° = '+fmt(k,2)+' m, kisebb, mint r. M = F·k = '+fmt(M,1)+' N·m.';
+  if(show && r<=0.25) msg+=' A tengely közelében tolod, ezért kicsi a nyomaték: ugyanaz az erő a rúd végén többször ennyit forgatna.';
+  $('now1').textContent=msg;
+}
+['F','r','a'].forEach(i=>$(i).addEventListener('input',s1));
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [F,r,a]=b.dataset.set.split(',');$('F').value=F;$('r').value=r;$('a').value=a;run=false;phi=0;w=0;s1();}));
+$('go').onclick=()=>{run=true;};
+$('back').onclick=()=>{run=false;phi=0;w=0;s1();};
+
+let th=0,N=0,spin=false;
+const Th=()=>{const r=+$('r2').value;return 0.5+4*r*r};
+function s2(){
+  const r=+$('r2').value, T=Th(), om=spin?N/T:0;
+  $('r2o').textContent=fmt(r,2)+' m';
+  $('vT').textContent=fmt(T,2)+' kg·m²'; $('vW').textContent=fmt(om,2)+' 1/s'; $('vN').textContent=fmt(T*om,2)+' kg·m²/s'; $('vE').textContent=fmt(0.5*T*om*om,2)+' J';
+  const R=r*125, c=Math.cos(th), s=Math.sin(th);
+  const set=(id,o)=>{for(const k in o)$(id).setAttribute(k,o[k])};
+  set('m1',{cx:340+R*c,cy:150-R*s}); set('m2',{cx:340-R*c,cy:150+R*s});
+  set('bar',{x1:340-R*c,y1:150+R*s,x2:340+R*c,y2:150-R*s});
+  set('nose',{x1:340,y1:150,x2:340-26*s,y2:150-26*c});
+  let msg;
+  if(!spin) msg='Nyomd meg a „Megforgatás” gombot: kinyújtott karral (r = 1 m) 1 1/s szögsebességgel indul. Utána húzd a csúszkát balra.';
+  else if(r>0.95) msg='Kinyújtott kar: Θ nagy ('+fmt(T,2)+' kg·m²), ezért lassan forog. Húzd a csúszkát balra, és figyeld ω-t és N-t.';
+  else msg='Behúzta a kezét: Θ '+fmt(4.5/T,1)+'-szer kisebb lett, ezért ω '+fmt(4.5/T,1)+'-szer nagyobb. A perdület végig ugyanannyi ('+fmt(N,2)+'), mert külső nyomaték nem hatott. A forgási energia viszont nőtt: ezt a munkát a korcsolyázó végezte, amikor behúzta a karját.';
+  $('now2').textContent=msg;
+}
+$('r2').addEventListener('input',s2);
+$('kick').onclick=()=>{N=4.5;spin=true;s2();};
+$('halt').onclick=()=>{spin=false;s2();};
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now();
+function loop(t){
+  const dt=Math.min(0.05,(t-last)/1000); last=t;
+  if(run){const F=+$('F').value,r=+$('r').value,a=+$('a').value*Math.PI/180; w+=(F*r*Math.sin(a)/TH)*dt*0.12; phi+=w*dt*0.12; s1();}
+  if(spin && !reduce){th+=(N/Th())*dt*1.5; s2();}
+  requestAnimationFrame(loop);
+}
+s1(); s2(); requestAnimationFrame(loop);
+</script>
+
+</html>

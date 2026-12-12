@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hullám a húron</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: one column; animated string wave (slowed down) with one highlighted point carrying live velocity/acceleration arrows, λ and A brackets, then explanation and typeset solution */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --wave:#5b4bc4; --pt:#c2410c; --vel:#0f7a55; --acc:#a6560b; --ok:#227a4b; --ok-soft:#e5f4ec;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --wave:#a99cff; --pt:#ff9a5c; --vel:#5fd4a2; --acc:#f0b060; --ok:#6fd39c; --ok-soft:#173326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --wave:#a99cff; --pt:#ff9a5c; --vel:#5fd4a2; --acc:#f0b060; --ok:#6fd39c; --ok-soft:#173326; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px solid var(--fg)}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:12px}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stage svg{width:100%;height:auto;display:block}
+.stage text{font-family:var(--body);font-size:14px;fill:var(--fg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:7px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.val{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.val span{display:block;font-size:.8rem;color:var(--muted)}
+.val b{font-family:var(--mono);font-size:1.05rem;font-weight:500;font-variant-numeric:tabular-nums}
+.now{border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;min-height:3.2em}
+ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
+
+<div class="wrap">
+<a href="index.html" style="font-size:.92rem;color:var(--accent);text-decoration:none">← Vissza a tartalomjegyzékhez</a>
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <h1>Hullám a húron</h1>
+  <div class="task"><b>1. feladat (GYF hullám 1., 7. gyakorlat):</b> A végtelen húron terjedő transzverzális hullám frekvenciája 50 Hz, hullámhossza 0,4 m és amplitúdója 5 mm. Írja fel a hullámfüggvényt! Adja meg a húr tetszőleges pontjának legnagyobb sebességét és legnagyobb gyorsulását!</div>
+  <p class="lede">A kulcs: a hullám jobbra halad, de a húr egy pontja csak <b>fel-le</b> rezeg, helyben. Ez a pont egy közönséges harmonikus rezgést végez, ezért a sebessége és a gyorsulása ugyanúgy számolható, mint a rezgéstanban.</p>
+</header>
+
+<section>
+  <h2>Nézd meg lassítva</h2>
+  <div class="stage">
+    <svg viewBox="0 0 680 300" role="img" aria-label="Jobbra haladó szinuszhullám egy húron; egy kiemelt narancs pont csak fel-le mozog, rajta a sebesség- és gyorsulásnyíl">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <line x1="40" y1="160" x2="640" y2="160" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <path id="wave" fill="none" stroke="var(--wave)" stroke-width="3"/>
+      <line id="trackP" stroke="var(--pt)" stroke-width="1" stroke-dasharray="2 4" opacity=".6"/>
+      <line id="vA" stroke="var(--vel)" stroke-width="4" marker-end="url(#ah)"/>
+      <line id="aA" stroke="var(--acc)" stroke-width="4" marker-end="url(#ah)"/>
+      <circle id="P" r="9" fill="var(--pt)"/>
+      <text id="vT" style="fill:var(--vel);font-weight:600">v</text>
+      <text id="aT" style="fill:var(--acc);font-weight:600">a</text>
+      <g id="lam">
+        <line id="l1" y1="52" y2="68" stroke="var(--fg)" stroke-width="1.5"/>
+        <line id="l2" y1="52" y2="68" stroke="var(--fg)" stroke-width="1.5"/>
+        <line id="l3" y1="60" y2="60" stroke="var(--fg)" stroke-width="1.5"/>
+        <text id="lt" y="48" text-anchor="middle">λ = 0,4 m</text>
+      </g>
+      <line x1="655" y1="160" x2="655" y2="100" stroke="var(--fg)" stroke-width="1.5" marker-end="url(#ah)"/>
+      <text x="662" y="134" style="fill:var(--fg)">A</text>
+      <line x1="470" y1="268" x2="620" y2="268" stroke="var(--wave)" stroke-width="2.5" marker-end="url(#ah)"/>
+      <text x="250" y="273" style="fill:var(--wave)">a hullám haladása, c = 20 m/s</text>
+    </svg>
+    <div class="btns">
+      <button type="button" id="play" aria-pressed="true">Szünet</button>
+      <button type="button" id="crest">Ugrás: a pont a csúcson</button>
+      <button type="button" id="mid">Ugrás: a pont középen</button>
+    </div>
+    <div class="vals">
+      <div class="val"><span>a pont kitérése Z</span><b id="vz"></b></div>
+      <div class="val"><span>a pont sebessége</span><b id="vv"></b></div>
+      <div class="val"><span>a pont gyorsulása</span><b id="va"></b></div>
+    </div>
+    <p class="lede">Az ábra 100-szoros lassítással megy, és az amplitúdó felnagyítva látszik (5 mm helyett). A kijelzők a valódi értékeket mutatják.</p>
+    <div class="now" id="now"></div>
+  </div>
+</section>
+
+<section>
+  <h2>1. rész: a hullámfüggvény felírása</h2>
+  <ol>
+    <li><b>Az általános alak</b> (a segédleten): egy x irányba haladó harmonikus hullám
+      \[ Z(x,t) = A\,\sin(\omega t - k x) \]
+      Itt Z a húr egy pontjának kitérése (mennyire tér el a nyugalmi helyzettől), x a pont helye a húron, t az idő.</li>
+    <li><b>A három ismeretlen betűt kell kiszámolni:</b> A, ω és k.
+      \[ A = 5\ \text{mm} = 0{,}005\ \text{m} \]
+      \[ \omega = 2\pi f = 2\pi \cdot 50 = 100\pi \approx 314\ \frac{1}{\text{s}} \]
+      \[ k = \frac{2\pi}{\lambda} = \frac{2\pi}{0{,}4} = 5\pi \approx 15{,}7\ \frac{1}{\text{m}} \]
+      Az ω az időbeli ismétlődést írja le (milyen gyorsan rezeg egy pont), a k a térbelit (milyen sűrűn ismétlődik a hullám a húr mentén).</li>
+    <li><b>Beírva:</b>
+      \[ Z(x,t) = 0{,}005 \cdot \sin(100\pi\, t - 5\pi\, x)\ \ \text{m} \]</li>
+  </ol>
+</section>
+
+<section>
+  <h2>2. rész: egy pont legnagyobb sebessége és gyorsulása</h2>
+  <ol>
+    <li><b>Rögzíts egy pontot</b> (egy x-et). Ennek a pontnak a mozgása csak az időtől függ: \(Z(t) = A\sin(\omega t - \text{állandó})\). Ez egy <b>harmonikus rezgés</b> A amplitúdóval és ω körfrekvenciával, pont, mint egy rugón rezgő test.</li>
+    <li><b>Harmonikus rezgésnél</b> (a rezgéstanból, fejből):
+      \[ v_{\max} = A\,\omega, \qquad a_{\max} = A\,\omega^2 \]</li>
+    <li><b>Behelyettesítve:</b>
+      \[ v_{\max} = 0{,}005 \cdot 100\pi = 0{,}5\pi \approx 1{,}57\ \frac{\text{m}}{\text{s}} \]
+      \[ a_{\max} = 0{,}005 \cdot (100\pi)^2 = 50\pi^2 \approx 493\ \frac{\text{m}}{\text{s}^2} \]</li>
+    <li><b>Hol van a legnagyobb?</b> A sebesség a <b>nyugalmi helyzeten</b> áthaladva a legnagyobb (ott a gyorsulás 0). A gyorsulás a <b>szélső helyzetben</b> (a hullámhegyen, -völgyben) a legnagyobb (ott a pont egy pillanatra áll). Ezt mutatják az ábrán a zöld és a narancs nyilak.</li>
+  </ol>
+  <p><b>Ne keverd össze:</b> a pont rezgési sebessége (1,57 m/s) <b>nem</b> a hullám terjedési sebessége. A hullám sebessége \(c = \lambda f = 0{,}4\cdot 50 = 20\ \text{m/s}\), ezzel a hullámhegy halad jobbra. A húr anyaga közben nem megy sehová, csak fel-le rezeg.</p>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const A=0.005, f=50, lam=0.4, w=2*Math.PI*f, k=2*Math.PI/lam;
+const X0=40, SX=500, Y0=160, SY=12000, XP=0.3, SLOW=100;
+let t=0.0005, run=true;
+const fmt=(v,d)=>(Math.abs(v)<5e-4?0:v).toFixed(d).replace('.',',');
+const Z=(x,t)=>A*Math.sin(w*t-k*x);
+function draw(){
+  let d='';for(let i=0;i<=240;i++){const x=i/240*1.2;d+=(i?'L':'M')+(X0+x*SX).toFixed(1)+' '+(Y0-Z(x,t)*SY).toFixed(1);} $('wave').setAttribute('d',d);
+  const z=Z(XP,t), v=A*w*Math.cos(w*t-k*XP), a=-w*w*z;
+  const px=X0+XP*SX, py=Y0-z*SY;
+  $('P').setAttribute('cx',px);$('P').setAttribute('cy',py);
+  $('trackP').setAttribute('x1',px);$('trackP').setAttribute('x2',px);$('trackP').setAttribute('y1',Y0-A*SY-6);$('trackP').setAttribute('y2',Y0+A*SY+6);
+  const vl=v/(A*w)*55, al=a/(A*w*w)*55;
+  $('vA').setAttribute('x1',px-16);$('vA').setAttribute('x2',px-16);$('vA').setAttribute('y1',py);$('vA').setAttribute('y2',py-vl);$('vA').style.opacity=Math.abs(vl)>4?1:0;
+  $('aA').setAttribute('x1',px+16);$('aA').setAttribute('x2',px+16);$('aA').setAttribute('y1',py);$('aA').setAttribute('y2',py-al);$('aA').style.opacity=Math.abs(al)>4?1:0;
+  $('vT').setAttribute('x',px-36);$('vT').setAttribute('y',py-vl/2+5);$('vT').style.opacity=Math.abs(vl)>4?1:0;
+  $('aT').setAttribute('x',px+24);$('aT').setAttribute('y',py-al/2+5);$('aT').style.opacity=Math.abs(al)>4?1:0;
+  let xc=((w*t-Math.PI/2)/k)%lam; if(xc<0)xc+=lam; xc+=lam;
+  const x1=X0+xc*SX, x2=X0+(xc+lam)*SX;
+  for(const [id,x] of [['l1',x1],['l2',x2]]){$(id).setAttribute('x1',x);$(id).setAttribute('x2',x);}
+  $('l3').setAttribute('x1',x1);$('l3').setAttribute('x2',x2);$('lt').setAttribute('x',(x1+x2)/2);
+  $('vz').textContent=fmt(z*1000,2)+' mm'; $('vv').textContent=fmt(v,2)+' m/s'; $('va').textContent=fmt(a,0)+' m/s²';
+  let msg;
+  if(Math.abs(z)>0.95*A) msg='A pont a szélső helyzetben van (Z ≈ ±5 mm): egy pillanatra áll (v ≈ 0), a gyorsulása itt a legnagyobb, '+fmt(Math.abs(a),0)+' m/s², és a nyugalmi helyzet felé mutat.';
+  else if(Math.abs(z)<0.15*A) msg='A pont a nyugalmi helyzeten halad át: itt a leggyorsabb, |v| ≈ '+fmt(Math.abs(v),2)+' m/s, a gyorsulása pedig közel 0.';
+  else msg='A hullám jobbra halad, de a narancs pont csak fel-le mozog a szaggatott vonalon. Zöld nyíl: a sebessége. Narancs nyíl: a gyorsulása, mindig a középvonal felé mutat.';
+  $('now').textContent=msg;
+}
+$('play').onclick=()=>{run=!run;$('play').setAttribute('aria-pressed',run);$('play').textContent=run?'Szünet':'Lejátszás';};
+$('crest').onclick=()=>{run=false;$('play').setAttribute('aria-pressed',false);$('play').textContent='Lejátszás';t=(Math.PI/2+k*XP)/w;draw();};
+$('mid').onclick=()=>{run=false;$('play').setAttribute('aria-pressed',false);$('play').textContent='Lejátszás';t=(k*XP)/w+1e-6;draw();};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){run=false;$('play').setAttribute('aria-pressed',false);$('play').textContent='Lejátszás';}
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now; if(run){t+=dt/SLOW;} draw(); requestAnimationFrame(loop);}
+draw(); requestAnimationFrame(loop);
+</script>
+
+</html>
