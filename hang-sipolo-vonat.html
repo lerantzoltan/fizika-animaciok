@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sípoló vonat a kereszteződésben</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --c1:#5b4bc4; --c2:#0f7a55; --c3:#c2410c; --c4:#8a5a2b; --c5:#2b7bb9; --c5s:#dcecf8; --wall:#7a8594;
+  --ok:#227a4b; --ok-soft:#e5f4ec; --warn:#a6560b; --warn-soft:#fbf0e3; --bad:#b42318; --bad-soft:#fdecea;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --c1:#a99cff; --c2:#5fd4a2; --c3:#ff9a5c; --c4:#d9a066; --c5:#6fb3e8; --c5s:#16283a; --wall:#8d98a7;
+  --ok:#6fd39c; --ok-soft:#173326; --warn:#f0b060; --warn-soft:#3a2a16; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --c1:#a99cff; --c2:#5fd4a2; --c3:#ff9a5c; --c4:#d9a066; --c5:#6fb3e8; --c5s:#16283a; --wall:#8d98a7;
+  --ok:#6fd39c; --ok-soft:#173326; --warn:#f0b060; --warn-soft:#3a2a16; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.back{font-size:.92rem;color:var(--accent);text-decoration:none}
+h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px solid var(--fg)}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+header{display:flex;flex-direction:column;gap:10px}
+section{display:flex;flex-direction:column;gap:12px}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stage svg{width:100%;height:auto;display:block}
+.stage text{font-family:var(--body);font-size:14px;fill:var(--fg)}
+.stage text.t1{fill:var(--c1);font-weight:600}.stage text.t2{fill:var(--c2);font-weight:600}.stage text.t3{fill:var(--c3);font-weight:600}
+.stage text.t4{fill:var(--c4);font-weight:600}.stage text.t5{fill:var(--c5);font-weight:600}.stage text.tm{fill:var(--muted)}.stage text.ts{fill:var(--muted);font-size:12px}
+.l1{stroke:var(--c1)}.l2{stroke:var(--c2)}.l3{stroke:var(--c3)}.l4{stroke:var(--c4)}.l5{stroke:var(--c5)}.lm{stroke:var(--muted)}.lg{stroke:var(--line)}.lf{stroke:var(--fg)}
+.f1{fill:var(--c1)}.f2{fill:var(--c2)}.f3{fill:var(--c3)}.f4{fill:var(--c4)}.f5{fill:var(--c5)}.fw{fill:var(--wall)}
+.ar{stroke-width:3.5;marker-end:url(#ah)} .no{fill:none} .ds{stroke-dasharray:5 5}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:7px;cursor:pointer}
+button.main{border-color:var(--accent);color:var(--accent);font-weight:600}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctrl{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 90px;gap:10px;align-items:center}
+.ctrl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:520px){.ctrl{grid-template-columns:1fr 84px}.ctrl label{grid-column:1/3}}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.val{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.val span{display:block;font-size:.8rem;color:var(--muted)}
+.val b{font-family:var(--mono);font-size:1.05rem;font-weight:500;font-variant-numeric:tabular-nums}
+.now{border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;min-height:4.8em}
+.now.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.warn{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0}
+ol,ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px} ul{gap:6px}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Vissza a tartalomjegyzékhez</a>
+
+<header>
+  <h1>Sípoló vonat a kereszteződésben</h1>
+  <div class="task"><b>Próba-ZH hangtan 8.:</b> Egy vonat sípol, mialatt áthalad egy vasúti kereszteződésen. A kereszteződésben álló megfigyelő méri mind a közeledő, mind a távolodó vonat füttyének frekvenciáját. A közeledő vonat füttyének 219 Hz, a távolodónak 184 Hz a frekvenciája. A hangsebesség 340 m/s. Határozza meg a fütty eredeti frekvenciáját és a vonat sebességét!</div>
+  <p class="lede">A mozgó vonat „utoléri” a saját maga által kibocsátott hullámokat. Előtte a hullámfrontok sűrűbbek, ez magasabb hang; mögötte ritkábbak, ez mélyebb hang. A kettőből kiszámolható, milyen gyors a vonat.</p>
+</header>
+
+<section>
+  <h2>Próbáld ki</h2>
+  <div class="stage">
+    <svg viewBox="0 0 680 260" role="img" aria-label="Haladó vonat körhullámokat bocsát ki; előtte a hullámfrontok sűrűbbek, mögötte ritkábbak; egy megfigyelő a pálya mellett áll">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <line x1="0" y1="120" x2="680" y2="120" style="stroke:var(--wall)" stroke-width="3"/><g id="rings"></g><rect id="tr" y="104" width="44" height="22" rx="4" class="f1"/>
+      <circle cx="340" cy="186" r="10" class="f3"/><text x="356" y="191" class="t3">megfigyelő</text><text id="hr" x="340" y="238" text-anchor="middle" style="font-weight:600;font-size:17px"></text>
+    </svg>
+    <div class="btns">
+      <button type="button" id="b_go" class=main>Indítás</button>
+      <button type="button" id="b_back">Vissza az elejére</button>
+      <button type="button" id="b_slow">Lassítás: 4×</button>
+      <button type="button" id="b_ex">Felnagyított sebesség</button>
+      <button type="button" id="b_s1">♪ 219 Hz</button>
+      <button type="button" id="b_s2">♪ 184 Hz</button>
+    </div>
+
+    <div class="vals">
+      <div class="val"><span>közeledve</span><b id="v_a"></b></div>
+      <div class="val"><span>távolodva</span><b id="v_b"></b></div>
+      <div class="val"><span>eredeti frekvencia</span><b id="v_f"></b></div>
+      <div class="val"><span>a vonat sebessége</span><b id="v_v"></b></div>
+    </div>
+    <div class="now" id="now"></div>
+  </div>
+  <p class="lede">Az animációban a vonat a valóságosnál gyorsabb, hogy jól látsszon a sűrűsödés. Ha kikapcsolod a „Felnagyított sebességet”, a valódi arányt látod (29,5 m/s a 340 m/s-hoz képest).</p>
+</section>
+
+<section>
+  <h2>Megoldás lépésenként</h2>
+  <ol>
+    <li><b>A képlet:</b> a megfigyelő áll, csak a forrás mozog: \[f\,^{\prime} = \frac{f}{1 - \frac{v}{c}} = 219\ \text{Hz}, \qquad f\,^{\prime\prime} = \frac{f}{1 + \frac{v}{c}} = 184\ \text{Hz}\]</li>
+    <li><b>Mindkettőből \(f\)-et kifejezve:</b> \[f = 219\left(1 - \frac{v}{c}\right) = 184\left(1 + \frac{v}{c}\right)\]</li>
+    <li><b>Rendezve \(v\)-re:</b> \[v = c\,\frac{219 - 184}{219 + 184} = 340\cdot\frac{35}{403} \approx 29{,}5\ \frac{\text{m}}{\text{s}} \approx 106\ \frac{\text{km}}{\text{h}}\]</li>
+    <li><b>Az eredeti frekvencia:</b> \[f = 219\cdot\left(1 - \frac{29{,}5}{340}\right) \approx 200\ \text{Hz}\]</li>
+  </ol>
+  <p><b>Válasz:</b> a fütty eredeti frekvenciája 200 Hz, a vonat sebessége 29,5 m/s (106 km/h).</p>
+  <div class="warn"><b>Gyakori hibák</b>
+    <ul>
+      <li>A két mért érték átlagát veszed eredeti frekvenciának (201,5 Hz). Közel van, de nem pontos.</li>
+      <li>A közeledéshez plusz jelet írsz a nevezőbe. Ellenőrzés: közeledéskor magasabb hangnak kell kijönnie.</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<script>
+const SL=[];
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>(Math.abs(v)<0.5*10**-d?0:v).toFixed(d).replace('.',',').replace('-','−');
+const NS='http://www.w3.org/2000/svg';
+const set=(e,a)=>{e=typeof e==='string'?$(e):e;for(const k in a)e.setAttribute(k,a[k]);return e};
+const txt=(id,s)=>{const e=$(id);if(e._t!==s){e._t=s;e.textContent=s}};
+const say=(h,bad)=>{const e=$('now');if(e._t!==h){e._t=h;e.innerHTML=h}e.className=bad?'now bad':'now'};
+const show=(id,v)=>{$(id).style.opacity=v?1:0};
+const mk=(p,tag,a,s)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(s!==undefined)e.textContent=s;(typeof p==='string'?$(p):p).appendChild(e);return e};
+const clear=id=>{$(id).textContent=''};
+const arrow=(id,x1,y1,x2,y2)=>{const on=Math.hypot(x2-x1,y2-y1)>5;set(id,{x1,y1,x2,y2});show(id,on);return on};
+const line=(id,x1,y1,x2,y2)=>set(id,{x1,y1,x2,y2});
+const label=(id,x,y,s)=>{set(id,{x,y});txt(id,s)};
+const path=(n,f)=>{let d='';for(let i=0;i<=n;i++){const p=f(i/n);d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}return d};
+const rad=a=>a*Math.PI/180, deg=a=>a*180/Math.PI;
+const P={}; let t=0,run=false,done=false,slow=1,PACE=1,KEEP=false,GO='Indítás';
+let tEnd=()=>Infinity, draw=()=>{}, step=null, onReset=()=>{};
+function readP(){for(const [k,d,u] of SL){P[k]=+$('s_'+k).value;txt('o_'+k,fmt(P[k],d)+(u==='°'?u:u?' '+u:''))}}
+function reset(){t=0;run=false;done=false;onReset();ui()}
+function setP(o){for(const k in o)$('s_'+k).value=o[k];readP();if(!KEEP)reset()}
+function finish(){run=false;done=true;ui()}
+function ui(){const g=$('b_go');if(g)txt('b_go',run?'Szünet':done?'Újra':t>0?'Folytatás':GO)}
+const on=(id,f)=>{$('b_'+id).onclick=f};
+const press=(id,v)=>$('b_'+id).setAttribute('aria-pressed',!!v);
+function boot(){
+  for(const [k] of SL)$('s_'+k).addEventListener('input',()=>{readP();if(!KEEP)reset()});
+  if($('b_go'))on('go',()=>{if(run)run=false;else{if(done)reset();run=true}ui()});
+  if($('b_back'))on('back',reset);
+  if($('b_slow')){press('slow',false);on('slow',()=>{slow=slow===1?0.25:1;press('slow',slow!==1)})}
+  readP();reset();let last=performance.now();
+  const loop=now=>{const dt=Math.min(0.04,(now-last)/1000);last=now;
+    if(run){const d=dt*PACE*slow;if(step)step(d);if(run){t+=d;const e=tEnd();if(t>=e){t=e;finish()}}ui()}
+    draw(dt);requestAnimationFrame(loop)};
+  draw(0);requestAnimationFrame(loop);
+}
+
+GO='Indítás';
+const C=140;let ex=true,rg=[],nx=0,ac=null;press('ex',true);on('ex',()=>{ex=!ex;press('ex',ex);reset()});
+const beep=f=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.15,n+.04);g.gain.setValueAtTime(.15,n+.9);g.gain.linearRampToValueAtTime(0,n+1.1);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+1.15)}catch(e){}};on('s1',()=>beep(219));on('s2',()=>beep(184));
+const vp=()=>ex?C*.45:C*29.5/340;tEnd=()=>640/vp();onReset=()=>{rg=[];nx=0;clear('rings')};
+draw=()=>{PACE=ex?1:2.2;while(nx<=t&&t>0){rg.push([20+vp()*nx,nx,mk('rings','circle',{cx:20+vp()*nx,cy:115,class:'l1 no','stroke-width':1.4,opacity:.5})]);nx+=.28;if(rg.length>60)rg.shift()[2].remove()}
+  for(const r of rg)r[2].setAttribute('r',Math.max(.1,C*(t-r[1])));const x=20+vp()*t;set('tr',{x:x-22});txt('v_a','219 Hz');txt('v_b','184 Hz');txt('v_f','200 Hz');txt('v_v','29,5 m/s');
+  if(t===0){txt('hr','');say('Nyomd meg az „Indítás” gombot: a vonat balról jobbra elhalad a megfigyelő előtt, és közben folyamatosan sípol (200 Hz).')}
+  else if(x<330){txt('hr','közeledik: 219 Hz-et hall');say('A vonat előtt a hullámfrontok összesűrűsödnek: rövidebb a hullámhossz, ezért magasabb hangot hallunk (219 Hz a 200 Hz helyett).')}
+  else if(x>350){txt('hr','távolodik: 184 Hz-et hall');say('A vonat mögött a hullámfrontok széthúzódnak: hosszabb a hullámhossz, ezért mélyebb hangot hallunk (184 Hz).')}
+  else{txt('hr','éppen elhalad: 200 Hz');say('Ebben a pillanatban a vonat se nem közeledik, se nem távolodik: az eredeti 200 Hz-et halljuk.')}};
+boot();
+</script>
+</body>
+</html>

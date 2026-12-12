@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ember a csónakban</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: one column; boat on water with a walking person, fixed shore ruler and a fixed centre-of-mass line, controls + live values + explanation, then the written solution and an exam write-up */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --boat:#8a5a2b; --man:#5b4bc4; --cm:#c2410c; --water:#2b7bb9; --water-soft:#dcecf8; --ok:#227a4b; --ok-soft:#e5f4ec; --warn:#a6560b; --warn-soft:#fbf0e3;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --boat:#d9a066; --man:#a99cff; --cm:#ff9a5c; --water:#6fb3e8; --water-soft:#16283a; --ok:#6fd39c; --ok-soft:#173326; --warn:#f0b060; --warn-soft:#3a2a16; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --boat:#d9a066; --man:#a99cff; --cm:#ff9a5c; --water:#6fb3e8; --water-soft:#16283a; --ok:#6fd39c; --ok-soft:#173326; --warn:#f0b060; --warn-soft:#3a2a16; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px solid var(--fg)}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:12px}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stage svg{width:100%;height:auto;display:block}
+.stage text{font-family:var(--body);font-size:14px;fill:var(--fg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:7px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctrl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 80px;gap:10px;align-items:center}
+.ctrl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:520px){.ctrl{grid-template-columns:1fr 72px}.ctrl label{grid-column:1/3}}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.val{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.val span{display:block;font-size:.8rem;color:var(--muted)}
+.val b{font-family:var(--mono);font-size:1.05rem;font-weight:500;font-variant-numeric:tabular-nums}
+.now{border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;min-height:4.8em}
+.warn{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0}
+.sheet{background:var(--surface);border:1px dashed var(--muted);border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+ol,ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px}
+ul{gap:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="index.html" style="font-size:.92rem;color:var(--accent);text-decoration:none">← Vissza a tartalomjegyzékhez</a>
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <h1>Ember a csónakban</h1>
+  <div class="task"><b>Feladat:</b> Egy 120 kg-os csónak egyik végéből egy 60 kg-os ember 3 m-t sétál a másik végébe. Mennyit mozdul el a csónak? (A víz ellenállása elhanyagolható.)</div>
+  <p class="lede">A kulcs: vízszintesen semmilyen külső erő nem hat az ember + csónak rendszerre. Ilyenkor a rendszer <b>tömegközéppontja helyben marad</b>. Ha az ember előre megy, a csónaknak hátra kell mennie, hogy a közös tömegközéppont ne mozduljon.</p>
+</header>
+
+<section>
+  <h2>Próbáld ki</h2>
+  <div class="stage">
+    <svg id="sv" viewBox="0 0 680 390" role="img" aria-label="Csónak a vízen, benne egy ember sétál az egyik végéből a másikba; a csónak közben hátrafelé csúszik, a közös tömegközéppont helyben marad">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <!-- shore ruler -->
+      <!-- ghost start marks -->
+      <line id="ghM" y1="150" y2="232" stroke="var(--man)" stroke-dasharray="4 4" opacity=".6"/>
+      <line id="ghB" y1="215" y2="350" stroke="var(--boat)" stroke-dasharray="4 4" opacity=".7"/>
+      <rect x="0" y="248" width="680" height="50" fill="var(--water-soft)"/>
+      <path id="wave" fill="none" stroke="var(--water)" stroke-width="2"/>
+      <g id="ruler"></g>
+      <g id="boatG">
+        <polygon points="0,228 330,228 310,266 20,266" fill="var(--boat)"/>
+        <rect x="0" y="222" width="330" height="7" rx="2" fill="var(--boat)" opacity=".75"/>
+        <circle cx="165" cy="247" r="4" fill="#fff" opacity=".85"/>
+      </g>
+      <g id="manG">
+        <circle cx="0" cy="150" r="11" fill="none" stroke="var(--man)" stroke-width="3.5"/>
+        <line x1="0" y1="161" x2="0" y2="196" stroke="var(--man)" stroke-width="3.5"/>
+        <line id="armL" x1="0" y1="170" stroke="var(--man)" stroke-width="3.5"/>
+        <line id="armR" x1="0" y1="170" stroke="var(--man)" stroke-width="3.5"/>
+        <line id="legL" x1="0" y1="196" stroke="var(--man)" stroke-width="3.5"/>
+        <line id="legR" x1="0" y1="196" stroke="var(--man)" stroke-width="3.5"/>
+      </g>
+      <!-- centre of mass -->
+      <line id="cmL" y1="110" y2="300" stroke="var(--cm)" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <circle id="cmD" cy="200" r="6" fill="var(--cm)"/>
+      <text id="cmT" y="104" style="fill:var(--cm);font-weight:600" text-anchor="middle">közös tömegközéppont</text>
+      <!-- displacement arrows -->
+      <line id="dM" y1="70" y2="70" stroke="var(--man)" stroke-width="3" marker-end="url(#ah)"/>
+      <text id="dMt" y="62" style="fill:var(--man);font-weight:600"></text>
+      <line id="dB" y1="350" y2="350" stroke="var(--boat)" stroke-width="3" marker-end="url(#ah)"/>
+      <text id="dBt" y="374" style="fill:var(--boat);font-weight:600"></text>
+    </svg>
+    <div class="btns">
+      <button type="button" id="go">Séta indítása</button>
+      <button type="button" id="back">Vissza az elejére</button>
+      <button type="button" id="slow" aria-pressed="false">Lassítás: 3×</button>
+      <button type="button" id="cmBtn" aria-pressed="true">Tömegközéppont mutatása</button>
+    </div>
+    <div class="ctrl"><label for="u">az ember helye a csónakban (a bal végétől)</label><input id="u" type="range" min="0" max="3" step="0.01" value="0"><output id="uo"></output></div>
+    <div class="ctrl"><label for="mm">az ember tömege</label><input id="mm" type="range" min="20" max="180" step="10" value="60"><output id="mmo"></output></div>
+    <div class="ctrl"><label for="mb">a csónak tömege</label><input id="mb" type="range" min="40" max="240" step="10" value="120"><output id="mbo"></output></div>
+    <div class="vals">
+      <div class="val"><span>az ember elmozdulása a parthoz képest</span><b id="vM"></b></div>
+      <div class="val"><span>a csónak elmozdulása a parthoz képest</span><b id="vB"></b></div>
+      <div class="val"><span>ellenőrzés: m · Δx<sub>ember</sub> = M · Δx<sub>csónak</sub></span><b id="vC"></b></div>
+      <div class="val"><span>a közös tömegközéppont helye</span><b id="vT"></b></div>
+    </div>
+    <div class="now" id="now"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Megoldás lépésenként</h2>
+  <ol>
+    <li><b>Milyen külső erők hatnak vízszintesen?</b> Semmilyen: a víz ellenállása elhanyagolható, a gravitáció és a felhajtóerő függőleges. Az ember és a csónak közötti súrlódás <b>belső erő</b> (a rendszeren belül hat), az nem számít.</li>
+    <li><b>Tömegközéppont tétele:</b> \(m\,\vec a_{tkp} = \sum \vec F_{külső} = 0\). Kezdetben minden áll, tehát a tömegközéppont végig <b>helyben marad</b>.</li>
+    <li><b>Mit jelent ez az elmozdulásokra?</b> Ha a tömegközéppont nem mozdul, a két test „súlyozott” elmozdulása kiegyenlíti egymást (a parthoz képest, ellentétes irányban):
+      \[m \cdot \Delta x_{ember} = M \cdot \Delta x_{csónak}\]</li>
+    <li><b>Vigyázz: a 3 m a csónakhoz képest értendő!</b> Ha a csónak \(s\)-t megy hátra, az ember a parthoz képest csak \(3 - s\)-t megy előre (a 3 m-ből \(s\)-t „visszavisz” a csónak).</li>
+    <li><b>Behelyettesítés:</b>
+      \[60 \cdot (3 - s) = 120 \cdot s\]
+      \[180 - 60s = 120s \;\Rightarrow\; 180 = 180s \;\Rightarrow\; s = 1\ \text{m}\]</li>
+    <li><b>Ellenőrzés:</b> az ember a parthoz képest \(3 - 1 = 2\ \text{m}\)-t ment előre, a csónak 1 m-t hátra. \(60 \cdot 2 = 120 \cdot 1 = 120\ \checkmark\)</li>
+  </ol>
+  <p><b>Válasz:</b> a csónak 1 m-t mozdul el, az emberrel ellentétes irányba.</p>
+
+  <div class="sheet">
+    <b>A megoldás röviden, képlettel</b>
+    <p>Adatok: \(m = 60\ \text{kg}\), \(M = 120\ \text{kg}\), az ember a csónakhoz képest \(L = 3\ \text{m}\)-t megy. Kérdés: \(s = ?\)</p>
+    <p>Ábra: csónak, benne az ember; nyíl előre az embernél (\(3 - s\)), nyíl hátra a csónaknál (\(s\)).</p>
+    <p>Vízszintesen nincs külső erő \(\Rightarrow\) a tömegközéppont helyben marad: \(\sum F_{külső} = 0 \Rightarrow x_{tkp} = \text{állandó}\).</p>
+    \[m\,(L - s) = M\,s \quad\Rightarrow\quad s = \frac{m\,L}{m + M} = \frac{60 \cdot 3}{180} = 1\ \text{m}\]
+    <p>Válasz: a csónak 1 m-t mozdul el, az emberrel ellentétes irányba.</p>
+  </div>
+
+  <div class="warn"><b>Gyakori hibák</b>
+    <ul>
+      <li>\(60 \cdot 3 = 120 \cdot s\)-t írsz, és \(s = 1{,}5\ \text{m}\) jön ki. Ez rossz, mert a 3 m a <b>csónakhoz</b> képest értendő, a parthoz képest az ember csak \(3 - s\)-t megy.</li>
+      <li>Kimarad az indoklás („nincs vízszintes külső erő, ezért a tömegközéppont áll”). Enélkül a megoldás hiányos.</li>
+      <li>Kimarad az irány a válaszból: a csónak <b>az emberrel ellentétes irányba</b> mozdul.</li>
+    </ul>
+  </div>
+  <p class="lede">Lendülettel is ki lehet mondani ugyanezt: kezdetben az összlendület 0, és meg is marad, tehát minden pillanatban \(m\,v_{ember} = M\,v_{csónak}\). Mivel ugyanannyi ideig mozognak, az elmozdulásaik is így aránylanak: \(60 \cdot 2 = 120 \cdot 1\). A könnyebb test megy többet.</p>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const PX=110, X0=300, L=3;
+let m=60, M=120, u=0, uT=null, slow=false, showCM=true, t=0;
+const fmt=(v,d=2)=>(Math.abs(v)<5e-4?0:v).toFixed(d).replace('.',',');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ruler (fixed to the shore / ground)
+(function(){let g='';for(let k=-2;k<=3;k++){const x=X0+k*PX;g+=`<line x1="${x}" y1="301" x2="${x}" y2="309" stroke="var(--muted)" stroke-width="1.5"/><text x="${x}" y="324" text-anchor="middle" style="fill:var(--muted);font-size:12px">${k} m</text>`;}
+ g+=`<line x1="${X0-2*PX}" y1="305" x2="${X0+3*PX}" y2="305" stroke="var(--muted)" stroke-width="1.5"/>`;
+ g+=`<text x="676" y="344" text-anchor="end" style="fill:var(--muted);font-size:12px">a parthoz rögzített skála</text>`;$('ruler').innerHTML=g;})();
+function draw(){
+  const b=-m*u/(m+M);                 // boat left end (m, ground frame)
+  const man=b+u;                      // man position (ground)
+  const cm=(m*man+M*(b+L/2))/(m+M);   // constant
+  const bx=X0+b*PX, mx=X0+man*PX, cx=X0+cm*PX;
+  $('boatG').setAttribute('transform',`translate(${bx} 0)`);
+  const ph=Math.sin(t*9)*(uT!==null?1:0);
+  $('manG').setAttribute('transform',`translate(${mx} 0)`);
+  $('legL').setAttribute('x2',-10*ph-6);$('legL').setAttribute('y2',226);
+  $('legR').setAttribute('x2',10*ph+6);$('legR').setAttribute('y2',226);
+  $('armL').setAttribute('x2',8*ph-12);$('armL').setAttribute('y2',188);
+  $('armR').setAttribute('x2',-8*ph+12);$('armR').setAttribute('y2',188);
+  $('ghM').setAttribute('x1',X0);$('ghM').setAttribute('x2',X0);
+  $('ghB').setAttribute('x1',X0);$('ghB').setAttribute('x2',X0);
+  let w='M0 252';for(let x=0;x<=680;x+=20)w+=` Q ${x+10} ${252+3*Math.sin(t*2+x/40)} ${x+20} 252`;$('wave').setAttribute('d',w);
+  for(const id of ['cmL','cmD','cmT'])$(id).style.opacity=showCM?1:0;
+  $('cmL').setAttribute('x1',cx);$('cmL').setAttribute('x2',cx);$('cmD').setAttribute('cx',cx);$('cmT').setAttribute('x',cx);
+  const dm=man, db=-b;
+  $('dM').setAttribute('x1',X0);$('dM').setAttribute('x2',mx);$('dM').style.opacity=dm>0.03?1:0;
+  $('dMt').setAttribute('x',X0+4);$('dMt').textContent=dm>0.03?'ember: '+fmt(dm)+' m előre':'';
+  $('dB').setAttribute('x1',X0);$('dB').setAttribute('x2',bx);$('dB').style.opacity=db>0.03?1:0;
+  $('dBt').setAttribute('x',bx);$('dBt').textContent=db>0.03?'csónak: '+fmt(db)+' m hátra':'';
+  $('uo').textContent=fmt(u)+' m';$('mmo').textContent=m+' kg';$('mbo').textContent=M+' kg';
+  $('vM').textContent=fmt(dm)+' m előre';$('vB').textContent=fmt(db)+' m hátra';
+  $('vC').textContent=m+'·'+fmt(dm)+' = '+M+'·'+fmt(db)+' → '+fmt(m*dm,0)+' = '+fmt(M*db,0);
+  $('vT').textContent=fmt(cm)+' m (nem változik)';
+  const sEnd=m*L/(m+M);
+  let msg;
+  if(u<0.01) msg='Az ember a csónak bal végén áll, minden nyugalomban van. A narancs szaggatott vonal a két test közös tömegközéppontja ('+fmt(cm)+' m-nél). Nyomd meg a „Séta indítása” gombot, és figyeld: ez a vonal végig helyben marad.';
+  else if(u<L-0.01) msg='Az ember lábával hátrafelé löki a csónakot (ezért ő megy előre), a csónak ugyanakkora erővel hátra megy. Ez belső erő: a közös tömegközéppont nem mozdul. Eddig az ember '+fmt(dm)+' m-t ment előre, a csónak '+fmt(db)+' m-t hátra, a parthoz képest.';
+  else msg='Az ember a csónakhoz képest 3 m-t ment, de a parthoz képest csak '+fmt(dm)+' m-t, mert közben a csónak '+fmt(db)+' m-t hátracsúszott. Ellenőrzés: '+m+'·'+fmt(dm)+' = '+M+'·'+fmt(db)+'. A képlet: s = m·L/(m+M) = '+m+'·3/'+(m+M)+' = '+fmt(sEnd)+' m.';
+  $('now').textContent=msg;
+}
+$('go').onclick=()=>{ if(u>=L-0.01) u=0; uT=L; };
+$('back').onclick=()=>{ uT=null; u=0; $('u').value=0; };
+$('slow').onclick=()=>{ slow=!slow; $('slow').setAttribute('aria-pressed',slow); };
+$('cmBtn').onclick=()=>{ showCM=!showCM; $('cmBtn').setAttribute('aria-pressed',showCM); };
+$('u').addEventListener('input',()=>{ uT=null; u=+$('u').value; });
+$('mm').addEventListener('input',()=>{ m=+$('mm').value; });
+$('mb').addEventListener('input',()=>{ M=+$('mb').value; });
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now; t+=dt*(slow?1/3:1);
+  if(uT!==null){ const v=(reduce?3:0.75)/(slow?3:1); u=Math.min(uT,u+v*dt); $('u').value=u; if(u>=uT){u=uT;uT=null;} }
+  draw(); requestAnimationFrame(loop);
+}
+draw(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

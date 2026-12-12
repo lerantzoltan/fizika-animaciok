@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acéldrót nyújtása</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --c1:#5b4bc4; --c2:#0f7a55; --c3:#c2410c; --c4:#8a5a2b; --c5:#2b7bb9; --c5s:#dcecf8; --wall:#7a8594;
+  --ok:#227a4b; --ok-soft:#e5f4ec; --warn:#a6560b; --warn-soft:#fbf0e3; --bad:#b42318; --bad-soft:#fdecea;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --c1:#a99cff; --c2:#5fd4a2; --c3:#ff9a5c; --c4:#d9a066; --c5:#6fb3e8; --c5s:#16283a; --wall:#8d98a7;
+  --ok:#6fd39c; --ok-soft:#173326; --warn:#f0b060; --warn-soft:#3a2a16; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --c1:#a99cff; --c2:#5fd4a2; --c3:#ff9a5c; --c4:#d9a066; --c5:#6fb3e8; --c5s:#16283a; --wall:#8d98a7;
+  --ok:#6fd39c; --ok-soft:#173326; --warn:#f0b060; --warn-soft:#3a2a16; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.back{font-size:.92rem;color:var(--accent);text-decoration:none}
+h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px solid var(--fg)}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+header{display:flex;flex-direction:column;gap:10px}
+section{display:flex;flex-direction:column;gap:12px}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stage svg{width:100%;height:auto;display:block}
+.stage text{font-family:var(--body);font-size:14px;fill:var(--fg)}
+.stage text.t1{fill:var(--c1);font-weight:600}.stage text.t2{fill:var(--c2);font-weight:600}.stage text.t3{fill:var(--c3);font-weight:600}
+.stage text.t4{fill:var(--c4);font-weight:600}.stage text.t5{fill:var(--c5);font-weight:600}.stage text.tm{fill:var(--muted)}.stage text.ts{fill:var(--muted);font-size:12px}
+.l1{stroke:var(--c1)}.l2{stroke:var(--c2)}.l3{stroke:var(--c3)}.l4{stroke:var(--c4)}.l5{stroke:var(--c5)}.lm{stroke:var(--muted)}.lg{stroke:var(--line)}.lf{stroke:var(--fg)}
+.f1{fill:var(--c1)}.f2{fill:var(--c2)}.f3{fill:var(--c3)}.f4{fill:var(--c4)}.f5{fill:var(--c5)}.fw{fill:var(--wall)}
+.ar{stroke-width:3.5;marker-end:url(#ah)} .no{fill:none} .ds{stroke-dasharray:5 5}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:7px;cursor:pointer}
+button.main{border-color:var(--accent);color:var(--accent);font-weight:600}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctrl{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 90px;gap:10px;align-items:center}
+.ctrl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:520px){.ctrl{grid-template-columns:1fr 84px}.ctrl label{grid-column:1/3}}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.val{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.val span{display:block;font-size:.8rem;color:var(--muted)}
+.val b{font-family:var(--mono);font-size:1.05rem;font-weight:500;font-variant-numeric:tabular-nums}
+.now{border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;min-height:4.8em}
+.now.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.warn{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0}
+ol,ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px} ul{gap:6px}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Vissza a tartalomjegyzékhez</a>
+
+<header>
+  <h1>Acéldrót nyújtása</h1>
+  <div class="task"><b>GYF szilárd testek rugalmassága 1.:</b> Mennyivel nyúlik meg az 5,652 m hosszú, 1,2 mm átmérőjű acéldrót F = 120 N húzóerő hatására? (E = 200 000 N/mm²) Mennyi a drót relatív megnyúlása? Mekkora húzófeszültség lép fel a drótban? Mekkora húzóerővel terhelhető a drót maradandó alakváltozás nélkül, ha a rugalmasság határa 230 N/mm²? Mekkora húzóerővel terhelhető ahhoz, hogy még ne szakadjon el, ha a szakítószilárdság 400 N/mm²?</div>
+  <p class="lede">A megnyúlást nem az erő önmagában, hanem a feszültség szabja meg: mekkora erő jut egy négyzetmilliméterre. Amíg a feszültség a rugalmassági határ alatt van, a drót a terhelés után visszanyeri a hosszát.</p>
+</header>
+
+<section>
+  <h2>Próbáld ki</h2>
+  <div class="stage">
+    <svg viewBox="0 0 680 370" role="img" aria-label="Terhelt acéldrót és a feszültség–megnyúlás diagram">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <rect x="40" y="18" width="150" height="10" class="fw"/><line x1="60" y1="208" x2="186" y2="208" class="lm ds" stroke-width="1"/><text x="20" y="200" class="ts">eredeti</text><text x="20" y="213" class="ts">hossz</text>
+      <line id="wi" x1="115" y1="28" x2="115" class="lm"/><line id="wi2" x1="115" x2="115" class="lm"/><g id="wt"><rect x="-26" y="0" width="52" height="38" rx="4" class="f3"/><text y="24" text-anchor="middle" id="wtx" style="fill:var(--bg);font-weight:600;font-size:12px"></text></g>
+      <line id="dl" x1="176" x2="176" y1="208" class="l3" stroke-width="2.5"/><text id="dlt" x="184" class="t3"></text><text x="20" y="360" class="ts">a megnyúlás erősen nagyítva</text>
+      <line x1="300" y1="320" x2="670" y2="320" class="lf" stroke-width="1.5"/><line x1="300" y1="20" x2="300" y2="320" class="lf" stroke-width="1.5"/>
+      <rect x="301" y="20" width="148" height="300" class="f2" opacity=".1"/><text x="375" y="310" text-anchor="middle" class="t2">rugalmas</text><text x="560" y="310" text-anchor="middle" class="tm">maradó alakváltozás</text>
+      <line x1="300" x2="670" id="q1" class="l2 ds" stroke-width="1.2"/><line x1="300" x2="670" id="q2" class="l3 ds" stroke-width="1.2"/><text id="q1t" x="664" text-anchor="end" class="t2">230 N/mm² rugalmassági határ</text><text id="q2t" x="664" text-anchor="end" class="t3">400 N/mm² szakadás</text>
+      <path id="cv" class="l1 no" stroke-width="3"/><circle id="pt" r="7" class="f1"/><text x="308" y="32" class="tm">feszültség (σ)</text><text x="670" y="342" text-anchor="end" class="tm">relatív megnyúlás (ε), vázlatos</text>
+    </svg>
+    <div class="btns">
+      <button type="button" id="b_a">120 N</button>
+      <button type="button" id="b_b">260 N: rugalmas határ</button>
+      <button type="button" id="b_c">450 N: szakadás előtt</button>
+    </div>
+    <div class="ctrl"><label for="s_F">húzóerő</label><input id="s_F" type="range" min="0" max="500" step="5" value="120"><output id="o_F"></output></div>
+    <div class="ctrl"><label for="s_d">a drót átmérője</label><input id="s_d" type="range" min="0.8" max="2" step="0.1" value="1.2"><output id="o_d"></output></div>
+    <div class="vals">
+      <div class="val"><span>keresztmetszet</span><b id="v_A"></b></div>
+      <div class="val"><span>feszültség (σ)</span><b id="v_s"></b></div>
+      <div class="val"><span>relatív megnyúlás (ε)</span><b id="v_e"></b></div>
+      <div class="val"><span>megnyúlás (Δl)</span><b id="v_l"></b></div>
+    </div>
+    <div class="now" id="now"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Megoldás lépésenként</h2>
+  <ol>
+    <li><b>Keresztmetszet:</b> \[A = r^2\pi = 0{,}6^2\cdot 3{,}14 = 1{,}13\ \text{mm}^2\]</li>
+    <li><b>Húzófeszültség:</b> \[\sigma = \frac{F}{A} = \frac{120}{1{,}13} \approx 106\ \frac{\text{N}}{\text{mm}^2}\] Ez kisebb, mint 230, tehát a drót rugalmasan viselkedik, és használható a Hooke-törvény.</li>
+    <li><b>Relatív megnyúlás:</b> \[\varepsilon = \frac{\sigma}{E} = \frac{106}{200\,000} = 5{,}3\cdot 10^{-4}\]</li>
+    <li><b>Megnyúlás:</b> \[\Delta l = \varepsilon\, l_0 = 5{,}3\cdot 10^{-4}\cdot 5652\ \text{mm} \approx 3\ \text{mm}\]</li>
+    <li><b>A két határerő:</b> \[F_{rug} = 230\cdot 1{,}13 = 260\ \text{N}, \qquad F_{szak} = 400\cdot 1{,}13 = 452\ \text{N}\]</li>
+  </ol>
+  <p><b>Válasz:</b> Δl = 3 mm, ε = 5,3·10⁻⁴, σ = 106 N/mm². Maradandó alakváltozás nélkül 260 N-nal, szakadás nélkül 452 N-nal terhelhető.</p>
+  <div class="warn"><b>Gyakori hibák</b>
+    <ul>
+      <li>Az átmérőt írod a sugár helyére. A keresztmetszet így négyszeres lenne.</li>
+      <li>A métert és a milliméter négyzetet kevered. Ha E-t N/mm²-ben használod, a hossz is legyen mm-ben.</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<script>
+const SL=[['F',0,'N'],['d',1,'mm']];
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>(Math.abs(v)<0.5*10**-d?0:v).toFixed(d).replace('.',',').replace('-','−');
+const NS='http://www.w3.org/2000/svg';
+const set=(e,a)=>{e=typeof e==='string'?$(e):e;for(const k in a)e.setAttribute(k,a[k]);return e};
+const txt=(id,s)=>{const e=$(id);if(e._t!==s){e._t=s;e.textContent=s}};
+const say=(h,bad)=>{const e=$('now');if(e._t!==h){e._t=h;e.innerHTML=h}e.className=bad?'now bad':'now'};
+const show=(id,v)=>{$(id).style.opacity=v?1:0};
+const mk=(p,tag,a,s)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(s!==undefined)e.textContent=s;(typeof p==='string'?$(p):p).appendChild(e);return e};
+const clear=id=>{$(id).textContent=''};
+const arrow=(id,x1,y1,x2,y2)=>{const on=Math.hypot(x2-x1,y2-y1)>5;set(id,{x1,y1,x2,y2});show(id,on);return on};
+const line=(id,x1,y1,x2,y2)=>set(id,{x1,y1,x2,y2});
+const label=(id,x,y,s)=>{set(id,{x,y});txt(id,s)};
+const path=(n,f)=>{let d='';for(let i=0;i<=n;i++){const p=f(i/n);d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}return d};
+const rad=a=>a*Math.PI/180, deg=a=>a*180/Math.PI;
+const P={}; let t=0,run=false,done=false,slow=1,PACE=1,KEEP=false,GO='Indítás';
+let tEnd=()=>Infinity, draw=()=>{}, step=null, onReset=()=>{};
+function readP(){for(const [k,d,u] of SL){P[k]=+$('s_'+k).value;txt('o_'+k,fmt(P[k],d)+(u==='°'?u:u?' '+u:''))}}
+function reset(){t=0;run=false;done=false;onReset();ui()}
+function setP(o){for(const k in o)$('s_'+k).value=o[k];readP();if(!KEEP)reset()}
+function finish(){run=false;done=true;ui()}
+function ui(){const g=$('b_go');if(g)txt('b_go',run?'Szünet':done?'Újra':t>0?'Folytatás':GO)}
+const on=(id,f)=>{$('b_'+id).onclick=f};
+const press=(id,v)=>$('b_'+id).setAttribute('aria-pressed',!!v);
+function boot(){
+  for(const [k] of SL)$('s_'+k).addEventListener('input',()=>{readP();if(!KEEP)reset()});
+  if($('b_go'))on('go',()=>{if(run)run=false;else{if(done)reset();run=true}ui()});
+  if($('b_back'))on('back',reset);
+  if($('b_slow')){press('slow',false);on('slow',()=>{slow=slow===1?0.25:1;press('slow',slow!==1)})}
+  readP();reset();let last=performance.now();
+  const loop=now=>{const dt=Math.min(0.04,(now-last)/1000);last=now;
+    if(run){const d=dt*PACE*slow;if(step)step(d);if(run){t+=d;const e=tEnd();if(t>=e){t=e;finish()}}ui()}
+    draw(dt);requestAnimationFrame(loop)};
+  draw(0);requestAnimationFrame(loop);
+}
+
+GO='Indítás';
+KEEP=true;for(const [b,F] of [['a',120],['b',260],['c',450]])on(b,()=>setP({F,d:1.2}));
+const ys=s=>320-s*.64,xe=s=>s<=230?s/230*148:148+(1-Math.sqrt(Math.max(0,1-(s-230)/170)))*190;set('q1',{y1:ys(230),y2:ys(230)});set('q2',{y1:ys(400),y2:ys(400)});set('q1t',{y:ys(230)+17});set('q2t',{y:ys(400)-6});set('cv',{d:path(100,u=>[300+xe(u*400),ys(u*400)])});let fall=0;
+draw=(dt=0)=>{const A=P.d*P.d/4*Math.PI,s=P.F/A,br=s>=400,e=s/2e5,x=xe(Math.min(400,s)),ex=br?96:x/338*96;fall=br?Math.min(1,fall+dt*2.2):0;
+  const yb=208+ex;set('wi',{y2:br?112:yb,'stroke-width':1.5+P.d*2});set('wi2',{y1:br?128+fall*fall*30:yb,y2:br?Math.min(322,yb+fall*fall*60):yb,'stroke-width':1.5+P.d*2});show('wi2',br);
+  const wy=Math.min(322,yb+(br?fall*fall*60:0));$('wt').setAttribute('transform',`translate(115 ${Math.min(318,wy)})`);txt('wtx',fmt(P.F,0)+' N');
+  set('dl',{y2:yb});show('dl',!br&&ex>2);label('dlt',184,212+ex/2,br||ex<2?'':'Δl');set('pt',{cx:300+x,cy:ys(Math.min(400,s))});
+  txt('v_A',fmt(A,2)+' mm²');txt('v_s',fmt(s,0)+' N/mm²');txt('v_e',s<=230?fmt(e*1e4,1)+'·10⁻⁴':'—');txt('v_l',s<=230?fmt(e*5652,2)+' mm':br?'elszakadt':'nem számolható így');
+  if(br)say('<b>Elszakadt:</b> a feszültség elérte a 400 N/mm²-es szakítószilárdságot. Ez a drót legfeljebb '+fmt(400*A,0)+' N-t bír.',true);
+  else if(s>231)say('A feszültség a rugalmassági határ fölött van: a drót a terhelés levétele után is hosszabb marad. A Hooke-törvény itt már nem érvényes.',true);
+  else say('Rugalmas tartomány: σ = '+fmt(s,0)+' N/mm², Δl = '+fmt(e*5652,2)+' mm. Ha leveszed a terhet, a drót visszanyeri az eredeti hosszát. A határ ennél a drótnál '+fmt(230*A,0)+' N.')};
+boot();
+</script>
+</body>
+</html>
