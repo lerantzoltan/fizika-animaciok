@@ -1,6 +1,6 @@
 # Fizika animációkkal
 
-Interaktív gyakorló oldal klasszikus fizikához: 37 feladat mozgó ábrával, állítható adatokkal és lépésenkénti levezetéssel.
+Interaktív gyakorló oldal klasszikus fizikához: 38 feladat mozgó ábrával, állítható adatokkal és lépésenkénti levezetéssel.
 
 **Megnyitás:** https://lerantzoltan.github.io/fizika-animaciok/
 

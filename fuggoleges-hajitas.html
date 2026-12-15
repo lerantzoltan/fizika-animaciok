@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feldobott kő 3 s múlva</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --c1:#5b4bc4; --c2:#0f7a55; --c3:#c2410c; --c4:#8a5a2b; --c5:#2b7bb9; --c5s:#dcecf8; --wall:#7a8594;
+  --ok:#227a4b; --ok-soft:#e5f4ec; --warn:#a6560b; --warn-soft:#fbf0e3; --bad:#b42318; --bad-soft:#fdecea;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --c1:#a99cff; --c2:#5fd4a2; --c3:#ff9a5c; --c4:#d9a066; --c5:#6fb3e8; --c5s:#16283a; --wall:#8d98a7;
+  --ok:#6fd39c; --ok-soft:#173326; --warn:#f0b060; --warn-soft:#3a2a16; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --c1:#a99cff; --c2:#5fd4a2; --c3:#ff9a5c; --c4:#d9a066; --c5:#6fb3e8; --c5s:#16283a; --wall:#8d98a7;
+  --ok:#6fd39c; --ok-soft:#173326; --warn:#f0b060; --warn-soft:#3a2a16; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.back{font-size:.92rem;color:var(--accent);text-decoration:none}
+h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px solid var(--fg)}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+header{display:flex;flex-direction:column;gap:10px}
+section{display:flex;flex-direction:column;gap:12px}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stage svg{width:100%;height:auto;display:block}
+.stage text{font-family:var(--body);font-size:14px;fill:var(--fg)}
+.stage text.t1{fill:var(--c1);font-weight:600}.stage text.t2{fill:var(--c2);font-weight:600}.stage text.t3{fill:var(--c3);font-weight:600}
+.stage text.t4{fill:var(--c4);font-weight:600}.stage text.t5{fill:var(--c5);font-weight:600}.stage text.tm{fill:var(--muted)}.stage text.ts{fill:var(--muted);font-size:12px}
+.l1{stroke:var(--c1)}.l2{stroke:var(--c2)}.l3{stroke:var(--c3)}.l4{stroke:var(--c4)}.l5{stroke:var(--c5)}.lm{stroke:var(--muted)}.lg{stroke:var(--line)}.lf{stroke:var(--fg)}
+.f1{fill:var(--c1)}.f2{fill:var(--c2)}.f3{fill:var(--c3)}.f4{fill:var(--c4)}.f5{fill:var(--c5)}.fw{fill:var(--wall)}
+.ar{stroke-width:3.5;marker-end:url(#ah)} .no{fill:none} .ds{stroke-dasharray:5 5}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:7px;cursor:pointer}
+button.main{border-color:var(--accent);color:var(--accent);font-weight:600}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctrl{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 90px;gap:10px;align-items:center}
+.ctrl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:520px){.ctrl{grid-template-columns:1fr 84px}.ctrl label{grid-column:1/3}}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.val{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.val span{display:block;font-size:.8rem;color:var(--muted)}
+.val b{font-family:var(--mono);font-size:1.05rem;font-weight:500;font-variant-numeric:tabular-nums}
+.now{border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;min-height:4.8em}
+.now.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.warn{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0}
+ol,ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px} ul{gap:6px}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Vissza a tartalomjegyzékhez</a>
+
+<header>
+  <h1>Feldobott kő 3 s múlva</h1>
+  <div class="task"><b>Gyakorlat 2–3., függőleges hajítások:</b> Függőlegesen felfelé dobunk egy követ 20 m/s sebességgel. Mekkora lesz a sebessége 3 s múlva? Hol lesz ekkor a test? Milyen irányban mozog ebben a pillanatban?</div>
+  <p class="lede">A kő 2 másodpercig emelkedik és lassul, a pálya tetején egy pillanatra megáll, utána gyorsulva esik vissza. A 3. másodpercben tehát már lefelé mozog. Ezt a sebesség <b>előjele</b> mutatja meg: a felfelé irány pozitív, így a lefelé mutató sebesség negatív. Az alsó grafikonon ez ott látszik, ahol a görbe a nulla alá megy.</p>
+</header>
+
+<section>
+  <h2>Próbáld ki</h2>
+  <div class="stage">
+    <svg viewBox="0 0 680 380" role="img" aria-label="Balra a feldobott kő a sebességnyíllal, jobbra fent a magassága, lent az előjeles sebessége az idő függvényében">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <g id="grid"></g>
+      <line x1="30" y1="330" x2="200" y2="330" class="lf" stroke-width="2"/>
+      <text x="30" y="354" class="tm">a feldobás helye</text>
+      <text x="36" y="40" class="t1">+ felfelé</text>
+      <line x1="262" y1="160" x2="668" y2="160" class="lf" stroke-width="1.5"/><line x1="262" y1="20" x2="262" y2="160" class="lf" stroke-width="1.5"/>
+      <line x1="262" y1="262" x2="668" y2="262" class="lf" stroke-width="1.5"/><line x1="262" y1="188" x2="262" y2="336" class="lf" stroke-width="1.5"/>
+      <text x="272" y="34" class="t1">magasság h (m)</text><text x="664" y="200" text-anchor="end" class="t5">sebesség v (m/s)</text>
+      <text x="668" y="372" text-anchor="end" class="tm">idő a feldobástól (s)</text>
+      <rect id="neg" x="262" y="262" width="406" height="74" class="f5" opacity=".08"/>
+      <text id="negt" x="270" y="330" class="ts">v &lt; 0: lefelé mozog</text>
+      <path id="gh" class="l1 no" stroke-width="2.5"/><path id="gv" class="l5 no" stroke-width="2.5"/>
+      <line id="cur" y1="20" y2="336" class="lm ds" stroke-width="1"/>
+      <line id="ml" class="l3 ds" stroke-width="1.5"/><line id="mx" y1="20" y2="336" class="l3 ds" stroke-width="1.5"/>
+      <circle id="mh" r="7" class="l3 no" stroke-width="3"/><circle id="mv" r="7" class="l3 no" stroke-width="3"/>
+      <text id="mht" class="t3"></text><text id="mvt" class="t3"></text><text id="mlt" class="t3"></text>
+      <circle id="dh" r="5" class="f1"/><circle id="dv" r="5" class="f5"/>
+      <circle id="k" cx="110" r="10" class="f1"/>
+      <line id="va" class="l5 ar"/><text id="vat" class="t5"></text>
+    </svg>
+    <div class="btns">
+      <button type="button" id="b_go" class=main>Feldobás</button>
+      <button type="button" id="b_back">Vissza az elejére</button>
+      <button type="button" id="b_slow">Lassítás: 4×</button>
+    </div>
+    <div class="ctrl"><label for="s_v0">kezdősebesség</label><input id="s_v0" type="range" min="10" max="40" step="1" value="20"><output id="o_v0"></output></div>
+    <div class="ctrl"><label for="s_T">a kérdezett időpont</label><input id="s_T" type="range" min="0.5" max="8" step="0.5" value="3"><output id="o_T"></output></div>
+    <div class="vals">
+      <div class="val"><span>idő</span><b id="v_t"></b></div>
+      <div class="val"><span>magasság</span><b id="v_h"></b></div>
+      <div class="val"><span>sebesség (+ felfelé)</span><b id="v_v"></b></div>
+      <div class="val"><span>a kérdezett időpontban</span><b id="v_m"></b></div>
+    </div>
+    <div class="now" id="now"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Megoldás lépésenként</h2>
+  <ol>
+    <li><b>Válassz irányt.</b> A felfelé irány legyen pozitív. A kezdősebesség ekkor \(+20\ \text{m/s}\), a gyorsulás pedig \(-g = -10\ \text{m/s}^2\), mert a nehézségi gyorsulás lefelé mutat, végig, a pálya tetején is.</li>
+    <li><b>Sebesség 3 s múlva:</b> \[v = v_0 - g t = 20 - 10\cdot 3 = -10\ \text{m/s}\] A sebesség <b>nagysága</b> 10 m/s, a <b>negatív előjel</b> azt jelenti, hogy a kő lefelé mozog.</li>
+    <li><b>Hol van ekkor?</b> \[h = v_0 t - \frac{g}{2}t^2 = 20\cdot 3 - 5\cdot 3^2 = 60 - 45 = 15\ \text{m}\] A kő 15 m-rel van a feldobás helye fölött.</li>
+    <li><b>Ellenőrzés a pálya tetején keresztül.</b> A kő ott áll meg, ahol \(v=0\): \(t_\text{tető} = v_0/g = 2\ \text{s}\), \(h_\text{max} = v_0^2/(2g) = 20\ \text{m}\). Utána 1 s-ig szabadon esik: \(v = 10\cdot 1 = 10\ \text{m/s}\) lefelé, és közben \(5\cdot 1^2 = 5\ \text{m}\)-t esik, \(20-5=15\ \text{m}\) ✓</li>
+    <li><b>Szimmetria:</b> az 1. másodpercben is 15 m magasan volt, akkor 10 m/s-mal felfelé. Ugyanabban a magasságban felfelé és lefelé is ugyanakkora a sebesség nagysága, csak az iránya ellentétes.</li>
+  </ol>
+  <p><b>Válasz:</b> 3 s múlva a kő sebessége 10 m/s, és <b>lefelé</b> mozog (előjelesen \(v=-10\ \text{m/s}\)). Ekkor a feldobás helye fölött 15 m-rel van. A pálya tetejét 2 s-nál, 20 m-en érte el, és 4 s-nál ér vissza a kiindulási pontba.</p>
+  <div class="warn"><b>Gyakori hibák</b>
+    <ul>
+      <li>A −10 m/s-ot úgy értelmezed, hogy a kő „lassul”. A mínusz itt az <b>irányt</b> jelenti: lefelé mozog, és közben gyorsul.</li>
+      <li>A megtett utat (20 m fel + 5 m le = 25 m) összekevered a helyzettel. A kérdés az, <b>hol</b> van a kő: 15 m-rel a feldobás helye fölött.</li>
+      <li>Azt gondolod, a pálya tetején a gyorsulás is nulla. Ott csak a sebesség nulla, a gyorsulás végig 10 m/s² lefelé.</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<script>
+const SL=[['v0',0,'m/s'],['T',1,'s']];
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>(Math.abs(v)<0.5*10**-d?0:v).toFixed(d).replace('.',',').replace('-','−');
+const NS='http://www.w3.org/2000/svg';
+const set=(e,a)=>{e=typeof e==='string'?$(e):e;for(const k in a)e.setAttribute(k,a[k]);return e};
+const txt=(id,s)=>{const e=$(id);if(e._t!==s){e._t=s;e.textContent=s}};
+const say=(h,bad)=>{const e=$('now');if(e._t!==h){e._t=h;e.innerHTML=h}e.className=bad?'now bad':'now'};
+const show=(id,v)=>{$(id).style.opacity=v?1:0};
+const mk=(p,tag,a,s)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(s!==undefined)e.textContent=s;(typeof p==='string'?$(p):p).appendChild(e);return e};
+const clear=id=>{$(id).textContent=''};
+const arrow=(id,x1,y1,x2,y2)=>{const on=Math.hypot(x2-x1,y2-y1)>5;set(id,{x1,y1,x2,y2});show(id,on);return on};
+const line=(id,x1,y1,x2,y2)=>set(id,{x1,y1,x2,y2});
+const label=(id,x,y,s)=>{set(id,{x,y});txt(id,s)};
+const path=(n,f)=>{let d='';for(let i=0;i<=n;i++){const p=f(i/n);d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}return d};
+const rad=a=>a*Math.PI/180, deg=a=>a*180/Math.PI;
+const P={}; let t=0,run=false,done=false,slow=1,PACE=1,KEEP=false,GO='Indítás';
+let tEnd=()=>Infinity, draw=()=>{}, step=null, onReset=()=>{};
+function readP(){for(const [k,d,u] of SL){P[k]=+$('s_'+k).value;txt('o_'+k,fmt(P[k],d)+(u==='°'?u:u?' '+u:''))}}
+function reset(){t=0;run=false;done=false;onReset();ui()}
+function setP(o){for(const k in o)$('s_'+k).value=o[k];readP();if(!KEEP)reset()}
+function finish(){run=false;done=true;ui()}
+function ui(){const g=$('b_go');if(g)txt('b_go',run?'Szünet':done?'Újra':t>0?'Folytatás':GO)}
+const on=(id,f)=>{$('b_'+id).onclick=f};
+const press=(id,v)=>$('b_'+id).setAttribute('aria-pressed',!!v);
+function boot(){
+  for(const [k] of SL)$('s_'+k).addEventListener('input',()=>{readP();if(!KEEP)reset()});
+  if($('b_go'))on('go',()=>{if(run)run=false;else{if(done)reset();run=true}ui()});
+  if($('b_back'))on('back',reset);
+  if($('b_slow')){press('slow',false);on('slow',()=>{slow=slow===1?0.25:1;press('slow',slow!==1)})}
+  readP();reset();let last=performance.now();
+  const loop=now=>{const dt=Math.min(0.04,(now-last)/1000);last=now;
+    if(run){const d=dt*PACE*slow;if(step)step(d);if(run){t+=d;const e=tEnd();if(t>=e){t=e;finish()}}ui()}
+    draw(dt);requestAnimationFrame(loop)};
+  draw(0);requestAnimationFrame(loop);
+}
+
+GO='Feldobás';
+const vv=u=>P.v0-10*u, hh=u=>Math.max(0,P.v0*u-5*u*u);
+let Tl=4,Tg=4,H=20,sy=13,shy=6,sx=90,sv=3,ok=true,pauseAt=false,hit=false;
+const Y=h=>330-h*sy, GH=h=>160-h*shy, GV=v=>262-v*sv, GX=u=>262+u*sx;
+onReset=()=>{hit=false;pauseAt=false;Tl=P.v0/5;Tg=Math.max(Tl,P.T);H=P.v0*P.v0/20*1.1;sy=280/H;shy=125/H;sx=390/Tg;sv=66/P.v0;ok=P.T<Tl;
+  clear('grid');const st=H>60?20:H>25?10:5;
+  for(let h=st;h<H;h+=st){mk('grid','line',{x1:30,x2:200,y1:Y(h),y2:Y(h),class:'lg','stroke-width':1});
+    mk('grid','line',{x1:262,x2:668,y1:GH(h),y2:GH(h),class:'lg','stroke-width':1});mk('grid','text',{x:256,y:GH(h)+4,'text-anchor':'end',class:'ts'},h)}
+  for(const v of [P.v0,P.v0/2,-P.v0/2,-P.v0]){mk('grid','line',{x1:262,x2:668,y1:GV(v),y2:GV(v),class:'lg','stroke-width':1});mk('grid','text',{x:256,y:GV(v)+4,'text-anchor':'end',class:'ts'},fmt(v,v%1?1:0))}
+  mk('grid','text',{x:256,y:266,'text-anchor':'end',class:'ts'},'0');
+  for(let s=0;s<=Tg+1e-9;s++){mk('grid','text',{x:GX(s),y:352,'text-anchor':'middle',class:'ts'},s);mk('grid','line',{x1:GX(s),x2:GX(s),y1:160,y2:165,class:'lf','stroke-width':1.5})}
+  set('gh',{d:path(80,u=>[GX(u*Tl),GH(hh(u*Tl))])});set('gv',{d:path(2,u=>[GX(u*Tl),GV(vv(u*Tl))])});
+  for(const id of ['mh','mv','mht','mvt','ml','mlt','mx'])show(id,ok);
+  if(ok){const hT=hh(P.T),vT=vv(P.T),x=GX(P.T);set('mx',{x1:x,x2:x});set('mh',{cx:x,cy:GH(hT)});set('mv',{cx:x,cy:GV(vT)});
+    const lx=x>540?x-12:x+12,an=x>540?'end':'start';
+    set('mht',{'text-anchor':an});label('mht',lx,GH(hT)-12,fmt(hT,1)+' m');set('mvt',{'text-anchor':an});label('mvt',lx,GV(vT)+(vT<0?22:-12),fmt(vT,1)+' m/s');
+    line('ml',30,Y(hT),200,Y(hT));label('mlt',34,Y(hT)-6,fmt(P.T,1)+' s-nál')}};
+PACE=1;tEnd=()=>Tl;
+step=d=>{if(!hit&&ok&&t+d>=P.T){hit=true;t=P.T-d;pauseAt=true}};
+draw=()=>{if(pauseAt){pauseAt=false;run=false;t=P.T;ui()}
+  const h=hh(t),v=t<Tl?vv(t):0,y=Y(h)-10,x=GX(t);
+  set('k',{cy:y});set('dh',{cx:x,cy:GH(h)});set('dv',{cx:x,cy:GV(t<Tl?vv(t):vv(Tl))});set('cur',{x1:x,x2:x});
+  const on=arrow('va',140,y,140,Math.min(350,y-v*1.6));show('vat',on);if(on)label('vat',150,Math.min(340,y-v*0.8+5),fmt(Math.abs(v),1)+' m/s '+(v>0?'↑':'↓'));
+  txt('v_t',fmt(t,2)+' s');txt('v_h',fmt(h,1)+' m');txt('v_v',fmt(t<Tl?vv(t):vv(Tl),1)+' m/s');
+  txt('v_m',ok?fmt(vv(P.T),0)+' m/s; '+fmt(hh(P.T),0)+' m':'már leesett');
+  if(!ok)say('A kő '+fmt(Tl,1)+' s-nál visszaér a feldobás helyére, a kérdezett '+fmt(P.T,1)+' s-os időpontban már nincs a levegőben. Válassz kisebb időpontot.',true);
+  else if(t===0)say('Nyomd meg a „Feldobás” gombot. A kék nyíl a sebesség, a jobb oldali pontok a két grafikonon futnak. A kő a kérdezett időpontban megáll.');
+  else if(Math.abs(t-P.T)<1e-6&&hit){const w=vv(P.T);
+    say('<b>t = '+fmt(P.T,1)+' s:</b> v = '+fmt(w,1)+' m/s, h = '+fmt(hh(P.T),1)+' m. '+(w<-1e-9?'A sebesség negatív, tehát a kő <b>lefelé</b> mozog: a pálya tetejét már '+fmt(Tl/2,1)+' s-nál elhagyta.':w>1e-9?'A sebesség pozitív, a kő még <b>felfelé</b> mozog.':'Épp a pálya tetején van, egy pillanatra áll.')+' A „Folytatás” gombbal mehet tovább.')}
+  else if(Math.abs(t-Tl/2)<0.05)say('<b>A pálya teteje:</b> a sebesség egy pillanatra nulla, h = '+fmt(H/1.1,1)+' m. A gyorsulás itt is 10 m/s² lefelé.');
+  else if(t<Tl/2)say('Emelkedik: a sebesség pozitív, de másodpercenként 10 m/s-mal csökken.');
+  else if(t<Tl)say('Esik: a sebesség negatív, és a nagysága másodpercenként 10 m/s-mal nő.');
+  else say('Visszaért a feldobás helyére, ugyanakkora sebességgel ('+fmt(P.v0,0)+' m/s), mint amekkorával feldobtuk, csak lefelé.')};
+boot();
+</script>
+</body>
+</html>
