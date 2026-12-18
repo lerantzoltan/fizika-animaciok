@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gyorsítás 54-ről 72 km/h-ra</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#56616f; --line:#d5dbe2;
+  --accent:#1f5fbf; --accent-soft:#e6eefb; --c1:#5b4bc4; --c2:#0f7a55; --c3:#c2410c; --c4:#8a5a2b; --c5:#2b7bb9; --c5s:#dcecf8; --wall:#7a8594;
+  --ok:#227a4b; --ok-soft:#e5f4ec; --warn:#a6560b; --warn-soft:#fbf0e3; --bad:#b42318; --bad-soft:#fdecea;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --c1:#a99cff; --c2:#5fd4a2; --c3:#ff9a5c; --c4:#d9a066; --c5:#6fb3e8; --c5s:#16283a; --wall:#8d98a7;
+  --ok:#6fd39c; --ok-soft:#173326; --warn:#f0b060; --warn-soft:#3a2a16; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e8edf2; --muted:#a3afbd; --line:#334050;
+  --accent:#8bb8ff; --accent-soft:#1c2c45; --c1:#a99cff; --c2:#5fd4a2; --c3:#ff9a5c; --c4:#d9a066; --c5:#6fb3e8; --c5s:#16283a; --wall:#8d98a7;
+  --ok:#6fd39c; --ok-soft:#173326; --warn:#f0b060; --warn-soft:#3a2a16; --bad:#ff8a80; --bad-soft:#3a1a18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.back{font-size:.92rem;color:var(--accent);text-decoration:none}
+h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px solid var(--fg)}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+header{display:flex;flex-direction:column;gap:10px}
+section{display:flex;flex-direction:column;gap:12px}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stage svg{width:100%;height:auto;display:block}
+.stage text{font-family:var(--body);font-size:14px;fill:var(--fg)}
+.stage text.t1{fill:var(--c1);font-weight:600}.stage text.t2{fill:var(--c2);font-weight:600}.stage text.t3{fill:var(--c3);font-weight:600}
+.stage text.t4{fill:var(--c4);font-weight:600}.stage text.t5{fill:var(--c5);font-weight:600}.stage text.tm{fill:var(--muted)}.stage text.ts{fill:var(--muted);font-size:12px}
+.l1{stroke:var(--c1)}.l2{stroke:var(--c2)}.l3{stroke:var(--c3)}.l4{stroke:var(--c4)}.l5{stroke:var(--c5)}.lm{stroke:var(--muted)}.lg{stroke:var(--line)}.lf{stroke:var(--fg)}
+.f1{fill:var(--c1)}.f2{fill:var(--c2)}.f3{fill:var(--c3)}.f4{fill:var(--c4)}.f5{fill:var(--c5)}.fw{fill:var(--wall)}
+.ar{stroke-width:3.5;marker-end:url(#ah)} .no{fill:none} .ds{stroke-dasharray:5 5}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:7px;cursor:pointer}
+button.main{border-color:var(--accent);color:var(--accent);font-weight:600}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctrl{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 90px;gap:10px;align-items:center}
+.ctrl output{font-family:var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:520px){.ctrl{grid-template-columns:1fr 84px}.ctrl label{grid-column:1/3}}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.val{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.val span{display:block;font-size:.8rem;color:var(--muted)}
+.val b{font-family:var(--mono);font-size:1.05rem;font-weight:500;font-variant-numeric:tabular-nums}
+.now{border-left:4px solid var(--ok);background:var(--ok-soft);padding:10px 14px;border-radius:0 8px 8px 0;min-height:4.8em}
+.now.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.warn{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0}
+ol,ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px} ul{gap:6px}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Vissza a tartalomjegyzékhez</a>
+
+<header>
+  <h1>Gyorsítás 54-ről 72 km/h-ra</h1>
+  <div class="task"><b>Gyakorlat 7., zárthelyi feladat:</b> Mekkora úton gyorsul fel a jármű 54 km/h sebességről 72 km/h-ra, ha a jármű gyorsulása 2,5 m/s²? (1 pont)</div>
+  <p class="lede">Az idő nincs megkérdezve, ezért a \(v^2 - v_0^2 = 2as\) összefüggés a legrövidebb út. A grafikonon a trapéz területe ugyanezt adja.</p>
+</header>
+
+<section>
+  <h2>Próbáld ki</h2>
+  <div class="stage">
+    <svg viewBox="0 0 680 330" role="img" aria-label="Fent az úton gyorsuló autó, lent a sebessége az idő függvényében, a trapéz alakú terület a megtett út">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <line x1="60" y1="74" x2="640" y2="74" class="lm" stroke-width="2"/><g id="tk"></g>
+      <g id="car"><rect x="-18" y="48" width="36" height="16" rx="5" class="f1"/><circle cx="-9" cy="66" r="4" class="fw"/><circle cx="9" cy="66" r="4" class="fw"/></g>
+      <g id="gr"></g><path id="ar" class="f1" opacity=".22"/><path id="vc" class="l1 no" stroke-width="2.5"/><circle id="dt" r="5" class="f1"/><text id="art" class="t1" text-anchor="middle"></text>
+    </svg>
+    <div class="btns">
+      <button type="button" id="b_go" class=main>Indítás</button>
+      <button type="button" id="b_back">Vissza az elejére</button>
+      <button type="button" id="b_slow">Lassítás: 4×</button>
+    </div>
+
+    <div class="vals">
+      <div class="val"><span>idő</span><b id="v_t"></b></div>
+      <div class="val"><span>sebesség</span><b id="v_v"></b></div>
+      <div class="val"><span>megtett út</span><b id="v_s"></b></div>
+    </div>
+    <div class="now" id="now"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Megoldás lépésenként</h2>
+  <ol>
+    <li><b>Átváltás:</b> \(54\ \text{km/h} = 15\ \text{m/s}\), \(72\ \text{km/h} = 20\ \text{m/s}\).</li>
+    <li><b>Az út idő nélkül:</b> \[s = \frac{v^2 - v_0^2}{2a} = \frac{400 - 225}{5} = 35\ \text{m}\]</li>
+    <li><b>Ellenőrzés:</b> \(t = 5/2{,}5 = 2\) s, \(s = \frac{15 + 20}{2}\cdot 2 = 35\) m ✓</li>
+  </ol>
+  <p><b>Válasz:</b> 35 m-es úton gyorsul fel.</p>
+  <div class="warn"><b>Gyakori hibák</b>
+    <ul>
+      <li>A sebességek különbségének négyzetével számolsz: \((20 - 15)^2 = 25\). A négyzetek különbsége kell.</li>
+      <li>Nem váltod át a km/h-t.</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<script>
+const SL=[];
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>(Math.abs(v)<0.5*10**-d?0:v).toFixed(d).replace('.',',').replace('-','−');
+const NS='http://www.w3.org/2000/svg';
+const set=(e,a)=>{e=typeof e==='string'?$(e):e;for(const k in a)e.setAttribute(k,a[k]);return e};
+const txt=(id,s)=>{const e=$(id);if(e._t!==s){e._t=s;e.textContent=s}};
+const say=(h,bad)=>{const e=$('now');if(e._t!==h){e._t=h;e.innerHTML=h}e.className=bad?'now bad':'now'};
+const show=(id,v)=>{$(id).style.opacity=v?1:0};
+const mk=(p,tag,a,s)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(s!==undefined)e.textContent=s;(typeof p==='string'?$(p):p).appendChild(e);return e};
+const clear=id=>{$(id).textContent=''};
+const arrow=(id,x1,y1,x2,y2)=>{const on=Math.hypot(x2-x1,y2-y1)>5;set(id,{x1,y1,x2,y2});show(id,on);return on};
+const line=(id,x1,y1,x2,y2)=>set(id,{x1,y1,x2,y2});
+const label=(id,x,y,s)=>{set(id,{x,y});txt(id,s)};
+const path=(n,f)=>{let d='';for(let i=0;i<=n;i++){const p=f(i/n);d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}return d};
+const rad=a=>a*Math.PI/180, deg=a=>a*180/Math.PI;
+const P={}; let t=0,run=false,done=false,slow=1,PACE=1,KEEP=false,GO='Indítás';
+let tEnd=()=>Infinity, draw=()=>{}, step=null, onReset=()=>{};
+function readP(){for(const [k,d,u] of SL){P[k]=+$('s_'+k).value;txt('o_'+k,fmt(P[k],d)+(u==='°'?u:u?' '+u:''))}}
+function reset(){t=0;run=false;done=false;onReset();ui()}
+function setP(o){for(const k in o)$('s_'+k).value=o[k];readP();if(!KEEP)reset()}
+function finish(){run=false;done=true;ui()}
+function ui(){const g=$('b_go');if(g)txt('b_go',run?'Szünet':done?'Újra':t>0?'Folytatás':GO)}
+const on=(id,f)=>{$('b_'+id).onclick=f};
+const press=(id,v)=>$('b_'+id).setAttribute('aria-pressed',!!v);
+function boot(){
+  for(const [k] of SL)$('s_'+k).addEventListener('input',()=>{readP();if(!KEEP)reset()});
+  if($('b_go'))on('go',()=>{if(run)run=false;else{if(done)reset();run=true}ui()});
+  if($('b_back'))on('back',reset);
+  if($('b_slow')){press('slow',false);on('slow',()=>{slow=slow===1?0.25:1;press('slow',slow!==1)})}
+  readP();reset();let last=performance.now();
+  const loop=now=>{const dt=Math.min(0.04,(now-last)/1000);last=now;
+    if(run){const d=dt*PACE*slow;if(step)step(d);if(run){t+=d;const e=tEnd();if(t>=e){t=e;finish()}}ui()}
+    draw(dt);requestAnimationFrame(loop)};
+  draw(0);requestAnimationFrame(loop);
+}
+
+const dec=s=>s>=1-1e-9?0:s>=0.1-1e-9?1:2;
+function nice(r,n){const s=r/n,p=10**Math.floor(Math.log10(s)),m=s/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+function axes(o){const A=Object.assign({},o);A.px=v=>o.x+(v-o.X[0])/(o.X[1]-o.X[0])*o.w;A.py=v=>o.y+o.h-(v-o.Y[0])/(o.Y[1]-o.Y[0])*o.h;
+  const g=o.g;clear(g);const dx=o.dx||nice(o.X[1]-o.X[0],5),dy=o.dy||nice(o.Y[1]-o.Y[0],4),ky=o.ky||1,kx=o.kx||1;
+  for(let i=Math.ceil(o.Y[0]/dy-1e-9);i*dy<=o.Y[1]+1e-9;i++){const v=i*dy,y=A.py(v);mk(g,'line',{x1:o.x,x2:o.x+o.w,y1:y,y2:y,class:i===0?'lf':'lg','stroke-width':1});mk(g,'text',{x:o.x-5,y:y+4,'text-anchor':'end',class:'ts'},fmt(v*ky,dec(dy*ky)))}
+  for(let i=Math.ceil(o.X[0]/dx-1e-9);i*dx<=o.X[1]+1e-9;i++){const v=i*dx,x=A.px(v);mk(g,'line',{x1:x,x2:x,y1:o.y,y2:o.y+o.h,class:'lg','stroke-width':1});mk(g,'text',{x,y:o.y+o.h+15,'text-anchor':'middle',class:'ts'},fmt(v*kx,dec(dx*kx)))}
+  mk(g,'line',{x1:o.x,x2:o.x,y1:o.y-4,y2:o.y+o.h,class:'lf','stroke-width':1.5});mk(g,'line',{x1:o.x,x2:o.x+o.w,y1:o.y+o.h,y2:o.y+o.h,class:'lf','stroke-width':1.5});
+  if(o.xl)mk(g,'text',{x:o.x+o.w,y:o.y+o.h+31,'text-anchor':'end',class:'ts'},o.xl);
+  if(o.yl)mk(g,'text',{x:o.x+6,y:o.y-7,class:o.yc||'ts'},o.yl);
+  return A}
+const curve=(id,A,f,a,b,n=160)=>set(id,{d:path(n,u=>{const x=a+(b-a)*u;return[A.px(x),A.py(f(x))]})});
+const dot=(id,A,x,y)=>set(id,{cx:A.px(x),cy:A.py(y)});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const zig=(x1,y1,x2,y2,n=12,w=9)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,nx=-uy,ny=ux,a=Math.min(12,L*0.15);let d='M'+x1+' '+y1+'L'+(x1+ux*a).toFixed(1)+' '+(y1+uy*a).toFixed(1);
+  for(let i=0;i<n;i++){const s=a+(L-2*a)*(i+0.5)/n,k=i%2?-w:w;d+='L'+(x1+ux*s+nx*k).toFixed(1)+' '+(y1+uy*s+ny*k).toFixed(1)}return d+'L'+(x2-ux*a).toFixed(1)+' '+(y2-uy*a).toFixed(1)+'L'+x2+' '+y2};
+
+GO='Indítás';
+const v0=15,v1=20,a=2.5,T=2.0,SE=35.0,K=520/SE,X0=80;
+for(let i=0;i<=4;i++){const s=SE*i/4,x=X0+K*s;mk('tk','line',{x1:x,x2:x,y1:74,y2:80,class:'lm','stroke-width':1.5});mk('tk','text',{x,y:96,'text-anchor':'middle',class:'ts'},fmt(s,s%1?1:0)+' m')}
+const A=axes({g:'gr',x:80,y:130,w:560,h:160,X:[0,T*1.1],Y:[0,v1*1.2],xl:'idő (s)',yl:'sebesség (m/s)'});
+const vv=u=>v0+a*u,ss=u=>v0*u+a*u*u/2;curve('vc',A,vv,0,T,2);tEnd=()=>T;PACE=T/5;
+draw=()=>{set('car',{transform:'translate('+(X0+K*ss(t))+',0)'});dot('dt',A,t,vv(t));
+  set('ar',{d:'M'+A.px(0)+' '+A.py(0)+'L'+A.px(0)+' '+A.py(v0)+'L'+A.px(t)+' '+A.py(vv(t))+'L'+A.px(t)+' '+A.py(0)+'Z'});label('art',A.px(t/2),A.py(v0/2),t>T*0.15?fmt(ss(t),1)+' m':'');
+  txt('v_t',fmt(t,2)+' s');txt('v_v',fmt(vv(t),2)+' m/s ('+fmt(vv(t)*3.6,0)+' km/h)');txt('v_s',fmt(ss(t),2)+' m');
+  if(t===0)say('Indulás '+fmt(v0,0)+' m/s-ról, '+fmt(a,1)+' m/s² gyorsulással. A színezett terület (trapéz) a megtett út.');
+  else if(t<T-1e-9)say('A sebesség másodpercenként '+fmt(a,1)+' m/s-mal nő.');
+  else say('<b>Elérte a '+fmt(v1,0)+' m/s-ot</b> '+fmt(T,2)+' s alatt, '+fmt(SE,1)+' m-es úton.')};
+boot();
+</script>
+</body>
+</html>

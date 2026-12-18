@@ -46,6 +46,14 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .card span{color:var(--muted);font-size:.92rem}
 .card em{font-style:normal;font-family:var(--mono);font-size:.82rem;color:var(--fg);background:var(--accent-soft);border-radius:4px;padding:1px 6px;align-self:flex-start;margin-top:auto}
 .how{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:8px}
+
+nav{align-items:center} nav b{font-size:.85rem;color:var(--muted);font-weight:500;margin-right:2px}
+nav.gy a{min-width:2.6em;text-align:center}
+.rep{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.88rem;color:var(--muted);max-width:none}
+.rep a{color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;text-decoration:none;background:var(--surface)}
+.rep a:hover{border-color:var(--c)}
+.note{font-size:.88rem;color:var(--muted)}
+h2.part{font-size:1.6rem;border-top:2px solid var(--fg);padding-top:18px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -53,45 +61,224 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <header>
   <span class="eyebrow">Klasszikus fizika villamosmérnököknek · gyakorló anyag</span>
   <h1>Fizika animációkkal</h1>
-  <p class="lede">38 feladat mozgó ábrával és lépésenkénti levezetéssel. Mindegyik oldalon elindítható az animáció, állíthatók az adatok, a fontos mennyiségek pedig élőben látszanak. Alatta ott a teljes megoldás.</p>
-  <nav aria-label="Témák"><a href="#kinematika">Kinematika</a><a href="#dinamika">Dinamika</a><a href="#energia">Munka és energia</a><a href="#pontrendszerek">Pontrendszerek, ütközések</a><a href="#merev">Merev testek</a><a href="#rezgesek">Rezgések</a><a href="#deformacio">Deformálható testek</a><a href="#hang">Hullámok és hang</a><a href="#optika">Optika</a><a href="#osszefoglalo">Összefoglaló</a></nav>
+  <p class="lede">141 feladat mozgó ábrával és lépésenkénti levezetéssel. Mindegyik oldalon elindítható az animáció, állíthatók az adatok, a fontos mennyiségek pedig élőben látszanak. Alatta ott a teljes megoldás.</p>
+  <p class="lede">Elöl a 13 gyakorlati óra összes feladata, a feladatlapok sorrendjében. Ami egy korábbi gyakorlaton már szerepelt, azt az „Ismétlés” sor linkeli. Utána jönnek a feladatgyűjtemény és a próba-ZH további feladatai.</p>
+  <nav class="gy" aria-label="Gyakorlatok"><b>Gyakorlatok:</b> <a href="#gy1">1.</a><a href="#gy2">2.</a><a href="#gy3">3.</a><a href="#gy4">4.</a><a href="#gy5">5.</a><a href="#gy6">6.</a><a href="#gy7">7.</a><a href="#gy8">8.</a><a href="#gy9">9.</a><a href="#gy10">10.</a><a href="#gy11">11.</a><a href="#gy12">12.</a><a href="#gy13">13.</a></nav>
+  <nav aria-label="Témák"><b>Feladatgyűjtemény és egyéb:</b> <a href="#pontrendszerek">Pontrendszerek, ütközések</a><a href="#merev">Merev testek</a><a href="#deformacio">Deformálható testek</a><a href="#hang">Hullámok és hang</a><a href="#optika">Optika</a><a href="#osszefoglalo">Összefoglaló</a></nav>
 </header>
 
-<section id="kinematika" style="--c:var(--c1)">
-  <h2><i></i>Kinematika</h2>
+<section id="gy1" style="--c:var(--c1)">
+  <h2><i></i>1. gyakorlat <small>Kinematika: egyenes vonalú egyenletes mozgások</small></h2>
   <div class="grid">
-    <a class="card" href="fuggoleges-hajitas.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2–3.</span><b>Feldobott kő 3 s múlva</b><span>Merre mozog és hol van? Előjeles sebesség, magasság- és sebességgrafikonnal.</span><em>10 m/s lefelé; 15 m</em></a>
-    <a class="card" href="ket-ko-feldobva.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2–4.</span><b>Két kő egymás után</b><span>Két felfelé dobott kő 3 s különbséggel; a találkozás a grafikonon is látszik.</span><em>4,13 s; 38,7 m</em></a>
-    <a class="card" href="vizszintes-hajitas.html" style="--c:var(--c1)"><span class="src">Gyakorlat 3–4.</span><b>Ejtett és elhajított test</b><span>Egyszerre indulnak és végig egyforma magasan vannak.</span><em>8 m/s; 71,6 m</em></a>
-    <a class="card" href="ferde-hajitas.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4.</span><b>Ferde hajítás a ház tetejéről</b><span>Állítható sebesség, szög és magasság, a sebesség összetevőivel.</span><em>2,69 s; 27,9 m</em></a>
+    <a class="card" href="tura-harom-szakaszban.html" style="--c:var(--c1)"><span class="src">Gyakorlat 1.</span><b>Túra három szakaszban</b><span>Út és elmozdulás térképen, átlagsebesség és átlagos sebesség.</span><em>11 km; 5 km; 1,97 és 4,34 km/h</em></a>
+    <a class="card" href="vonat-a-hidon.html" style="--c:var(--c1)"><span class="src">Gyakorlat 1.</span><b>Vonat a hídon</b><span>A vonat eleje a híd és a saját hossza összegét teszi meg.</span><em>29,5 s</em></a>
+    <a class="card" href="auto-elozi-a-vonatot.html" style="--c:var(--c1)"><span class="src">Gyakorlat 1.</span><b>Autó a vonat mellett</b><span>Relatív sebesség, átkapcsolható nézőpont.</span><em>36 s</em></a>
+    <a class="card" href="utas-ket-vonat.html" style="--c:var(--c1)"><span class="src">Gyakorlat 1.</span><b>Utas a vonatban</b><span>A saját vonat hossza nem számít; két megoldás.</span><em>30 vagy 10 m/s</em></a>
+    <a class="card" href="lovedek-a-vasuti-kocsin.html" style="--c:var(--c1)"><span class="src">Gyakorlat 1.</span><b>Lövedék a vasúti kocsin át</b><span>Az 5 cm-es eltolódás a kocsi útja, lassítva.</span><em>500 m/s</em></a>
+    <a class="card" href="mehek-viragpor.html" style="--c:var(--c1)"><span class="src">Gyakorlat 1.</span><b>Méhek virágporért</b><span>Oda gyorsabban, vissza lassabban, fél óra alatt.</span><em>≈ 6,5 km</em></a>
+    <a class="card" href="auto-keses.html" style="--c:var(--c1)"><span class="src">Gyakorlat 1.</span><b>Késésben az autó</b><span>Az út negyede, az idő harmada: menetrend grafikonon.</span><em>72 km/h</em></a>
+    <a class="card" href="kerekparos-atlag.html" style="--c:var(--c1)"><span class="src">Gyakorlat 1.</span><b>Kerékpáros átlagos sebessége</b><span>Nem a sebességek átlaga; hely–idő grafikon.</span><em>7,06 km/h</em></a>
+    <a class="card" href="kerekpartura-oda-vissza.html" style="--c:var(--c1)"><span class="src">Gyakorlat 1.</span><b>Kerékpártúra oda-vissza</b><span>Az emelkedő visszafelé lejtő: minden km 1/8 óra.</span><em>48 km</em></a>
+    <a class="card" href="legy-ket-kerekpar.html" style="--c:var(--c1)"><span class="src">Gyakorlat 1.</span><b>A légy és a két kerékpáros</b><span>Végtelen sok forduló, mégis egyszerű: az időből.</span><em>15 km</em></a>
+    <a class="card" href="ket-repulogep.html" style="--c:var(--c1)"><span class="src">Gyakorlat 1.</span><b>Két repülőgép legkisebb távolsága</b><span>Távolság–idő grafikon a minimummal.</span><em>14 s; 200 m</em></a>
+    <a class="card" href="halasz-sapkaja.html" style="--c:var(--c1)"><span class="src">Gyakorlat 1.</span><b>A halász sapkája</b><span>A víz nézőpontjából a sapka áll.</span><em>5 km/h</em></a>
+    <a class="card" href="motoros-a-vonat-mellett.html" style="--c:var(--c1)"><span class="src">Gyakorlat 1.</span><b>Motoros a vonat mellett</b><span>Szembe és egy irányba: összeg és különbség.</span><em>320 m; 36 km/h</em></a>
   </div>
 </section>
-
-<section id="dinamika" style="--c:var(--c3)">
-  <h2><i></i>Dinamika</h2>
+<section id="gy2" style="--c:var(--c1)">
+  <h2><i></i>2. gyakorlat <small>Szabadesés, egyenletesen gyorsuló mozgás, függőleges hajítások</small></h2>
   <div class="grid">
-    <a class="card" href="lejton-csuszo-test.html" style="--c:var(--c3)"><span class="src">Gyakorlat 5.</span><b>Lejtőn lecsúszó test</b><span>A nehézségi erő felbontása; állítható szög és súrlódás.</span><em>3 m/s; 0,6 s</em></a>
+    <a class="card" href="sastoi-kilato.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2.</span><b>Leesik a mobil a kilátóról</b><span>Szabadesés magasság- és sebességgel.</span><em>32,6 m/s</em></a>
+    <a class="card" href="kut-csobbanas.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2.</span><b>Milyen mély a kút?</b><span>Esés plusz a hang útja; a trencséni várkúttal.</span><em>≈ 244 m</em></a>
+    <a class="card" href="utolso-masodperc-10-m.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2.</span><b>Az utolsó másodpercben 10 m</b><span>Az utolsó másodperc kiemelve a grafikonon.</span><em>11,25 m; 15 m/s</em></a>
+    <a class="card" href="eses-ket-fele.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2–3.</span><b>Az esési út két fele</b><span>Az idők aránya bármilyen magasságnál ugyanaz.</span><em>√2 + 1 ≈ 2,41</em></a>
+    <a class="card" href="utolso-masodperc-nyolcad.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2–3.</span><b>Az utolsó másodpercben az út nyolcada</b><span>Nyolc egyforma sáv, ebből egy az utolsó másodperc.</span><em>≈ 1199 m</em></a>
+    <a class="card" href="utolso-ket-masodperc.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2–4.</span><b>Az utolsó két másodperc</b><span>10 m után 20 m: kétszer annyi.</span><em>31,25 m</em></a>
+    <a class="card" href="gyorsit-majd-egyenletes.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2.</span><b>Gyorsítás, aztán egyenletes haladás</b><span>Az út a sebesség–idő grafikon alatti terület.</span><em>39 m</em></a>
+    <a class="card" href="utoleri-a-gyorsulo-auto.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2.</span><b>Utoléri a gyorsuló autó</b><span>Egyenes és parabola metszéspontja.</span><em>25,1 s; 379 m</em></a>
+    <a class="card" href="repulogep-felszallas.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2–3.</span><b>Felszálló repülőgép</b><span>v² arányos az úttal: sebesség a pálya mentén.</span><em>a pálya 78%-a</em></a>
+    <a class="card" href="fuggoleges-hajitas.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2–3.</span><b>Feldobott kő 3 s múlva</b><span>Merre mozog és hol van? Előjeles sebesség, magasság- és sebességgrafikonnal.</span><em>10 m/s lefelé; 15 m</em></a>
+    <a class="card" href="lefele-hajitott-test.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2–3.</span><b>Lefelé hajított test</b><span>Mikor lesz háromszoros a sebesség?</span><em>4 s; 160 m</em></a>
+    <a class="card" href="leghajo-homokzsak.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2–3.</span><b>Homokzsák az emelkedő léghajóból</b><span>A zsák előbb még felfelé megy.</span><em>224 m; 68 m/s</em></a>
+    <a class="card" href="ket-ko-feldobva.html" style="--c:var(--c1)"><span class="src">Gyakorlat 2–4.</span><b>Két kő egymás után</b><span>Két felfelé dobott kő 3 s különbséggel; a találkozás a grafikonon is látszik.</span><em>4,13 s; 38,7 m</em></a>
+  </div>
+</section>
+<section id="gy3" style="--c:var(--c1)">
+  <h2><i></i>3. gyakorlat <small>Szabadesés, hajítások, általános egyenes vonalú mozgások</small></h2>
+  <p class="rep"><span>Ismétlés a korábbi gyakorlatokról:</span> <a href="eses-ket-fele.html">Az esési út két fele</a> <a href="utolso-masodperc-nyolcad.html">Az utolsó másodpercben az út nyolcada</a> <a href="utolso-ket-masodperc.html">Az utolsó két másodperc</a> <a href="repulogep-felszallas.html">Felszálló repülőgép</a> <a href="fuggoleges-hajitas.html">Feldobott kő 3 s múlva</a> <a href="lefele-hajitott-test.html">Lefelé hajított test</a> <a href="leghajo-homokzsak.html">Homokzsák az emelkedő léghajóból</a> <a href="ket-ko-feldobva.html">Két kő egymás után</a></p>
+  <div class="grid">
+    <a class="card" href="szinuszos-sebesseg.html" style="--c:var(--c1)"><span class="src">Gyakorlat 3.</span><b>Szinuszos sebesség, gyorsulás deriválással</b><span>Az érintő meredeksége a gyorsulás.</span><em>−14,9 m/s²</em></a>
+    <a class="card" href="gyorsulas-ido-terulet.html" style="--c:var(--c1)"><span class="src">Gyakorlat 3–4.</span><b>Sebességváltozás a gyorsulásból</b><span>Előjeles terület a gyorsulás–idő grafikon alatt.</span><em>−7,5 m/s</em></a>
+    <a class="card" href="sebesseg-a-gyorsulasbol.html" style="--c:var(--c1)"><span class="src">Gyakorlat 3–4.</span><b>Sebesség a gyorsulás-függvényből</b><span>Integrál plusz kezdeti feltétel.</span><em>3 m/s</em></a>
+    <a class="card" href="vizszintes-hajitas-45-fok.html" style="--c:var(--c1)"><span class="src">Gyakorlat 3.</span><b>Mikor 45° a sebesség iránya?</b><span>A két sebességösszetevő egyforma.</span><em>0,5 s</em></a>
+    <a class="card" href="vizszintes-hajitas.html" style="--c:var(--c1)"><span class="src">Gyakorlat 3–4.</span><b>Ejtett és elhajított test</b><span>Egyszerre indulnak és végig egyforma magasan vannak.</span><em>8 m/s; 71,6 m</em></a>
+  </div>
+  <p class="note">A 3. gyakorlat „Egy test sebesség-idő függvénye a következő alakú: … Mekkora a gyorsulás a t = 2 s időpontban?” feladatához nem készült oldal, mert a függvény képlete hiányzik a feladatsor szövegéből.</p>
+</section>
+<section id="gy4" style="--c:var(--c1)">
+  <h2><i></i>4. gyakorlat <small>Ferde hajítás, körmozgás, Newton törvényei</small></h2>
+  <p class="rep"><span>Ismétlés a korábbi gyakorlatokról:</span> <a href="utolso-ket-masodperc.html">Az utolsó két másodperc</a> <a href="ket-ko-feldobva.html">Két kő egymás után</a> <a href="gyorsulas-ido-terulet.html">Sebességváltozás a gyorsulásból</a> <a href="sebesseg-a-gyorsulasbol.html">Sebesség a gyorsulás-függvényből</a> <a href="vizszintes-hajitas.html">Ejtett és elhajított test</a></p>
+  <div class="grid">
+    <a class="card" href="ferde-hajitas.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4.</span><b>Ferde hajítás a ház tetejéről</b><span>Állítható sebesség, szög és magasság, a sebesség összetevőivel.</span><em>2,69 s; 27,9 m</em></a>
+    <a class="card" href="ferde-hajitas-3-s-mulva.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4.</span><b>Hol van a test 3 s múlva?</b><span>Helyvektor és összetevői szikláról dobva.</span><em>31,2 m; −27 m</em></a>
+    <a class="card" href="ferde-hajitas-100-m-30-m.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4.</span><b>100 m messze, 30 m magasra</b><span>Két csúszka, egy jó beállítás.</span><em>31,9 m/s; 50,2°</em></a>
+    <a class="card" href="monus-jozsef-nyilvesszo.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4.</span><b>A 653 m-es íjászrekord</b><span>Becslés 45°-os lövéssel.</span><em>≈ 81 m/s</em></a>
+    <a class="card" href="puska-legnagyobb-magassag.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4.</span><b>Milyen magasra hord a puska?</b><span>45°-os és függőleges lövés együtt.</span><em>500 m</em></a>
+    <a class="card" href="ferde-hajitas-60-fok-50-m.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4.</span><b>60°-os hajítás 50 m magasra</b><span>Kezdősebesség és távolság az emelkedésből.</span><em>36,5 m/s; 115,5 m</em></a>
+    <a class="card" href="korpalya-felkoriv.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4.</span><b>Félkörív 2 s alatt</b><span>Sebesség és centripetális gyorsulás nyíllal.</span><em>2,5 m/s; 3,93 m/s²</em></a>
+    <a class="card" href="szoggyorsulas-24-per-s.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4–5.</span><b>Gyorsuló forgás 24 1/s-ig</b><span>Szögsebesség–idő grafikon; a tömeg nem kell.</span><em>120 s; 0,2 m/s²; 24 m/s</em></a>
+    <a class="card" href="centripetalis-tizszeres.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4–5.</span><b>Mikor tízszeres a centripetális gyorsulás?</b><span>Érintő irányú és centripetális gyorsulás nyíllal.</span><em>0,5 s; 804 m/s²; 84,3°</em></a>
+    <a class="card" href="tegla-20-n.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4–5.</span><b>Tégla 20 N erővel</b><span>Newton II. törvénye, sebesség–idő grafikon.</span><em>4 m/s²; 20 m/s; 50 m</em></a>
+    <a class="card" href="fekezodo-test-0-2-kg.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4.</span><b>Lefékeződő test</b><span>Lassulásból az erő.</span><em>0,08 N</em></a>
+    <a class="card" href="eredo-ero-1-m-en.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4.</span><b>Eredő erő 1 m-es úton</b><span>Idő nélkül: v² = 2as.</span><em>10 N</em></a>
+    <a class="card" href="emelodaru-kotelero.html" style="--c:var(--c1)"><span class="src">Gyakorlat 4–5.</span><b>Emelődaru kötélereje</b><span>Emelés és süllyesztés erőoszlopokkal.</span><em>1200 N és 800 N</em></a>
+  </div>
+</section>
+<section id="gy5" style="--c:var(--c3)">
+  <h2><i></i>5. gyakorlat <small>Körmozgás, súrlódás, lejtő, tömegvonzás</small></h2>
+  <p class="rep"><span>Ismétlés a korábbi gyakorlatokról:</span> <a href="szoggyorsulas-24-per-s.html">Gyorsuló forgás 24 1/s-ig</a> <a href="centripetalis-tizszeres.html">Mikor tízszeres a centripetális gyorsulás?</a> <a href="tegla-20-n.html">Tégla 20 N erővel</a> <a href="emelodaru-kotelero.html">Emelődaru kötélereje</a></p>
+  <div class="grid">
+    <a class="card" href="szanko-vontatasa.html" style="--c:var(--c3)"><span class="src">Gyakorlat 5.</span><b>Szánkó vontatása</b><span>Állandó sebességnél a vonóerő a súrlódással egyenlő.</span><em>48 N</em></a>
+    <a class="card" href="ferde-huzoero-surlodas.html" style="--c:var(--c3)"><span class="src">Gyakorlat 5.</span><b>Ferde erő és súrlódás</b><span>A ferde erő a nyomóerőt is megváltoztatja.</span><em>5,56 m/s²</em></a>
+    <a class="card" href="korpalya-2-kg-ero.html" style="--c:var(--c3)"><span class="src">Gyakorlat 5.</span><b>Körpályán mozgó 2 kg-os test</b><span>Centripetális erő és fordulatszám.</span><em>30 N; 47,7/perc</em></a>
     <a class="card" href="forgo-korong-test.html" style="--c:var(--c3)"><span class="src">Gyakorlat 5.</span><b>Test a forgó korong szélén</b><span>Mikor csúszik le? A szükséges és a lehetséges tapadás oszlopokkal.</span><em>ω = 4 1/s</em></a>
+    <a class="card" href="lejton-csuszo-test.html" style="--c:var(--c3)"><span class="src">Gyakorlat 5.</span><b>Lejtőn lecsúszó test</b><span>A nehézségi erő felbontása; állítható szög és súrlódás.</span><em>3 m/s; 0,6 s</em></a>
+    <a class="card" href="lejto-15-fok-ketszeres-ero.html" style="--c:var(--c3)"><span class="src">Gyakorlat 5–6.</span><b>Felfelé kétszer akkora erő</b><span>Húzás fel és le a lejtőn, erőoszlopokkal.</span><em>μ ≈ 0,80; 38,8°</em></a>
     <a class="card" href="muhold-keringes.html" style="--c:var(--c3)"><span class="src">Gyakorlat 5–6.</span><b>Űrhajó és geostacionárius műhold</b><span>Méretarányos keringés 200 km-től a Quito fölött „álló” műholdig.</span><em>88 perc; 35 900 km</em></a>
   </div>
 </section>
-
-<section id="energia" style="--c:var(--c2)">
-  <h2><i></i>Munka és energia</h2>
+<section id="gy6" style="--c:var(--c2)">
+  <h2><i></i>6. gyakorlat <small>Lendület, erőlökés, munka és energia</small></h2>
+  <p class="rep"><span>Ismétlés a korábbi gyakorlatokról:</span> <a href="lejto-15-fok-ketszeres-ero.html">Felfelé kétszer akkora erő</a> <a href="muhold-keringes.html">Űrhajó és geostacionárius műhold</a></p>
   <div class="grid">
-    <a class="card" href="fonalinga-energia.html" style="--c:var(--c2)"><span class="src">GYF energia 3.</span><b>Fonálinga és az energia</b><span>Helyzeti és mozgási energia oszlopai lengés közben.</span><em>3,2 J; 2,83 m/s</em></a>
-    <a class="card" href="rugora-eso-test.html" style="--c:var(--c2)"><span class="src">GYF energia 6.</span><b>Asztalról rugóra eső test</b><span>Háromféle energia, és miért nincs egyensúly a legalsó ponton.</span><em>5,4 kg</em></a>
-    <a class="card" href="fektavolsag.html" style="--c:var(--c2)"><span class="src">GYF munka–energia 6.</span><b>Az autó fékútja</b><span>Kétszeres sebesség, négyszeres fékút; száraz, vizes és havas út.</span><em>39 m</em></a>
+    <a class="card" href="golflabda-erolokes.html" style="--c:var(--c2)"><span class="src">Gyakorlat 6.</span><b>Golflabda elütése</b><span>Erő–idő görbe: a terület a lendület.</span><em>4,08 kg·m/s; 680 N</em></a>
+    <a class="card" href="agyaggolyo-becsapodas.html" style="--c:var(--c2)"><span class="src">Gyakorlat 6.</span><b>Leejtett agyaggolyó</b><span>Erőlökés és átlagos erő ellapuláskor.</span><em>2 N·s; 20 N</em></a>
+    <a class="card" href="doboz-huzasa-munka.html" style="--c:var(--c2)"><span class="src">Gyakorlat 6.</span><b>Doboz húzása ferde erővel</b><span>Csak a vízszintes összetevő végez munkát.</span><em>0,192 J</em></a>
+    <a class="card" href="lada-huzasa-munka.html" style="--c:var(--c2)"><span class="src">Gyakorlat 6.</span><b>Láda húzása súrlódással</b><span>A húzóerő az állandó sebességből jön ki.</span><em>≈ 492 J</em></a>
+    <a class="card" href="auto-csuszas-6000-n.html" style="--c:var(--c2)"><span class="src">Gyakorlat 6.</span><b>Csúszó autó megállása</b><span>Munkatétel, fogyó energiaoszloppal.</span><em>90 m</em></a>
+    <a class="card" href="lada-emelkedore.html" style="--c:var(--c2)"><span class="src">Gyakorlat 6.</span><b>Láda feltolása az emelkedőre</b><span>Bármilyen lejtőn ugyanannyi munka.</span><em>3000 J</em></a>
+    <a class="card" href="fektavolsag.html" style="--c:var(--c2)"><span class="src">Gyakorlat 6.</span><b>Az autó fékútja</b><span>Kétszeres sebesség, négyszeres fékút; száraz, vizes és havas út.</span><em>39 m</em></a>
+    <a class="card" href="sziklarol-kodobas.html" style="--c:var(--c2)"><span class="src">Gyakorlat 6.</span><b>Kő a szikláról a folyóba</b><span>A becsapódási sebesség nem függ az iránytól.</span><em>25 m/s</em></a>
+    <a class="card" href="fonalinga-energia.html" style="--c:var(--c2)"><span class="src">Gyakorlat 6–7.</span><b>Fonálinga és az energia</b><span>Helyzeti és mozgási energia oszlopai lengés közben.</span><em>3,2 J; 2,83 m/s</em></a>
+    <a class="card" href="rugora-eso-test.html" style="--c:var(--c2)"><span class="src">Gyakorlat 6.</span><b>Asztalról rugóra eső test</b><span>Háromféle energia, és miért nincs egyensúly a legalsó ponton.</span><em>5,4 kg</em></a>
   </div>
 </section>
+<section id="gy7" style="--c:var(--c2)">
+  <h2><i></i>7. gyakorlat <small>Zárthelyi-feladatok (kinematika) és harmonikus rezgőmozgás</small></h2>
+  <p class="rep"><span>Ismétlés a korábbi gyakorlatokról:</span> <a href="fonalinga-energia.html">Fonálinga és az energia</a></p>
+  <div class="grid">
+    <a class="card" href="atlagsebesseg-felut-40.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7. · ZH</span><b>Átlagsebesség 50 km/h</b><span>Az út fele 40 km/h-val: mennyi kell a másikon?</span><em>66,7 km/h</em></a>
+    <a class="card" href="gyorsitas-54-rol-90-re.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7. · ZH</span><b>Gyorsítás 54-ről 90 km/h-ra</b><span>Trapéz a sebesség–idő grafikon alatt.</span><em>6,25 s; 125 m</em></a>
+    <a class="card" href="utolso-2-m-0-2-s.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7. · ZH</span><b>Az utolsó 2 m 0,2 s alatt</b><span>Az utolsó szakasz átlagsebessége.</span><em>6,05 m</em></a>
+    <a class="card" href="repulo-eszak-nyugat.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7. · ZH</span><b>Repülő északra, majd nyugatra</b><span>Átlagsebesség és átlagos sebességnagyság.</span><em>277 és 390 km/h</em></a>
+    <a class="card" href="allo-leghajo-15-s.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7. · ZH</span><b>Homokzsák az álló léghajóból</b><span>Tiszta szabadesés.</span><em>1125 m; 150 m/s</em></a>
+    <a class="card" href="gyorsitas-54-rol-72-re.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7. · ZH</span><b>Gyorsítás 54-ről 72 km/h-ra</b><span>Út idő nélkül.</span><em>35 m</em></a>
+    <a class="card" href="gyorsitas-ideje-29-4-m.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7. · ZH</span><b>Meddig gyorsított az autó?</b><span>Gyorsítás, majd egyenletes haladás 5 s alatt.</span><em>3 s</em></a>
+    <a class="card" href="vizszintes-hajitas-0-8-s.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7. · ZH</span><b>Vízszintes hajítás: sebesség 0,8 s múlva</b><span>Összetevők Pitagorasz-tétellel.</span><em>8,54 m/s</em></a>
+    <a class="card" href="atlagos-sebesseg-6-m-s.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7. · ZH</span><b>A hiányzó 4 másodperc</b><span>Az átlagos sebességből a teljes út.</span><em>3 m/s</em></a>
+    <a class="card" href="rezges-fel-amplitudoig.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7–8.</span><b>Az amplitúdó feléig</b><span>Referenciakör: 30° = T/12.</span><em>0,125 s</em></a>
+    <a class="card" href="gyorsulas-egyenlo-sebesseg.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7–8.</span><b>Hol egyenlő a gyorsulás és a sebesség?</b><span>|v| és |a| a kitérés függvényében.</span><em>2,43 cm</em></a>
+    <a class="card" href="vmax-amax-rezgesszam.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7–8.</span><b>Rezgés a legnagyobb sebességből és gyorsulásból</b><span>Sebesség- és gyorsulásgörbe.</span><em>0,477 Hz; 1,67 m</em></a>
+    <a class="card" href="rugo-ket-teher.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7–8.</span><b>Leesik az egyik teher</b><span>Új egyensúly, amplitúdó, periódus.</span><em>1 cm; 0,2 s</em></a>
+    <a class="card" href="zorgo-kocka.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7–8.</span><b>Zörgő kocka a rezgő lapon</b><span>Mikor válik el a kocka a laptól? Lassítva, görbékkel.</span><em>5 Hz</em></a>
+    <a class="card" href="rugora-ejtett-golyo-5-kg.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7–8.</span><b>Rugóra ejtett golyó</b><span>Három energia oszlopon.</span><em>20 cm</em></a>
+    <a class="card" href="rezgo-deszka-csuszas.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7–9.</span><b>Mikor csúszik meg a test a rezgő deszkán?</b><span>Tapadás kontra a deszka gyorsulása.</span><em>μ ≈ 0,59</em></a>
+    <a class="card" href="lejto-rugo.html" style="--c:var(--c2)"><span class="src">Gyakorlat 7–8.</span><b>Rugós test a lejtőn</b><span>Erőmentes rugóról elengedett test a 30°-os lejtőn: meddig megy le, hol áll meg?</span><em>37,5 cm; 18,75 cm</em></a>
+  </div>
+</section>
+<section id="gy8" style="--c:var(--c2)">
+  <h2><i></i>8. gyakorlat <small>Harmonikus és csillapított rezgőmozgás</small></h2>
+  <p class="rep"><span>Ismétlés a korábbi gyakorlatokról:</span> <a href="rezges-fel-amplitudoig.html">Az amplitúdó feléig</a> <a href="gyorsulas-egyenlo-sebesseg.html">Hol egyenlő a gyorsulás és a sebesség?</a> <a href="vmax-amax-rezgesszam.html">Rezgés a legnagyobb sebességből és gyorsulásból</a> <a href="rugo-ket-teher.html">Leesik az egyik teher</a> <a href="zorgo-kocka.html">Zörgő kocka a rezgő lapon</a> <a href="rugora-ejtett-golyo-5-kg.html">Rugóra ejtett golyó</a> <a href="rezgo-deszka-csuszas.html">Mikor csúszik meg a test a rezgő deszkán?</a> <a href="lejto-rugo.html">Rugós test a lejtőn</a></p>
+  <div class="grid">
+    <a class="card" href="rezges-kezdofazis.html" style="--c:var(--c2)"><span class="src">Gyakorlat 8–9.</span><b>Körfrekvencia, kezdőfázis, amplitúdó</b><span>Referenciakör a kezdőfázissal.</span><em>2 1/s; 1,118 m; 63,4°</em></a>
+    <a class="card" href="csillapitas-felere-25-s.html" style="--c:var(--c2)"><span class="src">Gyakorlat 8.</span><b>Felére csökken az amplitúdó</b><span>Exponenciális burkológörbe.</span><em>β ≈ 0,0277 1/s</em></a>
+    <a class="card" href="csillapitas-0-4-arany.html" style="--c:var(--c2)"><span class="src">Gyakorlat 8–9.</span><b>Két egymást követő kitérés aránya 0,4</b><span>Csillapítási tényező és sajátfrekvencia.</span><em>β ≈ 1,83 1/s; 2,02 Hz</em></a>
+    <a class="card" href="csillapitas-32-5-hz.html" style="--c:var(--c2)"><span class="src">Gyakorlat 8.</span><b>Levegőben lassabban rezeg</b><span>Csillapított és csillapítatlan rezgés együtt.</span><em>β ≈ 6,22 1/s; 0,37 s</em></a>
+  </div>
+</section>
+<section id="gy9" style="--c:var(--c4)">
+  <h2><i></i>9. gyakorlat <small>Rezgések, pontrendszerek, ütközések, ballisztikus inga</small></h2>
+  <p class="rep"><span>Ismétlés a korábbi gyakorlatokról:</span> <a href="rezgo-deszka-csuszas.html">Mikor csúszik meg a test a rezgő deszkán?</a> <a href="rezges-kezdofazis.html">Körfrekvencia, kezdőfázis, amplitúdó</a> <a href="csillapitas-0-4-arany.html">Két egymást követő kitérés aránya 0,4</a></p>
+  <div class="grid">
+    <a class="card" href="test-a-kiskocsin.html" style="--c:var(--c4)"><span class="src">Gyakorlat 9.</span><b>Kiskocsira csúszó test</b><span>A lendület átvándorlása a testről a kocsira, kétféle hosszúságú kocsival.</span><em>1 m/s és 0,6 m/s</em></a>
+    <a class="card" href="rugalmatlan-1-kg-2-kg.html" style="--c:var(--c4)"><span class="src">Gyakorlat 9.</span><b>Szembe mozgó golyók összetapadnak</b><span>Lendület- és energiaoszlopok.</span><em>4 m/s balra</em></a>
+    <a class="card" href="lovedek-szabad-hasabba.html" style="--c:var(--c4)"><span class="src">Gyakorlat 9.</span><b>Lövedék a szabadon mozgó hasábban</b><span>Lendületmegmaradás visszafelé.</span><em>≈ 450 m/s</em></a>
+    <a class="card" href="lovedek-hasab-surlodas.html" style="--c:var(--c4)"><span class="src">Gyakorlat 9.</span><b>Lövedék a hasábban, súrlódással</b><span>Ütközés, majd csúszás a megállásig.</span><em>0,98 m/s; 0,33 N</em></a>
+    <a class="card" href="lovedek-lyukon-at-felfele.html" style="--c:var(--c4)"><span class="src">Gyakorlat 9.</span><b>Lövés alulról a hasábba</b><span>Emelkedésből a lövedék sebessége.</span><em>≈ 685 m/s</em></a>
+    <a class="card" href="rugalmas-0-2-kg-0-3-kg.html" style="--c:var(--c4)"><span class="src">Gyakorlat 9.</span><b>Rugalmas ütközés nyugvó golyóval</b><span>A könnyebb visszapattan.</span><em>−0,4 és 1,6 m/s</em></a>
+    <a class="card" href="utkozes-ket-golyo.html" style="--c:var(--c4)"><span class="src">Gyakorlat 9.</span><b>Két golyó ütközése</b><span>Rugalmas és rugalmatlan ütközés, lendület és energia előtte, utána.</span><em>−8,8 és 5,2 m/s</em></a>
+    <a class="card" href="ballisztikus-inga.html" style="--c:var(--c4)"><span class="src">Gyakorlat 9–10.</span><b>Ballisztikus inga</b><span>Lövedék a fahasábban: hova tűnik az energia 99,5%-a?</span><em>284 m/s</em></a>
+    <a class="card" href="ballisztikus-inga-5-g.html" style="--c:var(--c4)"><span class="src">Gyakorlat 9.</span><b>Ballisztikus inga: 5 g, 300 m/s</b><span>Közös sebesség és emelkedés.</span><em>0,75 m/s; 2,8 cm</em></a>
+    <a class="card" href="atlovesi-hasab.html" style="--c:var(--c4)"><span class="src">Gyakorlat 9–10.</span><b>Lövedék a hasábon át</b><span>Energiamérleg: mennyi lesz hő?</span><em>180 m/s; 11,25 cm; 143,6 J</em></a>
+  </div>
+</section>
+<section id="gy10" style="--c:var(--c1)">
+  <h2><i></i>10. gyakorlat <small>Ballisztikus inga, súlypont, merev testek dinamikája</small></h2>
+  <p class="rep"><span>Ismétlés a korábbi gyakorlatokról:</span> <a href="ballisztikus-inga.html">Ballisztikus inga</a> <a href="atlovesi-hasab.html">Lövedék a hasábon át</a></p>
+  <div class="grid">
+    <a class="card" href="t-betu-sulypont.html" style="--c:var(--c1)"><span class="src">Gyakorlat 10.</span><b>A T betű súlypontja</b><span>Oldalára fektetett T, mérleghintaként billen, amíg az alátámasztás a súlypontba nem ér.</span><em>36,1 cm az aljától</em></a>
+    <a class="card" href="negyzet-negy-tomeg-sulypont.html" style="--c:var(--c1)"><span class="src">Gyakorlat 10.</span><b>Négy tömegpont a négyzet csúcsain</b><span>Részsúlypontokból lépésenként.</span><em>(0,5a; 0,7a)</em></a>
+    <a class="card" href="ket-korlap-sulypont.html" style="--c:var(--c1)"><span class="src">Gyakorlat 10.</span><b>Két érintkező korong súlypontja</b><span>A tömeg a sugár négyzetével arányos.</span><em>0,3R</em></a>
+    <a class="card" href="korong-logo-test.html" style="--c:var(--c1)"><span class="src">Gyakorlat 10.</span><b>Korong lógó testtel</b><span>Leeső test lecsavarja a fonalat; összehasonlítás szabadeséssel.</span><em>β = 25 1/s², v = 3 m/s</em></a>
+    <a class="card" href="korong-ket-test.html" style="--c:var(--c1)"><span class="src">Gyakorlat 10.</span><b>Korong két lógó testtel</b><span>Atwood-gép tömeges koronggal; miért nem egyforma a két kötélerő.</span><em>β = 25 1/s², ω = 10 1/s</em></a>
+    <a class="card" href="lejto-korong-surlodas.html" style="--c:var(--c1)"><span class="src">Gyakorlat 10–11.</span><b>Lejtőn csúszó test korongot forgat</b><span>Súrlódás és tehetetlenségi nyomaték együtt.</span><em>2,0 m/s; 18,6 1/s²</em></a>
+    <a class="card" href="gordulo-korong.html" style="--c:var(--c1)"><span class="src">Gyakorlat 10–11.</span><b>Gördülő korong a lejtőn</b><span>Energiasávok, korong / abroncs / gömb összehasonlítás egy csúszó testtel.</span><em>v = 4 m/s</em></a>
+    <a class="card" href="eldolo-rud.html" style="--c:var(--c1)"><span class="src">Gyakorlat 10–11.</span><b>Eldőlő rúd</b><span>A rúd vége gyorsabban ér le, mint egy ugyanonnan leejtett kő.</span><em>v = √(3gL)</em></a>
+  </div>
+</section>
+<section id="gy11" style="--c:var(--c4)">
+  <h2><i></i>11. gyakorlat <small>Merev testek, deformálható testek, mechanikai hullámok</small></h2>
+  <p class="rep"><span>Ismétlés a korábbi gyakorlatokról:</span> <a href="lejto-korong-surlodas.html">Lejtőn csúszó test korongot forgat</a> <a href="gordulo-korong.html">Gördülő korong a lejtőn</a> <a href="eldolo-rud.html">Eldőlő rúd</a></p>
+  <div class="grid">
+    <a class="card" href="aceldrot-8-mm.html" style="--c:var(--c4)"><span class="src">Gyakorlat 11.</span><b>Mekkora erő nyújtja 8 mm-rel?</b><span>Hooke-törvény, erő–megnyúlás egyenes.</span><em>≈ 800 N</em></a>
+    <a class="card" href="rezdrot-hossza.html" style="--c:var(--c4)"><span class="src">Gyakorlat 11.</span><b>Milyen hosszú a rézdrót?</b><span>A megnyúlás a hosszal arányos.</span><em>8 m</em></a>
+    <a class="card" href="acel-es-rezdrot.html" style="--c:var(--c4)"><span class="src">Gyakorlat 11.</span><b>Acél- és rézdrót egymás után</b><span>Ugyanakkora erő, különböző megnyúlás.</span><em>2 mm</em></a>
+    <a class="card" href="parhuzamos-acel-rez-drot.html" style="--c:var(--c4)"><span class="src">Gyakorlat 11.</span><b>Egymás mellett lógó acél- és rézdrót</b><span>Közös megnyúlás, eltérő erők.</span><em>1,125 mm</em></a>
+    <a class="card" href="forgatott-huzal-megnyulasa.html" style="--c:var(--c4)"><span class="src">Gyakorlat 11–12.</span><b>Körbeforgatott test a huzalon</b><span>Centripetális erő nyújtja a huzalt.</span><em>≈ 2,5 mm</em></a>
+    <a class="card" href="fonal-hullam-kiterese.html" style="--c:var(--c4)"><span class="src">Gyakorlat 11–12.</span><b>Hullám a fonalon: kitérés 1,5 s múlva</b><span>A pont késve kezd rezegni.</span><em>1,90 cm</em></a>
+    <a class="card" href="ket-hullamforras-interferencia.html" style="--c:var(--c4)"><span class="src">Gyakorlat 11.</span><b>Két hullámforrás: erősítés vagy kioltás?</b><span>Útkülönbség fél hullámhossz.</span><em>kioltás</em></a>
+    <a class="card" href="hullamfuggveny-0-02-sin.html" style="--c:var(--c4)"><span class="src">Gyakorlat 11.</span><b>Hullámfüggvény adatai: Z = 0,02 sin(30t − 0,4x)</b><span>Amplitúdó, frekvencia, sebesség, hullámhossz.</span><em>75 m/s; 15,7 m</em></a>
+  </div>
+</section>
+<section id="gy12" style="--c:var(--c3)">
+  <h2><i></i>12. gyakorlat <small>Deformálható testek, mechanikai hullámok, hangtan</small></h2>
+  <p class="rep"><span>Ismétlés a korábbi gyakorlatokról:</span> <a href="forgatott-huzal-megnyulasa.html">Körbeforgatott test a huzalon</a> <a href="fonal-hullam-kiterese.html">Hullám a fonalon: kitérés 1,5 s múlva</a></p>
+  <div class="grid">
+    <a class="card" href="rugalmassagi-modulus-meres.html" style="--c:var(--c3)"><span class="src">Gyakorlat 12.</span><b>A rugalmassági modulus mérése</b><span>Feszültség és relatív megnyúlás.</span><em>≈ 2·10⁵ N/mm²</em></a>
+    <a class="card" href="aranyossagi-tenyezo-drot.html" style="--c:var(--c3)"><span class="src">Gyakorlat 12.</span><b>Meddig arányos az erő a megnyúlással?</b><span>Arányossági tényező és határerő.</span><em>6,28 N/mm; 7,54 N</em></a>
+    <a class="card" href="logo-drot-terhelesek.html" style="--c:var(--c3)"><span class="src">Gyakorlat 12.</span><b>Lógó drót különféle terhelésekkel</b><span>Egy, kettő, n test és a saját súly.</span><em>Δl₀; ¾Δl₀; ½Δl₀</em></a>
+    <a class="card" href="drot-nyujtas-munkaja.html" style="--c:var(--c3)"><span class="src">Gyakorlat 12.</span><b>A drót megnyújtásának munkája</b><span>Háromszög az erő–megnyúlás grafikon alatt.</span><em>0,96 J</em></a>
+    <a class="card" href="hullamfuggveny-4-sin-2pi.html" style="--c:var(--c3)"><span class="src">Gyakorlat 12.</span><b>Hullámfüggvény: frekvencia és terjedési sebesség</b><span>T és λ közvetlenül kiolvasható.</span><em>50 Hz; 200 m/s</em></a>
+    <a class="card" href="hur-energia-120-hz.html" style="--c:var(--c3)"><span class="src">Gyakorlat 12.</span><b>Mennyi energia van a húrban?</b><span>Mozgási és rugalmas energia egy pontban.</span><em>0,58 mJ</em></a>
+    <a class="card" href="hang-kerites.html" style="--c:var(--c3)"><span class="src">Gyakorlat 12.</span><b>Két hangszóró és a kerítés</b><span>Interferencia felülnézetben, hangosságsávval a kerítés mentén.</span><em>570 Hz</em></a>
+    <a class="card" href="hang-allohullam.html" style="--c:var(--c3)"><span class="src">Gyakorlat 12–13.</span><b>Állóhullám a fal előtt</b><span>Csomópontok és duzzadóhelyek, állítható frekvenciával.</span><em>331 m/s</em></a>
+  </div>
+</section>
+<section id="gy13" style="--c:var(--c5)">
+  <h2><i></i>13. gyakorlat <small>Hangtan és optika</small></h2>
+  <p class="rep"><span>Ismétlés a korábbi gyakorlatokról:</span> <a href="hang-allohullam.html">Állóhullám a fal előtt</a></p>
+  <div class="grid">
+    <a class="card" href="papirlapok-hangszint.html" style="--c:var(--c5)"><span class="src">Gyakorlat 13.</span><b>Hány papírlap kell 70 dB alá?</b><span>Minden lap kb. 0,97 dB.</span><em>11 lap</em></a>
+    <a class="card" href="hanggyujto-100-db.html" style="--c:var(--c5)"><span class="src">Gyakorlat 13.</span><b>Izzó a zaj energiájából</b><span>Méretarányos felület futballpályával.</span><em>10 000 m²</em></a>
+    <a class="card" href="fal-90-db-hang.html" style="--c:var(--c5)"><span class="src">Gyakorlat 13.</span><b>Hang a falon át</b><span>Visszavert, elnyelt és átjutó rész.</span><em>≈ 77 dB</em></a>
+    <a class="card" href="teljes-visszaverodes.html" style="--c:var(--c5)"><span class="src">Gyakorlat 13.</span><b>Törés és teljes visszaverődés</b><span>Üvegből vízbe lépő fénysugár állítható szöggel.</span><em>0,8805; 61,7°</em></a>
+    <a class="card" href="edeny-toresmutato.html" style="--c:var(--c5)"><span class="src">Gyakorlat 13.</span><b>Mennyit látunk az edény aljából?</b><span>Látósugár üres és teli edényben.</span><em>n = √2 ≈ 1,41</em></a>
+    <a class="card" href="kad-tukor-melyseg.html" style="--c:var(--c5)"><span class="src">Gyakorlat 13.</span><b>Milyen mély a víz a tükrös kádban?</b><span>Két párhuzamos sugár távolsága.</span><em>≈ 23,4 cm</em></a>
+    <a class="card" href="planparalel-lemez.html" style="--c:var(--c5)"><span class="src">Gyakorlat 13.</span><b>Fénysugár plánparalel lemezen</b><span>Mennyivel tolódik el a kilépő sugár?</span><em>0,615 cm</em></a>
+    <a class="card" href="uveggomb-fenytores.html" style="--c:var(--c5)"><span class="src">Gyakorlat 13.</span><b>Fénysugár az üveggömbön át</b><span>Két törés, teljes eltérítés.</span><em>≈ 21,1°</em></a>
+    <a class="card" href="prizma-45-fok.html" style="--c:var(--c5)"><span class="src">Gyakorlat 13.</span><b>Fénysugár a 45°-os prizmán át</b><span>Kilépési szög, teljes visszaverődéssel.</span><em>14,7°</em></a>
+    <a class="card" href="brewster-szog-viz.html" style="--c:var(--c5)"><span class="src">Gyakorlat 13.</span><b>Mikor merőleges a visszavert és a megtört sugár?</b><span>Brewster-szög vízre.</span><em>53,1°</em></a>
+    <a class="card" href="optikai-racs-hullamhossz.html" style="--c:var(--c5)"><span class="src">Gyakorlat 13.</span><b>Optikai rács: a fény hullámhossza</b><span>Színes maximumok az ernyőn.</span><em>500 nm</em></a>
+    <a class="card" href="res-elhajlas-1-fok.html" style="--c:var(--c5)"><span class="src">Gyakorlat 13.</span><b>Fényelhajlás a résen</b><span>Intenzitáseloszlás, első kioltás.</span><em>≈ 24 μm</em></a>
+  </div>
+</section>
+
+<h2 class="part" id="tovabbi">Feladatgyűjtemény, próba-ZH, kiegészítő anyagok</h2>
 
 <section id="pontrendszerek" style="--c:var(--c4)">
   <h2><i></i>Pontrendszerek, ütközések</h2>
   <div class="grid">
-    <a class="card" href="utkozes-ket-golyo.html" style="--c:var(--c4)"><span class="src">GYF rugalmas ütk. 3.</span><b>Két golyó ütközése</b><span>Rugalmas és rugalmatlan ütközés, lendület és energia előtte, utána.</span><em>−8,8 és 5,2 m/s</em></a>
     <a class="card" href="tiki-taki.html" style="--c:var(--c4)"><span class="src">GYF pontrendszer 2.</span><b>Tiki-taki</b><span>A könnyebb golyó magasabbra jut, mint ahonnan a nehezebb indult.</span><em>l/9 és 16l/9</em></a>
-    <a class="card" href="ballisztikus-inga.html" style="--c:var(--c4)"><span class="src">GYF ballisztikus inga 1.</span><b>Ballisztikus inga</b><span>Lövedék a fahasábban: hova tűnik az energia 99,5%-a?</span><em>284 m/s</em></a>
-    <a class="card" href="test-a-kiskocsin.html" style="--c:var(--c4)"><span class="src">GYF pontrendszer 4.</span><b>Kiskocsira csúszó test</b><span>A lendület átvándorlása a testről a kocsira, kétféle hosszúságú kocsival.</span><em>1 m/s és 0,6 m/s</em></a>
     <a class="card" href="ember-csonak.html" style="--c:var(--c4)"><span class="src">kiegészítő feladat</span><b>Ember a csónakban</b><span>Séta a csónakban: a közös tömegközéppont helyben marad.</span><em>1 m</em></a>
   </div>
 </section>
@@ -99,25 +286,12 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <section id="merev" style="--c:var(--c1)">
   <h2><i></i>Merev testek</h2>
   <div class="grid">
-    <a class="card" href="t-betu-sulypont.html" style="--c:var(--c1)"><span class="src">GYF súlypont 1.</span><b>A T betű súlypontja</b><span>Oldalára fektetett T, mérleghintaként billen, amíg az alátámasztás a súlypontba nem ér.</span><em>36,1 cm az aljától</em></a>
     <a class="card" href="gerenda-ket-tamasz.html" style="--c:var(--c1)"><span class="src">kiegészítő feladat</span><b>Gerenda két alátámasztással</b><span>Tologatható teher; a nyomatékok és az erők egyensúlya lépésenként.</span><em>550 N és 250 N</em></a>
     <a class="card" href="tehetetlensegi-nyomatek.html" style="--c:var(--c1)"><span class="src">GYF merev 1.</span><b>Forgó rúd két tömeggel</b><span>Tologatható tengely, Θ élőben és grafikonon; a Steiner-tétel szemléletesen.</span><em>1,16 és 0,768 kg·m²</em></a>
     <a class="card" href="korong-fonal.html" style="--c:var(--c1)"><span class="src">GYF merev 2.</span><b>Korong fonállal húzva</b><span>Állandó erővel húzott fonál 2 s alatt; ω(t) grafikon.</span><em>β = 3,14 1/s², 1 fordulat</em></a>
-    <a class="card" href="korong-logo-test.html" style="--c:var(--c1)"><span class="src">GYF merev 3.</span><b>Korong lógó testtel</b><span>Leeső test lecsavarja a fonalat; összehasonlítás szabadeséssel.</span><em>β = 25 1/s², v = 3 m/s</em></a>
-    <a class="card" href="korong-ket-test.html" style="--c:var(--c1)"><span class="src">GYF merev 4.</span><b>Korong két lógó testtel</b><span>Atwood-gép tömeges koronggal; miért nem egyforma a két kötélerő.</span><em>β = 25 1/s², ω = 10 1/s</em></a>
-    <a class="card" href="gordulo-korong.html" style="--c:var(--c1)"><span class="src">GYF merev 6.</span><b>Gördülő korong a lejtőn</b><span>Energiasávok, korong / abroncs / gömb összehasonlítás egy csúszó testtel.</span><em>v = 4 m/s</em></a>
-    <a class="card" href="eldolo-rud.html" style="--c:var(--c1)"><span class="src">GYF merev 8.</span><b>Eldőlő rúd</b><span>A rúd vége gyorsabban ér le, mint egy ugyanonnan leejtett kő.</span><em>v = √(3gL)</em></a>
     <a class="card" href="lengo-sulyzo.html" style="--c:var(--c1)"><span class="src">GYF merev 10.</span><b>Lengő rúd két golyóval</b><span>Tologatható tengely, összehasonlítás egyszerű ingával.</span><em>T = 4,44 s</em></a>
     <a class="card" href="forgatonyomatek-perdulet.html" style="--c:var(--c1)"><span class="src">elmélet</span><b>Forgatónyomaték és perdület</b><span>Erőkar, M = Θβ, perdületmegmaradás a piruettező példáján.</span><em>interaktív</em></a>
     <a class="card" href="forgas-szotar.html" style="--c:var(--c1)"><span class="src">elmélet</span><b>Forgás szótár</b><span>Az egyenes vonalú és a forgó mozgás mennyiségei párban, gyakorló kvízzel.</span><em>kvíz</em></a>
-  </div>
-</section>
-
-<section id="rezgesek" style="--c:var(--c2)">
-  <h2><i></i>Rezgések</h2>
-  <div class="grid">
-    <a class="card" href="lejto-rugo.html" style="--c:var(--c2)"><span class="src">GYF rezgés 8.</span><b>Rugós test a lejtőn</b><span>Erőmentes rugóról elengedett test a 30°-os lejtőn: meddig megy le, hol áll meg?</span><em>37,5 cm; 18,75 cm</em></a>
-    <a class="card" href="zorgo-kocka.html" style="--c:var(--c2)"><span class="src">GYF rezgés 5.</span><b>Zörgő kocka a rezgő lapon</b><span>Mikor válik el a kocka a laptól? Lassítva, görbékkel.</span><em>5 Hz</em></a>
   </div>
 </section>
 
@@ -125,7 +299,6 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <h2><i></i>Deformálható testek</h2>
   <div class="grid">
     <a class="card" href="acelhuzal-nyujtas.html" style="--c:var(--c4)"><span class="src">GYF rugalmasság 1.</span><b>Acéldrót nyújtása</b><span>Feszültség–megnyúlás diagram a rugalmassági határtól a szakadásig.</span><em>3 mm; 260 N; 452 N</em></a>
-    <a class="card" href="acel-es-rezdrot.html" style="--c:var(--c4)"><span class="src">GYF rugalmasság 7.</span><b>Acél- és rézdrót egymás után</b><span>Ugyanakkora erő, különböző megnyúlás.</span><em>2 mm</em></a>
   </div>
 </section>
 
@@ -133,8 +306,6 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <h2><i></i>Hullámok és hang</h2>
   <div class="grid">
     <a class="card" href="hur-hullam.html" style="--c:var(--c3)"><span class="src">GYF hullám 1.</span><b>Hullám a húron</b><span>Haladó hullám, egy pont fel-le rezgése sebesség- és gyorsulásnyíllal.</span><em>v_max ≈ 1,57 m/s</em></a>
-    <a class="card" href="hang-kerites.html" style="--c:var(--c3)"><span class="src">GYF hang 1.</span><b>Két hangszóró és a kerítés</b><span>Interferencia felülnézetben, hangosságsávval a kerítés mentén.</span><em>570 Hz</em></a>
-    <a class="card" href="hang-allohullam.html" style="--c:var(--c3)"><span class="src">GYF hang 3.</span><b>Állóhullám a fal előtt</b><span>Csomópontok és duzzadóhelyek, állítható frekvenciával.</span><em>331 m/s</em></a>
     <a class="card" href="hang-ket-vonat.html" style="--c:var(--c3)"><span class="src">GYF hang 8.</span><b>Két szembejövő vonat</b><span>Doppler-effektus mozgó forrással és mozgó megfigyelővel, meghallgatható hanggal.</span><em>505 Hz</em></a>
     <a class="card" href="hang-sipolo-vonat.html" style="--c:var(--c3)"><span class="src">próba-ZH hangtan 8.</span><b>Sípoló vonat</b><span>Közeledő és távolodó vonat hangjából a sebessége.</span><em>200 Hz; 29,5 m/s</em></a>
     <a class="card" href="hang-kioltas.html" style="--c:var(--c3)"><span class="src">kiegészítő feladat</span><b>Erősítés vagy kioltás</b><span>Két rezgés összege egy pontban, a frekvencia függvényében.</span><em>267 Hz</em></a>
@@ -144,8 +315,6 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <section id="optika" style="--c:var(--c5)">
   <h2><i></i>Optika</h2>
   <div class="grid">
-    <a class="card" href="teljes-visszaverodes.html" style="--c:var(--c5)"><span class="src">GYF fénytörés 1.</span><b>Törés és teljes visszaverődés</b><span>Üvegből vízbe lépő fénysugár állítható szöggel.</span><em>0,8805; 61,7°</em></a>
-    <a class="card" href="planparalel-lemez.html" style="--c:var(--c5)"><span class="src">GYF plánparalel 1.</span><b>Fénysugár plánparalel lemezen</b><span>Mennyivel tolódik el a kilépő sugár?</span><em>0,615 cm</em></a>
     <a class="card" href="lencse-ernyo.html" style="--c:var(--c5)"><span class="src">GYF lencse 2.</span><b>Hová tegyük a lencsét?</b><span>Tologatható lencse, sugármenet és az ernyőn látható kép élessége.</span><em>20 cm és 80 cm</em></a>
     <a class="card" href="homoru-tukor.html" style="--c:var(--c5)"><span class="src">GYF gömbtükör 5.</span><b>Homorú tükör képe</b><span>Nevezetes sugármenetek, valódi és látszólagos kép.</span><em>k = −30 cm; N = 1,5</em></a>
   </div>
